@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-01",
+  "sourceRepository": "https://github.com/PseudoPau/graybox",
+  "sourceCommit": "6004c78518554977ffa7e74fb019a5052f98da37",
+  "files": [
+    {
+      "from": "texts/graybox/00-preface.md",
+      "to": "writings/graybox/00-preface.md",
+      "sha256": "60a746d9855319d328bb67f80c11be1e7b031aac219849b96ba85ae54502a684"
+    },
+    {
+      "from": "texts/graybox/01-discipline-and-agency.md",
+      "to": "writings/graybox/01-discipline-and-agency.md",
+      "sha256": "bea5de01b6b73d60a38e49392faf386349ce601babbad6ff9d1cea482cde1d81"
+    },
+    {
+      "from": "texts/graybox/02-screen-and-cloud.md",
+      "to": "writings/graybox/02-screen-and-cloud.md",
+      "sha256": "70945813e83616cd7e4f10cd51a19675d9094b27a9893a9d0160e8f5907612ad"
+    },
+    {
+      "from": "texts/graybox/03-doubles-and-territories.md",
+      "to": "writings/graybox/03-doubles-and-territories.md",
+      "sha256": "631db6f760279e737a5cdbe1036b6fc3ff8fbd361e58a4312457fa9ae1442ae9"
+    },
+    {
+      "from": "texts/graybox/04-representation-and-situated-worlds.md",
+      "to": "writings/graybox/04-representation-and-situated-worlds.md",
+      "sha256": "668cd6aa20edba6d96fcf5d7909b71a567780686ffb6734c5f44c9e01eb47d90"
+    },
+    {
+      "from": "texts/graybox/05-architecture-drawing-and-worldmaking.md",
+      "to": "writings/graybox/05-architecture-drawing-and-worldmaking.md",
+      "sha256": "bee26e88f8abfae82d80674d670ffd8dfca828a45feedd86842f0cc21d790f4c"
+    },
+    {
+      "from": "texts/graybox/06-time-and-unfinished.md",
+      "to": "writings/graybox/06-time-and-unfinished.md",
+      "sha256": "08478b831601a480557e55313300545b5a46653e08f9b91d323344abfda82b7a"
+    },
+    {
+      "from": "texts/graybox/07-strangeness-and-address.md",
+      "to": "writings/graybox/07-strangeness-and-address.md",
+      "sha256": "59835d7c5724cc93a68dbf6708ed111299dec9313f7766956ddc2c8b2513ef5d"
+    },
+    {
+      "from": "texts/graybox/08-fragments-and-open-claims.md",
+      "to": "writings/graybox/08-fragments-and-open-claims.md",
+      "sha256": "c0a034e933a317c20d8179b74cf5c32f775dd6658f3e79ba6dca36a6d18a4740"
+    },
+    {
+      "from": "assets/event-coordinate-map.png",
+      "to": "assets/event-coordinate-map.png",
+      "sha256": "efc2e6034afefbca9e28e0da9efe97964ba55bdfa79b1c8714e586907bfb4d8f"
+    }
+  ]
+}

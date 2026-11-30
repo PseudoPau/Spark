@@ -1,0 +1,12 @@
+{
+  "schema": "spark-collections-v1",
+  "collections": [
+    {
+      "id": "graybox",
+      "title": "Graybox · 关于观看、替身、表征与造世界",
+      "path": "writings/graybox",
+      "status": "published",
+      "export": "exports/graybox"
+    }
+  ]
+}

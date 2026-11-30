@@ -1,0 +1,11 @@
+node_modules/
+data/
+runtime-work/
+output/
+private/
+.env
+.env.*
+.DS_Store
+__pycache__/
+*.py[cod]
+exports/.graybox-*/
