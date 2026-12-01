@@ -1,12 +1,12 @@
 # Spark
 
-Spark 是我的写作空间与原稿仓库：保存观察、随笔、设计方法、独立论述、未完成文字及其修订。文章可以短小、粗糙，也可以组成完整文集。
+Spark 是这套创作系统的原材料来源，也是我的写作空间：保存观察、随笔、设计方法、独立论述、未完成文字、片段与配图及其修订。内容可以被独立阅读，也可以带着版本和来源进入 Studio 加工。
 
 ## 与 Graybox、Studio 的边界
 
 - **Spark** 维护独立写作、目录、作者配图和修订，决定哪些内容进入导出包。
-- **[Graybox](https://github.com/PseudoPau/graybox)** 组织试作、失败、分支与孵化体验，通过显式同步引用写作版本。
-- **[Studio](https://github.com/PseudoPau/graybox/tree/codex/explore-studio)** 制作和修改对象，只把作者选中的文章版本作为工作材料，不修改 Spark 原稿。
+- **[Graybox](https://github.com/PseudoPau/graybox)** 是市场／展厅，用航行发现和体验 Studio 产生的各种东西，保留失败与半成品，也引用固定的写作版本。
+- **[Studio](https://github.com/PseudoPau/graybox/tree/codex/explore-studio)** 是工厂／加工台，负责组合、制作、修改、试错与周期生产，选取文章版本作为材料，不修改 Spark 原稿。
 
 同一正文只在 Spark 维护。下游保存可追溯快照，可以离线运行；保存文章不会直接发布 Graybox，也不会调用模型。
 
