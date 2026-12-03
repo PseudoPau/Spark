@@ -1,14 +1,40 @@
-# Spark
+# Spark ✳
 
-Spark 是这套创作系统的原材料来源，也是我的写作空间：保存观察、随笔、设计方法、独立论述、未完成文字、片段与配图及其修订。内容可以被独立阅读，也可以带着版本和来源进入 Studio 加工。
+**Notes, essays & other accidents.**
 
-## 与 Graybox、Studio 的边界
+一份关于尚未成形的思想的独立出版物，也是我的写作空间。
 
-- **Spark** 维护独立写作、目录、作者配图和修订，决定哪些内容进入导出包。
-- **[Graybox](https://github.com/PseudoPau/graybox)** 是市场／展厅，用航行发现和体验 Studio 产生的各种东西，保留失败与半成品，也引用固定的写作版本。
-- **[Studio](https://github.com/PseudoPau/graybox/tree/codex/explore-studio)** 是工厂／加工台，负责组合、制作、修改、试错与周期生产，选取文章版本作为材料，不修改 Spark 原稿。
+Spark 保存观察、随笔、设计方法、独立论述、未完成文字、片段、配图及其修订。它不要求每个想法都发展为一个作品。读者可以独立阅读，也可以通过动态排版、图文拼贴与轻量交互，从不同角度接近同一份材料。
 
-同一正文只在 Spark 维护。下游保存可追溯快照，可以离线运行；保存文章不会直接发布 Graybox，也不会调用模型。
+## Editorial / 视觉与交互
+
+以 [Sutéra](https://www.sutera.ch/) 为主要视觉参考，采用暂定的艺术指导 **Controlled Accident**：精确的编辑网格、不受网格完全约束的物件、强烈的字体尺度反差，以及灵动、古怪、时髦的交互反馈。浏览时可以玩，阅读时保持安静。
+
+当前实验 **Editorial 02 — A little confusion** 使用 Graybox 文集的真实八篇文章、问题和原作坐标图，包含可拖动的观察透镜、动态封面、目录重排、完整正文阅读及文章直达链接。
+
+- [原型源文件](editorial-preview/index.html)
+- 状态：独立实验分支，尚未发布 GitHub Pages；浏览器兼容性仍待验证。
+
+### 本地体验
+
+在仓库根目录运行：
+
+```sh
+python3 -m http.server 4341 --bind 127.0.0.1
+```
+
+浏览器打开 [http://127.0.0.1:4341/editorial-preview/](http://127.0.0.1:4341/editorial-preview/)。
+
+预览仅读取已有的公开导出包，不修改原稿、不调用模型。仅在本地可信环境运行该静态服务器；后续公开部署应仅打包出版界面及经过确认的公开内容，不发布本地编辑器或私有目录。
+
+## 创作系统的边界
+
+- **Spark**：独立写作、阅读与实验性出版，维护原稿、目录、作者配图和修订；也可向下游提供可追溯的材料。
+- **Atlas**：个人作品与探索的漫游索引。它可以链接 Spark 和 Graybox，但有独立的视觉与交互体系。
+- **[Graybox](https://github.com/PseudoPau/graybox)**：独立作品。World 是可进入、可改变、持续演化的世界；项目主页用于介绍作品与提供体验入口。相关复盘、论述可在 Spark 独立发表并被引用。
+- **[Studio](https://github.com/PseudoPau/graybox/tree/codex/explore-studio)**：生产基础设施，负责组合、制作、修改、试错与周期生产，选取固定文章版本作为材料，不修改 Spark 原稿。
+
+同一正文只在 Spark 维护。下游保存可追溯快照，可以离线运行；保存文章不会直接发布 Graybox，也不会调用模型。Spark 的公开阅读体验不承担 Graybox 世界模拟，也不复制 Atlas 的地图导航。
 
 ## 目录
 
@@ -21,6 +47,7 @@ scripts/build.py        当前 Graybox 文集的导出适配器
 exports/graybox/        可再生成的公开内容包，禁止直接编辑
 public/editor/         从 Graybox 迁入的本机正文编辑器
 public/reader/         导出内容的本机阅读预览
+editorial-preview/     独立出版物视觉与交互实验（静态预览）
 content-admin.mjs       保存、修订冲突、备份和失败回滚
 MIGRATION.json          首批原稿的来源提交与逐文件摘要
 ```
