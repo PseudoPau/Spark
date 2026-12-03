@@ -10,11 +10,26 @@ Spark 保存观察、随笔、设计方法、独立论述、未完成文字、�
 
 以 [Sutéra](https://www.sutera.ch/) 为主要视觉参考，采用暂定的艺术指导 **Controlled Accident**：精确的编辑网格、不受网格完全约束的物件、强烈的字体尺度反差，以及灵动、古怪、时髦的交互反馈。浏览时可以玩，阅读时保持安静。
 
-当前实验 **Editorial 04 — A little confusion** 使用 Graybox 文集的真实八篇文章、问题和原作坐标图，包含可拖动的观察透镜及实时坐标、动态封面、分组目录重排、完整正文阅读、阅读进度及文章直达链接。
+当前实验 **Editorial 05 — A little confusion / Spark Machine** 使用 Graybox 文集的真实八篇文章、问题和原作坐标图，包含可拖动的观察透镜及实时坐标、动态封面、分组目录重排、完整正文阅读、阅读进度及文章直达链接。
 
 - [原型源文件](editorial-preview/index.html)
 - [设计来源与原创性记录](DESIGN-NOTES.md)
 - 状态：独立实验分支，尚未发布 GitHub Pages；浏览器兼容性仍待验证。
+
+## Sparks / 思想的再生产
+
+Spark 不只等待新投稿，也可以从已存在的写作、项目、实验、手稿中抽取材料，建立联系，提出新的问题，再由作者判断、修订和发表。
+
+- **Sparks**：短问题、观察、实验与片段。第一批十条支持随机发现、回看、按类型筛选、独立链接和关联原稿。
+- **Notes**：独立随笔的组织层，尚无首批经过确认的内容；不以虚构文章填补。
+- **Issues**：正式专题文集。Graybox 为第一期，保留八篇原稿、透镜与完整阅读。
+- **Make a connection**：每条 Spark 的跨材料关联问题，当前为预先编辑的 AI 提议，并非实时生成，也不代表作者已经接受其观点。
+
+`editorial-preview/sparks.json` 是首批经作者确认进入预览的公开短内容的单一来源。每条含稳定 ID、类型、正文、来源、关联原稿、编辑提问、来源类别及公开状态。原文摘录、编辑整理及 AI 新提议有明确区分。现阶段手动编辑该 JSON 进行发表，不将私有草稿自动加入。
+
+### 快速记录（本机）
+
+运行 `node server.mjs`，打开 [http://127.0.0.1:4340/editor/capture.html](http://127.0.0.1:4340/editor/capture.html)，也可以由原编辑器的「+ 新 Spark」进入。提交会生成独立 Markdown 草稿到 Git 忽略的 `private/sparks/`；不调用模型，不自动发布。正式发表需要另行编辑与审核。公开 Pages 构建不包含此入口及草稿目录。
 
 ### 本地体验
 
@@ -38,7 +53,7 @@ python3 scripts/build-pages.py --output ../spark-pages-preview
 python3 -m http.server 4341 --bind 127.0.0.1 --directory ../spark-pages-preview
 ```
 
-打开 [http://127.0.0.1:4341/](http://127.0.0.1:4341/) 验收发布包。构建脚本对公开内容执行 manifest SHA-256 校验，只复制网页、八篇正文 JSON、序言及原作坐标图，并生成静态入口。不将本地编辑器、备份、私有目录或整个仓库根目录作为部署产物。
+打开 [http://127.0.0.1:4341/](http://127.0.0.1:4341/) 验收发布包。构建脚本对公开内容执行 manifest SHA-256 校验，只复制网页、已确认的 Sparks JSON、八篇正文 JSON、序言及原作坐标图，并生成静态入口。不将本地编辑器、备份、私有目录或整个仓库根目录作为部署产物。
 
 GitHub Pages 配置、实际浏览器测试及设计相似性复核尚未完成。正式发布应部署上述构建产物，而非仓库根目录。
 
@@ -63,7 +78,9 @@ scripts/build-pages.py  仅含公开出版内容的静态发布包构建器
 exports/graybox/        可再生成的公开内容包，禁止直接编辑
 public/editor/         从 Graybox 迁入的本机正文编辑器
 public/reader/         导出内容的本机阅读预览
-editorial-preview/     独立出版物视觉与交互实验（静态预览）
+editorial-preview/     独立出版物、Spark Machine 和公开短内容
+spark-capture.mjs       本机私有 Markdown 草稿保存接口
+private/sparks/         未发表的短内容草稿（Git 忽略）
 content-admin.mjs       保存、修订冲突、备份和失败回滚
 MIGRATION.json          首批原稿的来源提交与逐文件摘要
 ```
