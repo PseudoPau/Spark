@@ -36,11 +36,30 @@ def build(output):
     if any(not c.get("title") or not c.get("question") or not c.get("bodyHtml") for c in data["chapters"]):
         raise ValueError("Incomplete chapter")
     preview = checked_file(ROOT / "editorial-preview/index.html", ROOT)
+    fragments_file = checked_file(ROOT / "editorial-preview/sparks.json", ROOT)
+    fragments = json.loads(fragments_file.read_text(encoding="utf-8"))
+    if fragments.get("schema") != "spark-fragments-v1" or not isinstance(fragments.get("items"), list):
+        raise ValueError("Unexpected fragments schema")
+    seen = set()
+    for item in fragments["items"]:
+        key = item.get("id")
+        if not isinstance(key, str) or not key.startswith("spark-") or key in seen:
+            raise ValueError("Invalid or duplicate fragment ID")
+        seen.add(key)
+        if item.get("status") != "published":
+            raise ValueError("Unpublished fragment in public source")
+        if item.get("origin") not in ("editorial", "proposal", "quote") or item.get("chapter") not in expected:
+            raise ValueError("Untraceable fragment")
+        if any(not isinstance(item.get(k), str) or not item[k].strip() for k in ("type", "title", "body", "source", "question")):
+            raise ValueError("Incomplete fragment")
+    if not seen:
+        raise ValueError("No published fragments")
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".spark-build-", dir=output.parent) as tmp:
         site = Path(tmp) / "site"
         (site / "editorial-preview").mkdir(parents=True)
         shutil.copyfile(preview, site / "editorial-preview/index.html")
+        shutil.copyfile(fragments_file, site / "editorial-preview/sparks.json")
         for relative in PUBLIC:
             target = site / "exports/graybox" / relative
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -54,7 +73,7 @@ def build(output):
             encoding="utf-8",
         )
         actual = {p.relative_to(site).as_posix() for p in site.rglob("*") if p.is_file()}
-        expected_files = {"index.html", ".nojekyll", "editorial-preview/index.html"} | {
+        expected_files = {"index.html", ".nojekyll", "editorial-preview/index.html", "editorial-preview/sparks.json"} | {
             "exports/graybox/" + relative for relative in PUBLIC
         }
         if actual != expected_files:
