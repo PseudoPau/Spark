@@ -10,9 +10,10 @@ Spark 保存观察、随笔、设计方法、独立论述、未完成文字、�
 
 以 [Sutéra](https://www.sutera.ch/) 为主要视觉参考，采用暂定的艺术指导 **Controlled Accident**：精确的编辑网格、不受网格完全约束的物件、强烈的字体尺度反差，以及灵动、古怪、时髦的交互反馈。浏览时可以玩，阅读时保持安静。
 
-当前实验 **Editorial 02 — A little confusion** 使用 Graybox 文集的真实八篇文章、问题和原作坐标图，包含可拖动的观察透镜、动态封面、目录重排、完整正文阅读及文章直达链接。
+当前实验 **Editorial 04 — A little confusion** 使用 Graybox 文集的真实八篇文章、问题和原作坐标图，包含可拖动的观察透镜及实时坐标、动态封面、分组目录重排、完整正文阅读、阅读进度及文章直达链接。
 
 - [原型源文件](editorial-preview/index.html)
+- [设计来源与原创性记录](DESIGN-NOTES.md)
 - 状态：独立实验分支，尚未发布 GitHub Pages；浏览器兼容性仍待验证。
 
 ### 本地体验
@@ -26,6 +27,20 @@ python3 -m http.server 4341 --bind 127.0.0.1
 浏览器打开 [http://127.0.0.1:4341/editorial-preview/](http://127.0.0.1:4341/editorial-preview/)。
 
 预览仅读取已有的公开导出包，不修改原稿、不调用模型。仅在本地可信环境运行该静态服务器；后续公开部署应仅打包出版界面及经过确认的公开内容，不发布本地编辑器或私有目录。
+
+### 发布准备
+
+使用 Python 3.9+，先验证现有内容导出，再构建独立的静态站点目录（指定一个尚不存在的输出目录）：
+
+```sh
+python3 scripts/build.py --check
+python3 scripts/build-pages.py --output ../spark-pages-preview
+python3 -m http.server 4341 --bind 127.0.0.1 --directory ../spark-pages-preview
+```
+
+打开 [http://127.0.0.1:4341/](http://127.0.0.1:4341/) 验收发布包。构建脚本对公开内容执行 manifest SHA-256 校验，只复制网页、八篇正文 JSON、序言及原作坐标图，并生成静态入口。不将本地编辑器、备份、私有目录或整个仓库根目录作为部署产物。
+
+GitHub Pages 配置、实际浏览器测试及设计相似性复核尚未完成。正式发布应部署上述构建产物，而非仓库根目录。
 
 ## 创作系统的边界
 
@@ -44,6 +59,7 @@ writings/notes/         后续独立笔记的约定位置
 assets/                原稿引用的作者配图
 collections.json        文集索引与状态
 scripts/build.py        当前 Graybox 文集的导出适配器
+scripts/build-pages.py  仅含公开出版内容的静态发布包构建器
 exports/graybox/        可再生成的公开内容包，禁止直接编辑
 public/editor/         从 Graybox 迁入的本机正文编辑器
 public/reader/         导出内容的本机阅读预览
