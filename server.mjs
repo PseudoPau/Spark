@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createContentAdmin} from './content-admin.mjs';
+import {handleSparkCapture} from './spark-capture.mjs';
 
 const ROOT=path.dirname(fileURLToPath(import.meta.url));
 const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.json':'application/json; charset=utf-8','.md':'text/plain; charset=utf-8'};
@@ -19,6 +20,7 @@ export function createSparkServer(options={}){
     try{
       const url=new URL(req.url,`http://127.0.0.1:${port}`);
       let pathname;try{pathname=decodeURIComponent(url.pathname)}catch{throw new HttpError(400,'路径格式无效。');}
+      if(await handleSparkCapture(req,res,pathname,{root,port:server.address()?.port||port}))return;
       if(await contentAdmin.handle(req,res,pathname))return;
       if(!['GET','HEAD'].includes(req.method))throw new HttpError(405,'此方法不受支持。');
       if(pathname==='/'){res.writeHead(302,{Location:'/editor/index.html','Cache-Control':'no-store'});res.end();return;}
