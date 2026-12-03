@@ -1,0 +1,116 @@
+{
+  "schema": "spark-fragments-v1",
+  "edition": "001",
+  "items": [
+    {
+      "id": "spark-001",
+      "type": "DESIGN",
+      "title": "AI 应该消除什么困难？",
+      "body": "我希望 AI 消除的是开始创作和学习工具的困难，而不是判断一个设计是否合适的困难。后者甚至应该增加。",
+      "source": "Create Junior 复盘",
+      "chapter": "chapter-01",
+      "question": "如果 AI 改变了我们开始设计的方式，它是否也在改变我们愿意设计什么？",
+      "origin": "editorial",
+      "status": "published"
+    },
+    {
+      "id": "spark-002",
+      "type": "OBJECT",
+      "title": "为什么设计师都喜欢设计椅子？",
+      "body": "一把椅子足够小，却同时涉及身体、材料、结构、审美和制造。它几乎是一个完整的设计问题。",
+      "source": "Create Junior · 椅子设计探索",
+      "chapter": "chapter-05",
+      "question": "把椅子看作一个微型世界：材料的排列如何转化为身体可以经历的空间？",
+      "origin": "editorial",
+      "status": "published"
+    },
+    {
+      "id": "spark-003",
+      "type": "EXPERIMENT",
+      "title": "门为什么不能移动？",
+      "body": "如果每次进入一个网站，通往各个房间的门都出现在不同的位置，导航会不会从一种工具变成一种游戏？",
+      "source": "Atlas · 随机门设想",
+      "chapter": "chapter-07",
+      "question": "偶然发现什么时候是趣味，什么时候只是妨碍人找到想找的东西？",
+      "origin": "editorial",
+      "status": "published"
+    },
+    {
+      "id": "spark-004",
+      "type": "OBSERVATION",
+      "title": "浏览是一种隐形的生产。",
+      "body": "我们每天打开网页、跳转、比较、回看，却很少保留这些行为形成的结构。如果浏览痕迹本身就是一种可以被重新使用的材料呢？",
+      "source": "Spatial Canvas",
+      "chapter": "chapter-03",
+      "question": "浏览历史能否成为一种可重新组织、却不完全等于自己的数字替身？",
+      "origin": "editorial",
+      "status": "published"
+    },
+    {
+      "id": "spark-005",
+      "type": "QUESTION",
+      "title": "为什么选址工具总是急着给出答案？",
+      "body": "在决定在哪里开店之前，一个人可能还没有想清楚自己适合开什么样的店。",
+      "source": "SiteScout · 产品定位探索",
+      "chapter": "chapter-02",
+      "question": "Atlas 鼓励偶然相遇，而选址需要降低不确定性。同一种探索机制在两者中应当有怎样的边界？",
+      "origin": "editorial",
+      "status": "published"
+    },
+    {
+      "id": "spark-006",
+      "type": "QUESTION",
+      "title": "我们能不能设计一种工具，让人越来越不依赖它？",
+      "body": "一个工具的成功，是否也可以表现为使用者逐渐获得独立判断的能力？",
+      "source": "工具研究 · AI 编辑提议",
+      "chapter": "chapter-01",
+      "question": "当熟练会塑造愿望时，一个工具能否帮助使用者发现并突破自己的表达惯性？",
+      "origin": "proposal",
+      "status": "published"
+    },
+    {
+      "id": "spark-007",
+      "type": "PLAY",
+      "title": "没有奖励的交互。",
+      "body": "点击水面，产生涟漪，鱼游开了。没有积分，没有任务，也没有任何东西需要被完成。这样的互动是否已经足够？",
+      "source": "Atlas · 池塘交互设想",
+      "chapter": "chapter-07",
+      "question": "如果没有明确目标，怎样区分有意义的玩心和单纯消耗注意力？",
+      "origin": "editorial",
+      "status": "published"
+    },
+    {
+      "id": "spark-008",
+      "type": "MAKING",
+      "title": "被放弃的方案去了哪里？",
+      "body": "最终作品只保留了被选择的路径。但那些没有发生的可能性，或许比最终结果更能解释创作者的判断。",
+      "source": "创作复盘与版本研究",
+      "chapter": "chapter-06",
+      "question": "作品的完成、项目的封存和创作者的停止，是否是三件不同的事？",
+      "origin": "editorial",
+      "status": "published"
+    },
+    {
+      "id": "spark-009",
+      "type": "IMAGINATION",
+      "title": "知识会风化吗？",
+      "body": "如果文字具有物质属性，那么它是否会像岩石一样，在时间中磨损、破碎、被重新组合，成为其他事物的一部分？",
+      "source": "Graybox World · 材料设想",
+      "chapter": "chapter-05",
+      "question": "如果发表不是冻结文字，而是让文字进入一个会发生变化的环境，作者需要保留什么？",
+      "origin": "editorial",
+      "status": "published"
+    },
+    {
+      "id": "spark-010",
+      "type": "QUOTE",
+      "title": "一小段困惑。",
+      "body": "我想让一件作品容得下一小段困惑。十分钟也好。",
+      "source": "《困惑、玩心与发表自己的世界》原文",
+      "chapter": "chapter-07",
+      "question": "困惑究竟是作品留给读者的自由，还是作者没有完成的工作？",
+      "origin": "quote",
+      "status": "published"
+    }
+  ]
+}
