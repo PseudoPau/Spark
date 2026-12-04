@@ -10,11 +10,25 @@ Spark 保存观察、随笔、设计方法、独立论述、未完成文字、�
 
 以 [Sutéra](https://www.sutera.ch/) 为主要视觉参考，采用暂定的艺术指导 **Controlled Accident**：精确的编辑网格、不受网格完全约束的物件、强烈的字体尺度反差，以及灵动、古怪、时髦的交互反馈。浏览时可以玩，阅读时保持安静。
 
-当前实验 **Editorial 05 — A little confusion / Spark Machine** 使用 Graybox 文集的真实八篇文章、问题和原作坐标图，包含可拖动的观察透镜及实时坐标、动态封面、分组目录重排、完整正文阅读、阅读进度及文章直达链接。
+当前实验 **Editorial 06 — Thinking in connections** 使用 Graybox 文集的真实八篇文章、问题和原作坐标图，包含可拖动的观察透镜及实时坐标、动态封面、分组目录重排、完整正文阅读、阅读进度及文章直达链接。
 
 - [原型源文件](editorial-preview/index.html)
 - [设计来源与原创性记录](DESIGN-NOTES.md)
 - 状态：独立实验分支，尚未发布 GitHub Pages；浏览器兼容性仍待验证。
+
+### 首页的阅读顺序
+
+首页按读者的认知过程编排，而非生产流程或内容类型排列：
+
+1. 封面：思想并不止于它被表达的那一刻。
+2. An Unexpected Connection：并置两个已有材料，呈现三个可切换的关联选题、假说及反例。
+3. The Spark Machine：随机发现与回看短内容。
+4. In the Making：正在思考的实验设想与片段。
+5. Selected Publications：Graybox 第一期封面，按需展开原有透镜、正文和目录。
+6. Behind the Scenes：解释观看、表征、创造、判断、生产的循环及作者与 AI 的分工。
+7. The Archive：按内容类型继续探索。
+
+前三个关联选题是基于既有材料的编辑提案，插图是新绘制的示意图，并非项目实物照片；尚未形成经作者定稿的独立论述。独立 Notes 与可运行 Experiments 在有真实产物后补充。
 
 ## Sparks / 思想的再生产
 
