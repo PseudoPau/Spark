@@ -1,45 +1,136 @@
-# Spark ✳
-
+# Spark ⁕
+**From material to new material.**  
 **Notes, essays & other accidents.**
 
-一份关于尚未成形的思想的独立出版物，也是我的写作空间。
+思想并不止于它被表达的那一刻。
 
-Spark 保存观察、随笔、设计方法、独立论述、未完成文字、片段、配图及其修订。它不要求每个想法都发展为一个作品。读者可以独立阅读，也可以通过动态排版、图文拼贴与轻量交互，从不同角度接近同一份材料。
+Spark 是一项关于 **AI、思考与创造** 的方法论实验：让已有的写作、图像、项目、代码、观察与经验，在人与 AI 的协作中发生新的联系，生长出新的问题、认识、实验与作品。对外，它是一份可以阅读、探索与游玩的独立出版物；对内，它探索可追溯的思想再生产流程。
 
-## Editorial / 视觉与交互
+*An experimental methodology for growing new material out of existing material, through AI-assisted thinking, creative connections, human judgment and publication.*
 
-以 [Sutéra](https://www.sutera.ch/) 为主要视觉参考，采用暂定的艺术指导 **Controlled Accident**：精确的编辑网格、不受网格完全约束的物件、强烈的字体尺度反差，以及灵动、古怪、时髦的交互反馈。浏览时可以玩，阅读时保持安静。
+[阅读原型源码](editorial-preview/index.html) · [首批 Sparks](editorial-preview/sparks.json) · [设计来源与原创性记录](DESIGN-NOTES.md)
 
-当前实验 **Editorial 06 — Thinking in connections** 使用 Graybox 文集的真实八篇文章、问题和原作坐标图，包含可拖动的观察透镜及实时坐标、动态封面、分组目录重排、完整正文阅读、阅读进度及文章直达链接。
+> **Status / Editorial 06 — Thinking in Connections**  
+> 当前是 AI 协作编辑、静态内容与可交互出版界面的原型。尚未接入运行时 LLM、外部知识库或自主再生产 Agent；尚未正式部署 GitHub Pages。
 
-- [原型源文件](editorial-preview/index.html)
-- [设计来源与原创性记录](DESIGN-NOTES.md)
-- 状态：独立实验分支，尚未发布 GitHub Pages；浏览器兼容性仍待验证。
+## 01 / WHAT — 素材如何继续生长？
 
-### 首页的阅读顺序
+![Spark generative loop: writing, images, projects and experience enter an AI-human thinking loop, producing questions, insights, experiments and works that can return as input.](docs/diagrams/spark-loop.svg)
 
-首页按读者的认知过程编排，而非生产流程或内容类型排列：
+**Input → Thinking → Output → New Input**
 
-1. 封面：思想并不止于它被表达的那一刻。
-2. An Unexpected Connection：并置两个已有材料，呈现三个可切换的关联选题、假说及反例。
-3. The Spark Machine：随机发现与回看短内容。
-4. In the Making：正在思考的实验设想与片段。
-5. Selected Publications：Graybox 第一期封面，按需展开原有透镜、正文和目录。
-6. Behind the Scenes：解释观看、表征、创造、判断、生产的循环及作者与 AI 的分工。
-7. The Archive：按内容类型继续探索。
+输入不只包括完整作品，也包括未完成的文字、失败方案、实验记录、过去的对话与问题。输出不必是文章，也可以是一个新的问题、关系、假说或可运行的实验。输出再次成为材料，供下一轮创作使用。
 
-前三个关联选题是基于既有材料的编辑提案，插图是新绘制的示意图，并非项目实物照片；尚未形成经作者定稿的独立论述。独立 Notes 与可运行 Experiments 在有真实产物后补充。
+Spark 不要求每个想法都得到解决，更不要求每个材料都被加工。保留不确定性、允许拒绝与搁置，本身也是这个方法的一部分。
 
-## Sparks / 思想的再生产
+## 02 / WHY — 从知识保存走向知识再生产
 
-Spark 不只等待新投稿，也可以从已存在的写作、项目、实验、手稿中抽取材料，建立联系，提出新的问题，再由作者判断、修订和发表。
+知识库通常用于保存、索引和检索已有信息。Spark 研究的是另一件事：已有的信息如何参与尚未发生的创造。
 
-- **Sparks**：短问题、观察、实验与片段。第一批十条支持随机发现、回看、按类型筛选、独立链接和关联原稿。
-- **Notes**：独立随笔的组织层，尚无首批经过确认的内容；不以虚构文章填补。
-- **Issues**：正式专题文集。Graybox 为第一期，保留八篇原稿、透镜与完整阅读。
-- **Make a connection**：每条 Spark 的跨材料关联问题，当前为预先编辑的 AI 提议，并非实时生成，也不代表作者已经接受其观点。
+AI 降低了检索、比较、组合和制作的成本，但更多内容并不自动意味着更好的思考。Spark 把问题定义、认知增量、反例、证据与作者判断视为核心，而不是把生成速度或文章数量当作成功。
 
-`editorial-preview/sparks.json` 是首批经作者确认进入预览的公开短内容的单一来源。每条含稳定 ID、类型、正文、来源、关联原稿、编辑提问、来源类别及公开状态。原文摘录、编辑整理及 AI 新提议有明确区分。现阶段手动编辑该 JSON 进行发表，不将私有草稿自动加入。
+| 保存与检索 | Spark 的研究方向 |
+| --- | --- |
+| 我曾经知道什么？ | 这些材料还能让我想到什么？ |
+| 寻找与当前问题相关的内容 | 主动发现跨项目的联系、冲突与新问题 |
+| 输出答案或摘要 | 形成可以讨论、检验和继续创作的提案 |
+| 保存完成品 | 保存产物、来源、判断与未完成的问题 |
+
+**知识再生产不是无限改写。** 新问题与假说可以是有效的创造结果，但只有在证据、反驳、实验或严谨论证支持下，才可以把新认识称作知识。未验证的推论必须保持其状态。
+
+## 03 / HOW — AI × Human
+
+![Proposed five-stage pipeline: observe, represent, create, judge and produce; review can send proposals back for revision, and output returns as material.](docs/diagrams/spark-pipeline.svg)
+
+五种能力构成一个循环，而不是只能向前的工作流。
+
+| 阶段 | AI / 工具的职责 | 人的职责 | Output |
+| --- | --- | --- | --- |
+| Observe / 观看 | 检索授权素材、抽取事实与原始问题 | 确认语境与来源 | Material |
+| Represent / 表征 | 比较、分类、发现关系与矛盾 | 确认关系是否真实、有意义 | Connection |
+| Create / 创造 | 生成新的问题、假说、实验或表达提案 | 质疑其价值与前提 | Proposal |
+| Judge / 判断 | 补充证据、提出反例、检验一致性 | 接受、反驳、修订、搁置或拒绝 | Reviewed decision |
+| Produce / 生产 | 辅助写作、绘图、编码、制作与整理 | 对观点、作品与公开发表负责 | New material |
+
+判断不是机械批准；可以回到任意阶段，也可以终止一条推演。正式发表的内容与生成过程有明确来源。私有材料不自动进入公开出版物。
+
+## 04 / A CONNECTION — 第一次再生产实验
+
+![Example of an editorial connection between Create Junior and Graybox, leading to the question of what becomes expensive when making becomes cheap.](docs/diagrams/spark-connection.svg)
+
+- **Material A**：Create Junior 的创作探索，降低开始设计与学习工具的困难，保留对设计是否合适的判断。
+- **Material B**：Graybox 原稿《创作者也在被创造》，探讨工具与熟练程度如何反过来塑造创作者。
+- **New question**：当制作变得廉价，什么变得昂贵？
+- **Hypothesis**：AI 也可能降低实现错误判断的成本，判断成为新的瓶颈。
+- **Counterpoint**：快速原型本身也可以帮助发现错误。因此应检验何时生成过程提高判断质量，何时只是在替代判断。
+
+上述假说是 AI 参与提出的编辑提案，不是已经证实的事实，也不代表作者已形成最终结论。关联入口见 [Spark 001](editorial-preview/sparks.json) 及 [原稿](writings/graybox/01-discipline-and-agency.md)。图中椅子为原创示意，而非真实项目照片。
+
+另外两个现有选题：Spatial Canvas × Graybox（浏览历史是不是一种数字身体？）；Atlas × SiteScout（为什么有些探索需要迷路，而有些不能？）。
+
+## 05 / OUTPUT — 独立出版物
+
+| 形态 | 用途 | 当前 |
+| --- | --- | --- |
+| **Sparks** | 短问题、观察、片段、编辑提案 | 首批 10 条，含 8 条编辑整理、1 条 AI 新提议、1 条原文摘录 |
+| **Notes** | 阶段性认识、随笔与论述 | 预留组织层，尚无确认的独立随笔 |
+| **Experiments** | 可运行的交互、视觉与代码实验 | 现有实验设想；独立实验作品待补充 |
+| **Issues** | 专题出版与完整阅读 | Graybox 第一期，8 篇原稿、序言及原作坐标图 |
+
+首页按照读者的认知过程，而不是后台生产流程编排：
+
+**Cover → Unexpected Connection → Spark Machine → In the Making → Selected Publications → Behind the Scenes → Archive**
+
+先让访客亲眼看到材料发生联系，再允许随机探索、深度阅读，最后解释方法。浏览时可以玩，阅读时保持安静。
+
+视觉参考为 [Sutéra](https://www.sutera.ch/)，暂定艺术指导为 Controlled Accident。精确的编辑网格、自由构图、字体尺度反差及轻量动效。图形与代码独立制作；设计来源、素材边界及尚未完成的相似性审查见 [DESIGN-NOTES.md](DESIGN-NOTES.md)。
+
+## 06 / WHAT EXISTS — 目前究竟做到了什么？
+
+| 层级 | 当前实现 | 边界 |
+| --- | --- | --- |
+| Materials | Markdown 原稿、JSON 导出、图片、私有 Markdown 捕捉 | 尚未统一索引其他项目与知识库 |
+| Spark Machine | 从公开 JSON 加载条目，随机洗牌抽取、回看、类型筛选 | 抽取不是 AI 生成；范围受已发表条目限制 |
+| Connections | 3 组写入网页代码的关联提案；每条 Spark 的关联问题预先编辑 | 不会在运行时主动发现新关系 |
+| Publication | 可操作首页、透镜、原稿阅读、索引与直达链接 | 尚未完成浏览器回归与正式部署 |
+| Authoring | 本地写作编辑、快速记录到私有 Markdown | 公开短内容仍需手动审核并编辑 JSON |
+
+这里的 UI 状态切换与数据读取是真实实现；认知层再生产目前由对话中的人与 AI 共同完成，再把结果编入网站。转盘不是整个方法的智能核心。
+
+**已观察到的产出：** 10 条短内容、3 个跨材料新问题、1 个交互出版原型。尚未测量认知质量、生产时间节省、长期持续性或自动再生产效果。不能将示范的提案数量等同于新增知识的数量。
+
+## 07 / NEXT — 接入知识库与 AI
+
+以下为拟议架构，不是已实现功能。
+
+```mermaid
+flowchart LR
+    M["Material store<br/>Markdown · images · project records"] --> R["Retrieve + relate"]
+    Q["Open questions"] --> R
+    R --> A["AI editorial proposals"]
+    A --> H{"Human judgment<br/>Evidence · counterexamples"}
+    H -->|Revise| R
+    H -->|Reject or hold| D["Decision log"]
+    H -->|Accept| P["Produce + review"]
+    P --> O["Published Sparks / Notes / Experiments / Issues"]
+    O --> M
+    classDef material fill:#eeede6,stroke:#171717,color:#171717
+    classDef ai fill:#d7f746,stroke:#171717,color:#171717
+    classDef judge fill:#ff4e27,stroke:#171717,color:#171717
+    classDef output fill:#171717,stroke:#171717,color:#eeede6
+    class M,Q,R,D material
+    class A ai
+    class H judge
+    class P,O output
+```
+
+先用现有文件与 Git 版本记录作为材料层，补充稳定材料 ID、来源定位、可见性与版本；再接入检索及模型，要求提案携带原始证据、关系、假说、反例、未解决问题和来源。作者决定哪些可以进入生产与发表。未验证的 AI 提议不作为事实反复输入，也不自动发表。以后再根据真实规模决定是否需要向量索引、图数据库或多 Agent 调度。
+
+评估至少三个真实的再生产周期：新认识是否超出简单摘要？原始材料是否可复核？是否经得起反例？作者投入是否更多用于判断而非整理？新产物是否值得发表？先验证方法，再扩大自动化。
+
+---
+
+## Run / Author / Publish
 
 ### 快速记录（本机）
 
@@ -93,6 +184,7 @@ exports/graybox/        可再生成的公开内容包，禁止直接编辑
 public/editor/         从 Graybox 迁入的本机正文编辑器
 public/reader/         导出内容的本机阅读预览
 editorial-preview/     独立出版物、Spark Machine 和公开短内容
+docs/diagrams/         README 原创矢量图解
 spark-capture.mjs       本机私有 Markdown 草稿保存接口
 private/sparks/         未发表的短内容草稿（Git 忽略）
 content-admin.mjs       保存、修订冲突、备份和失败回滚
