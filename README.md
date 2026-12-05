@@ -8,10 +8,10 @@ Spark 是一项关于 **AI、思考与创造** 的方法论实验：让已有的
 
 *An experimental methodology for growing new material out of existing material, through AI-assisted thinking, creative connections, human judgment and publication.*
 
-[阅读原型源码](editorial-preview/index.html) · [首批 Sparks](editorial-preview/sparks.json) · [设计来源与原创性记录](DESIGN-NOTES.md)
+[在线阅读 Spark](https://pseudopau.github.io/Spark/) · [阅读原型源码](editorial-preview/index.html) · [首批 Sparks](editorial-preview/sparks.json) · [设计来源与原创性记录](DESIGN-NOTES.md)
 
 > **Status / Editorial 06 — Thinking in Connections**  
-> 当前是 AI 协作编辑、静态内容与可交互出版界面的原型。尚未接入运行时 LLM、外部知识库或自主再生产 Agent；尚未正式部署 GitHub Pages。
+> 当前是 AI 协作编辑、静态内容与可交互出版界面的原型。尚未接入运行时 LLM、外部知识库或自主再生产 Agent。独立出版界面已部署至 GitHub Pages。
 
 ## 01 / WHAT — 素材如何继续生长？
 
@@ -92,7 +92,7 @@ AI 降低了检索、比较、组合和制作的成本，但更多内容并不�
 | Materials | Markdown 原稿、JSON 导出、图片、私有 Markdown 捕捉 | 尚未统一索引其他项目与知识库 |
 | Spark Machine | 从公开 JSON 加载条目，随机洗牌抽取、回看、类型筛选 | 抽取不是 AI 生成；范围受已发表条目限制 |
 | Connections | 3 组写入网页代码的关联提案；每条 Spark 的关联问题预先编辑 | 不会在运行时主动发现新关系 |
-| Publication | 可操作首页、透镜、原稿阅读、索引与直达链接 | 尚未完成浏览器回归与正式部署 |
+| Publication | 可操作首页、透镜、原稿阅读、索引与直达链接 | 已部署，浏览器回归待完成 |
 | Authoring | 本地写作编辑、快速记录到私有 Markdown | 公开短内容仍需手动审核并编辑 JSON |
 
 这里的 UI 状态切换与数据读取是真实实现；认知层再生产目前由对话中的人与 AI 共同完成，再把结果编入网站。转盘不是整个方法的智能核心。
@@ -160,7 +160,7 @@ python3 -m http.server 4341 --bind 127.0.0.1 --directory ../spark-pages-preview
 
 打开 [http://127.0.0.1:4341/](http://127.0.0.1:4341/) 验收发布包。构建脚本对公开内容执行 manifest SHA-256 校验，只复制网页、已确认的 Sparks JSON、八篇正文 JSON、序言及原作坐标图，并生成静态入口。不将本地编辑器、备份、私有目录或整个仓库根目录作为部署产物。
 
-GitHub Pages 配置、实际浏览器测试及设计相似性复核尚未完成。正式发布应部署上述构建产物，而非仓库根目录。
+GitHub Pages 已通过 GitHub Actions 发布上述构建产物。实际浏览器测试及设计相似性复核尚待完成。
 
 ## 创作系统的边界
 
