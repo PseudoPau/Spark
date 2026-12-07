@@ -13,10 +13,10 @@
     "writings/graybox/07-strangeness-and-address.md": "59835d7c5724cc93a68dbf6708ed111299dec9313f7766956ddc2c8b2513ef5d",
     "writings/graybox/08-fragments-and-open-claims.md": "c0a034e933a317c20d8179b74cf5c32f775dd6658f3e79ba6dca36a6d18a4740",
     "assets/event-coordinate-map.png": "efc2e6034afefbca9e28e0da9efe97964ba55bdfa79b1c8714e586907bfb4d8f",
-    "scripts/build.py": "3f022722d2c2c15efa375e6a607176a8b64d06d400ee5ab6c84db5311315c93c",
+    "scripts/build.py": "8794fb6d4d9e6cbcd0995893e4b181f6f822135eaa3ead342d5021943bf30084",
     "collections.json": "aae81e50e88a1252fb36702d86eff79038791f8a37478f4ca3f2f138247d2ff8"
   },
-  "sourceDigest": "7094ce8c983a3d2e6febe1cafb291dde45b5efaff27d60087ed941ec1e47cd2b",
+  "sourceDigest": "56035e13ff32fafb38f7ad07eec314b3b5fc6f9833fa35f148e9b55a0e4e245a",
   "files": {
     "content.json": "cdf02425990d9400f108b8b3488b7b992c7a14d2f85fd2f224f7040d90cbb68d",
     "GRAYBOX.md": "fbaabaf887ac55c1cf772873d70e9cfcb33a428a677e9682f353cb988e824142",

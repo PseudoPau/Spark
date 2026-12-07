@@ -11,7 +11,7 @@ Spark 是一项关于 **AI、思考与创造** 的方法论实验：让已有的
 [阅读原型源码](editorial-preview/index.html) · [首批 Sparks](editorial-preview/sparks.json) · [设计来源与原创性记录](DESIGN-NOTES.md)
 
 > **Status / Editorial 06 — Thinking in Connections**  
-> 当前是 AI 协作编辑、静态内容与可交互出版界面的原型。尚未接入运行时 LLM、外部知识库或自主再生产 Agent；尚未正式部署 GitHub Pages。
+> 当前是 AI 协作编辑、静态内容与可交互出版界面的原型。尚未接入运行时 LLM、外部知识库或自主再生产 Agent；本分支已配置 Pages 发布流程，实际发布状态以工作流记录为准。
 
 ## 01 / WHAT — 素材如何继续生长？
 
@@ -92,7 +92,7 @@ AI 降低了检索、比较、组合和制作的成本，但更多内容并不�
 | Materials | Markdown 原稿、JSON 导出、图片、私有 Markdown 捕捉 | 尚未统一索引其他项目与知识库 |
 | Spark Machine | 从公开 JSON 加载条目，随机洗牌抽取、回看、类型筛选 | 抽取不是 AI 生成；范围受已发表条目限制 |
 | Connections | 3 组写入网页代码的关联提案；每条 Spark 的关联问题预先编辑 | 不会在运行时主动发现新关系 |
-| Publication | 可操作首页、透镜、原稿阅读、索引与直达链接 | 尚未完成浏览器回归与正式部署 |
+| Publication | 可操作首页、透镜、原稿阅读、索引与直达链接 | 浏览器回归仍待完成；发布状态以工作流记录为准 |
 | Authoring | 本地写作编辑、快速记录到私有 Markdown | 公开短内容仍需手动审核并编辑 JSON |
 
 这里的 UI 状态切换与数据读取是真实实现；认知层再生产目前由对话中的人与 AI 共同完成，再把结果编入网站。转盘不是整个方法的智能核心。
@@ -128,118 +128,65 @@ flowchart LR
 
 评估至少三个真实的再生产周期：新认识是否超出简单摘要？原始材料是否可复核？是否经得起反例？作者投入是否更多用于判断而非整理？新产物是否值得发表？先验证方法，再扩大自动化。
 
----
 
-## Run / Author / Publish
+## 内容来源与边界
 
-### 快速记录（本机）
+`editorial-preview/sparks.json` 是公开短内容的单一来源，摘录、编辑整理和 AI 新提议分别标明。关联选题与示意图属于编辑提案，私有草稿不自动发表；`draft` 标签不是访问控制。
 
-运行 `node server.mjs`，打开 [http://127.0.0.1:4340/editor/capture.html](http://127.0.0.1:4340/editor/capture.html)，也可以由原编辑器的「+ 新 Spark」进入。提交会生成独立 Markdown 草稿到 Git 忽略的 `private/sparks/`；不调用模型，不自动发布。正式发表需要另行编辑与审核。公开 Pages 构建不包含此入口及草稿目录。
+## 本地使用
 
-### 本地体验
-
-在仓库根目录运行：
-
-```sh
-python3 -m http.server 4341 --bind 127.0.0.1
-```
-
-浏览器打开 [http://127.0.0.1:4341/editorial-preview/](http://127.0.0.1:4341/editorial-preview/)。
-
-预览仅读取已有的公开导出包，不修改原稿、不调用模型。仅在本地可信环境运行该静态服务器；后续公开部署应仅打包出版界面及经过确认的公开内容，不发布本地编辑器或私有目录。
-
-### 发布准备
-
-使用 Python 3.9+，先验证现有内容导出，再构建独立的静态站点目录（指定一个尚不存在的输出目录）：
-
-```sh
-python3 scripts/build.py --check
-python3 scripts/build-pages.py --output ../spark-pages-preview
-python3 -m http.server 4341 --bind 127.0.0.1 --directory ../spark-pages-preview
-```
-
-打开 [http://127.0.0.1:4341/](http://127.0.0.1:4341/) 验收发布包。构建脚本对公开内容执行 manifest SHA-256 校验，只复制网页、已确认的 Sparks JSON、八篇正文 JSON、序言及原作坐标图，并生成静态入口。不将本地编辑器、备份、私有目录或整个仓库根目录作为部署产物。
-
-GitHub Pages 配置、实际浏览器测试及设计相似性复核尚未完成。正式发布应部署上述构建产物，而非仓库根目录。
-
-## 创作系统的边界
-
-- **Spark**：独立写作、阅读与实验性出版，维护原稿、目录、作者配图和修订；也可向下游提供可追溯的材料。
-- **Atlas**：个人作品与探索的漫游索引。它可以链接 Spark 和 Graybox，但有独立的视觉与交互体系。
-- **[Graybox](https://github.com/PseudoPau/graybox)**：独立作品。World 是可进入、可改变、持续演化的世界；项目主页用于介绍作品与提供体验入口。相关复盘、论述可在 Spark 独立发表并被引用。
-- **[Studio](https://github.com/PseudoPau/graybox/tree/codex/explore-studio)**：生产基础设施，负责组合、制作、修改、试错与周期生产，选取固定文章版本作为材料，不修改 Spark 原稿。
-
-同一正文只在 Spark 维护。下游保存可追溯快照，可以离线运行；保存文章不会直接发布 Graybox，也不会调用模型。Spark 的公开阅读体验不承担 Graybox 世界模拟，也不复制 Atlas 的地图导航。
-
-## 目录
-
-```text
-writings/graybox/       序言与八切片原稿，另含该文集的 TEXT-PLAN.md
-writings/notes/         后续独立笔记的约定位置
-assets/                原稿引用的作者配图
-collections.json        文集索引与状态
-scripts/build.py        当前 Graybox 文集的导出适配器
-scripts/build-pages.py  仅含公开出版内容的静态发布包构建器
-exports/graybox/        可再生成的公开内容包，禁止直接编辑
-public/editor/         从 Graybox 迁入的本机正文编辑器
-public/reader/         导出内容的本机阅读预览
-editorial-preview/     独立出版物、Spark Machine 和公开短内容
-docs/diagrams/         README 原创矢量图解
-spark-capture.mjs       本机私有 Markdown 草稿保存接口
-private/sparks/         未发表的短内容草稿（Git 忽略）
-content-admin.mjs       保存、修订冲突、备份和失败回滚
-MIGRATION.json          首批原稿的来源提交与逐文件摘要
-```
-
-本仓库公开，提交进 Git 的草稿也会公开。未准备公开的写作放在被忽略的 `private/`，不加入公开导出。`draft` 标签不是访问控制。
-
-## 写作与预览
-
-需要 Node 和 Python 3，无额外 npm 依赖。
+需要 Node 与 Python 3，无额外 npm 依赖：
 
 ```sh
 node server.mjs
 ```
 
-打开 `http://127.0.0.1:4340/` 编辑已有八篇文章，`/reader/index.html` 阅读导出版本。用 `SPARK_PORT` 指定端口，用 `SPARK_PYTHON` 指定 Python 解释器。
+- [正文编辑器](http://127.0.0.1:4340/)：编辑现有八篇文章，保存时备份、校验版本并重建导出。
+- 出版预览：按下方命令构建静态包后，在 4341 端口阅读；编辑服务只提供编辑器与导出阅读器。
+- [快速记录](http://127.0.0.1:4340/editor/capture.html)：保存到 Git 忽略的 `private/sparks/`，不自动发布。
+- [导出阅读器](http://127.0.0.1:4340/reader/index.html)：查看固定正文版本。
 
-也可直接编辑 Markdown，再执行：
+`SPARK_PORT` 与 `SPARK_PYTHON` 可指定端口和 Python。编辑器维护当前文集，不负责新建、删除或重排文章；新原稿可先写 Markdown，其他文集不会自动进入现有导出器。
+
+## 构建与验证
 
 ```sh
 python3 scripts/build.py
 python3 scripts/build.py --check
+node --test tests/content-admin.mjs
+python3 -m unittest discover -s tests -p 'test_*.py'
+# --output 必须是尚不存在的目录
+python3 scripts/build-pages.py --output ../spark-pages-preview
+python3 -m http.server 4341 --bind 127.0.0.1 --directory ../spark-pages-preview
 ```
 
-编辑器维护当前 Graybox 文集的标题、问题、分组和正文；保存前备份到忽略目录 `data/text-backups/`。导出失败会恢复本次原稿与上一个完整内容包。新增文章可直接写 Markdown；当前界面不负责新建、删除或重排文章。自动导出目前只适配已有 Graybox 文集，其他写作可先独立存放，不会被默认发布。
+打开 [静态发布包](http://127.0.0.1:4341/)。若同名目录已存在，另选新的输出目录；不覆盖已有预览。
 
-## 导出契约
+公开包只含出版页面、已确认的 Sparks、正文 JSON、序言、坐标图与入口。构建按 manifest 验证 SHA-256，不复制本地编辑器、私有草稿或备份；不能把仓库根目录直接作为公开部署产物。
 
-`exports/graybox/manifest.json` 使用 `spark-export-v1`：记录文集 ID、来源文件摘要、来源总摘要和每个输出文件的 SHA-256。
+## 下一步
 
-- `content.json`：`spark-reader-v1`，提供稳定 `chapter-01`—`chapter-08`、标题、问题、分组、摘要与经过转义的正文 HTML。
-- `GRAYBOX.md`：完整连续阅读版。
-- `writings/`：这次导出的原稿快照。
-- `assets/`：该版本需要的配图。
+先用三个真实再生产周期检验新问题、证据、反例与作者判断的价值，再收敛首页文本和内容机制，并完成桌面 / 手机、键盘 / 触控、reduced-motion、直达链接和历史返回的实际浏览器验收，再确认发布候选；本分支的 Pages 工作流只构建白名单公开包，正式发布状态以实际运行记录为准。新增 Notes 和可运行实验须有真实原稿或产物，不为填满页面而生成；不把本地记录做成自动发表。
 
-构建不读取其他仓库、不请求网络、不调用模型。新包完整生成后再替换旧包，避免半成品成为下游输入。校验和用于检测内容变化，不是署名认证。
+## 原稿、导出与下游
 
-## 更新 Graybox
+| 位置 | 职责 |
+| --- | --- |
+| `writings/` / `assets/` / `collections.json` | 唯一原稿、作者配图、文集索引 |
+| `editorial-preview/` | 出版界面与公开短内容 |
+| `public/editor/` / `public/reader/` | 本机编辑、快速记录和阅读工具 |
+| `content-admin.mjs` / `spark-capture.mjs` | 保存、冲突检查、备份、回滚与私有记录 |
+| `scripts/` | 文集导出、校验与公开发布包 |
+| `exports/graybox/` | 可再生成的固定快照，禁止直接编辑 |
+| `MIGRATION.json` | 首批原稿来源提交与逐文件摘要 |
 
-在 Spark 构建成功后，在同级 Graybox 仓库执行：
+导出契约 `spark-export-v1` 保存来源文件和输出摘要；`spark-reader-v1` 保持稳定的 `chapter-01`—`chapter-08`。构建离线运行，完整生成后再替换旧包，失败恢复上一个完整版本。重复的导出文件是离线发布与下游复现所需，不能当作无用副本删除。
+
+更新 Graybox 时，在同级 Graybox 仓库运行：
 
 ```sh
 python3 scripts/sync-spark.py --source ../spark/exports/graybox
 python3 scripts/sync-spark.py --check
 ```
 
-然后分别提交 Spark 原稿与 Graybox 更新后的快照。两边不要求同时部署。Graybox 的策展参照、展品档案和场景不属于 Spark。
-
-## 首批迁移与验证
-
-首批为 Graybox 序言、八切片、原作坐标图和文集写作计划。序言、八篇正文和坐标图逐文件保持原始字节；来源记录在 `MIGRATION.json`。旧 Git 历史仍在 Graybox，不伪造迁移前的 Spark 提交。
-
-```sh
-node --test tests/content-admin.mjs
-python3 -m unittest discover -s tests -p 'test_*.py'
-python3 scripts/build.py --check
-```
+分别提交原稿与下游快照，不要求同时部署。Graybox 的场景、策展档案与 Reference Book 由其自身维护；Studio 是独立生产探索，不是 Spark 运行或发表的前提。原稿、配图、迁移记录和导出契约继续保留。

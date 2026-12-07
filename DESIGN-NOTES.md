@@ -1,6 +1,10 @@
 # Spark / Design notes
 
-## Editorial 04 — A little confusion
+## Current preview — Editorial 06 / Thinking in connections
+
+The current entry is `editorial-preview/index.html`, with ten published Sparks and the existing Graybox issue. Connection topics and diagrams are editorial proposals; they are not new author-approved essays. The earlier Editorial 04 notes below preserve the visual rationale and provenance. They are not a separate runnable edition or a replacement for the current README. Actual desktop/mobile and accessibility review, final editorial approval and Pages release are still pending.
+
+## Editorial 04 — A little confusion (historical rationale)
 
 Spark is an independent interactive publication, not the Graybox world or the Atlas portfolio map. The current issue uses the existing Graybox collection; it is not a newly authored retrospective.
 

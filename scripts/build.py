@@ -94,7 +94,6 @@ PARTS = {
     3: "我们怎样组织和建造世界",
     5: "作品怎样交出，又怎样继续",
 }
-IMAGE = re.compile(r"!\[([^\]\n]*)\]\(<?([^\n)>]+)>?\)")
 
 
 def image_for_book(match):
