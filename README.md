@@ -6,7 +6,9 @@
 
 [阅读 Spark](https://pseudopau.github.io/Spark/editorial-preview/) · [Graybox 文集](https://pseudopau.github.io/Spark/editorial-preview/#contents) · [短内容档案](https://pseudopau.github.io/Spark/editorial-preview/#sparks) · [图像与来源](docs/FIGURE-SOURCES.md)
 
-当前版本 **Editorial 08**：精选关联 → Sparks → Graybox 文集 → 制作方法 → 档案。收录 10 条已发表短内容、8 篇文章和原稿目录。正文与编辑补充区分呈现；3 幅原创交互图附原稿依据，原作坐标图保留原图与图注。关联题目和假说是编辑提案，不是运行时 AI 生成，也不代表已验证的知识。
+当前版本 **Editorial 09 — Optical playground**：**探索 / 阅读 / 来源**。首页让透镜、转盘、原作图、文字与示意共享一张可重组的桌面；十个转盘扇区对应十条已发表 Sparks，选中材料后联动文章与构图。可以拖动、旋转、重组，或直接进入安静的八篇正文。引用与编辑示意仍明确区分。
+
+[交互框架与素材盘点](docs/OPTICAL-ARCHITECTURE.md) · [实际检查与交互录屏](docs/evidence/editorial-09/README.md)
 
 ## 阅读与编辑
 
@@ -34,6 +36,7 @@ node server.mjs
 | `writings/graybox/`、`assets/`、`collections.json` | 原稿、原作配图与文集索引 |
 | `editorial-preview/index.html` | 出版页面结构；保留既有公开地址 |
 | `editorial-preview/publication.css`、`publication.js` | 布局、浏览与阅读交互 |
+| `editorial-preview/optical-model.js`、`optical-desk.js`、`optical-desk.css` | 内容构图、透镜、扇区选择、素材输入与运动 |
 | `editorial-preview/reading-diagrams.js` | 原创图解、切换状态与引用依据 |
 | `editorial-preview/sparks.json` | 公开短内容的单一来源 |
 | `public/reader/typography.css` | 公开出版物与本地阅读器共用的正文排版 |
@@ -47,14 +50,14 @@ node server.mjs
 
 ```sh
 python3 scripts/build.py --check
-node --test tests/content-admin.mjs
+node --test tests/content-admin.mjs tests/optical-model.mjs
 python3 -m unittest discover -s tests -p 'test_*.py'
 # 使用本机已有 Playwright 和 Chrome；不增加项目依赖
 PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs \
 CHROME_PATH=/absolute/path/to/chrome node tests/publication-browser.mjs
 ```
 
-浏览器检查覆盖八篇正文、原作图片、图注与引用、序言、段落直达、图解切换、键盘、历史、返回位置、320/390/768px 布局和 reduced motion。[本次检查记录](docs/evidence/editorial-08/README.md) 区分技术验证与作者审美判断。
+浏览器检查覆盖真实拨盘、素材拖动/旋转、共享透镜位置、重组、触控模拟、正常运动的提交时机及录屏；继续检查八篇正文、原作图注、序言、段落直达、键盘/历史/返回、320/390/768px 与 reduced motion。[本次检查记录](docs/evidence/editorial-09/README.md) 区分技术验证与作者审美判断。
 
 ## 发布与关联档案
 

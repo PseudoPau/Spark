@@ -25,6 +25,7 @@
     />
     <link rel="stylesheet" href="../reader/typography.css" />
     <link rel="stylesheet" href="./publication.css" />
+    <link rel="stylesheet" href="./optical-desk.css" />
   </head>
   <body>
     <a class="skip" href="#main">跳到内容</a>
@@ -34,10 +35,11 @@
           >spark<span>⁕</span></a
         ><span class="tag">INDEPENDENT PUBLICATION</span>
         <nav aria-label="主导航">
-          <a href="#featured">精选</a><a href="#sparks">Sparks</a
-          ><a href="#contents">文集</a><a href="#archive">档案</a>
+          <a href="#explore">探索 <small>PLAY</small></a
+          ><a href="#contents">阅读 <small>READ</small></a
+          ><a href="#archive">来源 <small>SOURCES</small></a>
         </nav>
-        <button id="pause" aria-pressed="false" aria-label="暂停装饰动画">
+        <button id="pause" aria-pressed="false" aria-label="暂停动态">
           PAUSE</button
         ><button id="index" hidden disabled>INDEX ↗</button>
       </header>
@@ -47,119 +49,138 @@
         </p>
         <div id="home" hidden>
           <section class="mast">
-            <div class="sub">
-              <span>NOTES, ESSAYS &amp; OTHER ACCIDENTS.</span
-              ><span>VOL. 01 / ONGOING</span>
+            <div>
+              <div class="sub">NOTES, ESSAYS &amp; OTHER ACCIDENTS.</div>
+              <h1>spark<span class="star" aria-hidden="true">⁕</span></h1>
             </div>
-            <h1>spark<span class="star" aria-hidden="true">⁕</span></h1>
             <div class="mast-intention">
-              <p>一份关于尚未成形的思想的出版物。</p>
-              <p>写作、观察与意外的联系。<br />让材料继续生长。</p>
-              <a href="#contents">打开本期文集 <span>↗</span></a>
+              <p>思想并不止于它被表达的那一刻。</p>
+              <p>
+                从一个问题出发，穿过不同的材料。<br />一份可以玩、可以读、可以继续发生的出版物。
+              </p>
             </div>
+            <a class="mast-read" href="#contents">直接去读 <span>↘</span></a>
           </section>
-          <section
-            class="featured"
-            id="featured"
-            aria-labelledby="featured-question"
-          >
+          <section id="explore" class="explore" aria-labelledby="explore-title">
             <div class="section-head">
-              <span>01 / A CONNECTION</span
-              ><span id="feature-number">EDITORIAL PROPOSAL / 001</span>
+              <span id="explore-title">01 / EXPLORE · 透过材料看想法</span
+              ><span>DRAG · TURN · RECOMPOSE</span>
             </div>
-            <div class="feature-layout">
-              <div class="feature-sources">
-                <div class="material-pair">
-                  <a
-                    id="feature-a-link"
-                    class="material material-a"
-                    href="#spark-001"
-                    ><small id="feature-a-label"
-                      >MATERIAL A / CREATE JUNIOR</small
+            <div class="optical-desk">
+              <div class="desk-surface">
+                <div class="stage" id="stage" aria-label="透镜与可重组素材">
+                  <div class="desk-grid" aria-hidden="true"></div>
+                  <svg
+                    class="desk-relations"
+                    viewBox="0 0 1000 600"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <path id="desk-threads" d="" />
+                    <circle id="desk-registration" r="7" />
+                  </svg>
+                  <div class="desk-world" id="desk-world">
+                    <div class="number" id="fig"></div>
+                    <div class="headline" aria-hidden="true">
+                      <span id="headline"></span>
+                    </div>
+                    <button
+                      class="desk-object object-map"
+                      data-material="map"
+                      aria-label="事件坐标原作图：拖动；方向键移动，R 旋转"
                     >
-                    <div
-                      class="material-figure"
-                      id="feature-figure"
-                      aria-hidden="true"
+                      <img
+                        src="../exports/graybox/assets/event-coordinate-map.png"
+                        alt="事件坐标原作图"
+                        width="1500"
+                        height="1500"
+                        draggable="false"
+                      /><span>FIG. 01 / 原作</span>
+                    </button>
+                    <button
+                      class="desk-object object-chair"
+                      data-material="chair"
+                      aria-label="椅子示意：拖动；方向键移动，R 旋转"
                     >
-                      <svg viewBox="0 0 300 150">
-                        <g stroke="currentColor" stroke-width="1.5" fill="none">
+                      <svg viewBox="0 0 300 180" aria-hidden="true">
+                        <g stroke="currentColor" stroke-width="1.8" fill="none">
                           <path
-                            d="M88 14L201 32 197 82 84 61Z M84 61L60 132M197 82L219 143M84 61L197 82M111 18L108 67M169 27L166 76M60 132L219 143"
+                            d="M88 14L201 32 197 82 84 61Z M84 61L60 152M197 82L219 163M84 61L197 82M111 18L108 67M169 27L166 76M60 152L219 163"
                           />
                           <ellipse cx="142" cy="72" rx="67" ry="18" />
                           <path
                             d="M36 111L249 39M30 108L40 114M245 35L253 43"
                             stroke="#ff4e27"
                           />
-                        </g>
-                      </svg>
-                    </div>
-                    <small class="figure-note"
-                      >SCHEMATIC / NOT A PROTOTYPE PHOTO</small
-                    ><strong id="feature-a-text">制作的门槛正在降低。</strong
-                    ><small>查看相关材料 ↗</small></a
-                  ><a
-                    id="feature-b-link"
-                    class="material material-b"
-                    href="#chapter-01"
-                    ><small id="feature-b-label">MATERIAL B / GRAYBOX</small
-                    ><strong id="feature-b-text">创作者也在被创造。</strong
-                    ><small id="feature-b-note"
-                      >ESSAY 01 / 阅读原稿 ↗</small
-                    ></a
+                        </g></svg
+                      ><span>身体 × 材料 × 结构</span>
+                    </button>
+                    <button
+                      class="desk-object object-frame"
+                      data-material="frame"
+                      aria-label="空间绘图示意：拖动；方向键移动，R 旋转"
+                    >
+                      <svg viewBox="0 0 300 180" aria-hidden="true">
+                        <g fill="none" stroke="currentColor" stroke-width="1">
+                          <path
+                            d="M30 130L170 167 270 104 130 67Z M30 130V42L170 79V167M170 79L270 16V104M30 42L130 5 270 16 170 79M130 5V67"
+                          />
+                          <path
+                            d="M80 143V55M220 136V48M80 55L220 48"
+                            stroke="#ff4e27"
+                          />
+                          <path
+                            d="M14 151L283 86M98 176L210 7"
+                            stroke-dasharray="3 5"
+                          />
+                        </g></svg
+                      ><span>DRAWING / 编辑示意</span>
+                    </button>
+                    <button
+                      class="desk-object object-quote"
+                      data-material="quote"
+                      aria-label="作者摘录：拖动；方向键移动，R 旋转"
+                    >
+                      <small>FROM ESSAY 07</small
+                      ><strong>一小段<br />困惑。</strong
+                      ><span>十分钟也好。</span>
+                    </button>
+                  </div>
+                  <div class="under" aria-hidden="true">
+                    <div class="lens-world" id="lens-world"></div>
+                    <div class="alt" id="alt"></div>
+                  </div>
+                  <button
+                    class="lens"
+                    id="lens"
+                    aria-label="拖动透镜揭示文章问题；方向键移动，回车复位"
                   >
+                    <span class="lens-label">换个角度 ↗</span
+                    ><i aria-hidden="true"></i>
+                  </button>
+                  <div class="stage-foot">
+                    <span id="lens-position">X 72 / Y 45</span
+                    ><span id="desk-state">拖动圆镜，也可以挪动图像。</span>
+                  </div>
                 </div>
-                <p class="figure-caption">
-                  原创编辑示意 ·
-                  <a href="#chapter-01" id="feature-citation"
-                    >依据：Graybox 第一篇</a
-                  >
-                </p>
-                <div class="feature-join" aria-hidden="true">
-                  <svg viewBox="0 0 600 62" preserveAspectRatio="none">
-                    <path
-                      d="M150 0V21H450V0M300 21V58M294 51L300 58 306 51"
-                      stroke="currentColor"
-                      fill="none"
-                      vector-effect="non-scaling-stroke"
-                    /></svg
-                  ><span>RECOMPOSE</span>
+                <div class="desk-tools">
+                  <div>
+                    <button id="prev" aria-label="上一篇">←</button
+                    ><span id="count"></span
+                    ><button id="next" aria-label="下一篇">→</button>
+                  </div>
+                  <button id="desk-recompose">重组 ↻</button
+                  ><button id="desk-rotate">转一转 ↗</button
+                  ><button id="reset">复位</button
+                  ><button id="read" class="primary">进入这篇文章 ↗</button>
                 </div>
               </div>
-              <div class="feature-result" id="feature-result">
-                <small>NEW QUESTION / AI-HUMAN EDITORIAL PROPOSAL</small>
-                <h2 id="featured-question">当制作变得廉价，什么变得昂贵？</h2>
-                <p id="feature-summary">或许真正昂贵的，正在从制作转向判断。</p>
-                <button id="feature-follow" aria-expanded="false">
-                  FOLLOW THE THOUGHT ↗
-                </button>
-                <div id="feature-detail" class="feature-detail" hidden>
-                  <p id="feature-hypothesis"></p>
-                  <p id="feature-counter"></p>
-                  <small
-                    >开放问题 · AI 编辑提议，不代表作者已经形成结论。</small
-                  >
+              <aside class="desk-rail">
+                <div class="rail-kicker">
+                  <span>SPARK SELECTOR</span
+                  ><span id="draw-count">DRAW / 00</span>
                 </div>
-              </div>
-            </div>
-            <div class="feature-nav">
-              <button id="feature-prev" aria-label="上一个关联选题">←</button
-              ><span id="feature-count">01 / 03</span
-              ><button id="feature-next" aria-label="下一个关联选题">→</button
-              ><span class="feature-note">THINKING IN CONNECTIONS.</span>
-            </div>
-          </section>
-          <section
-            class="spark-section"
-            id="spark-zone"
-            aria-labelledby="spark-section-title"
-          >
-            <div class="section-head">
-              <span>02 / SPARKS</span><span>ACCIDENTAL ENCOUNTERS.</span>
-            </div>
-            <div class="spark-machine">
-              <div class="machine-side">
+                <h2>让下一次相遇<br />发生。</h2>
                 <button
                   id="spin-wheel"
                   class="spin-wheel"
@@ -213,11 +234,21 @@
                     /></svg
                   ><span>SPIN / 转动</span>
                 </button>
-                <div class="machine-caption">
-                  <span>NO PARTICULAR ORDER.</span
-                  ><span id="draw-count">DRAW / 00</span>
+                <p class="dial-instruction">
+                  点击或拨动转盘。<br />指针停在哪里，就遇见哪一份材料。
+                </p>
+                <div class="desk-inspector">
+                  <span class="eyebrow">手边的材料</span>
+                  <h3 id="desk-focus-name">事件坐标原作</h3>
+                  <p id="desk-focus-copy">
+                    个人经历与公共历史，在同一组坐标里相遇。
+                  </p>
+                  <a id="desk-focus-source" href="#chapter-04">出处与原稿 ↗</a>
                 </div>
-              </div>
+              </aside>
+            </div>
+            <p id="question-line" class="question-line" aria-live="polite"></p>
+            <div class="selected-spark" id="spark-zone">
               <div class="spark-card" id="spark-card" aria-live="polite">
                 <div class="spark-meta" id="spark-meta">LOADING / 001</div>
                 <h2 id="spark-section-title">A new spark.</h2>
@@ -225,34 +256,126 @@
                 <div class="spark-source" id="spark-source"></div>
                 <a id="spark-direct" href="#sparks">查看这条 Spark ↗</a>
               </div>
-            </div>
-            <div class="spark-actions">
-              <button id="spark-previous" disabled>← PREVIOUS</button
-              ><button id="spark-recompose" disabled aria-expanded="false">
-                ↻ MAKE A CONNECTION</button
-              ><button id="spark-next" disabled>ANOTHER SPARK →</button>
-            </div>
-            <section id="connection" class="connection" hidden>
-              <small>RECOMPOSE / AI 编辑提出的关联问题</small>
-              <h3 id="connection-question"></h3>
-              <a id="connection-link">阅读相关原稿 ↗</a>
-            </section>
-            <div id="spark-error" role="status" hidden></div>
-            <section id="making" class="making">
-              <div class="section-head">
-                <span>SELECTED FRAGMENTS</span
-                ><a href="#sparks">ALL SPARKS ↗</a>
+              <div class="spark-actions">
+                <button id="spark-previous" disabled>← PREVIOUS</button
+                ><button id="spark-recompose" disabled aria-expanded="false">
+                  ↻ MAKE A CONNECTION</button
+                ><button id="spark-next" disabled>ANOTHER SPARK →</button>
               </div>
-              <h2>仍在发生的想法。</h2>
-              <div class="spark-recent" id="spark-recent"></div>
-              <p class="making-note">
-                实验设想、阶段性认识与未完成的问题。这里的实验设想尚不等于已完成的作品。
-              </p>
+              <section id="connection" class="connection" hidden>
+                <small>RECOMPOSE / AI 编辑提出的关联问题</small>
+                <h3 id="connection-question"></h3>
+                <a id="connection-link">阅读相关原稿 ↗</a>
+              </section>
+            </div>
+            <p id="spark-error" role="status" hidden></p>
+            <div class="explore-route">
+              <span>继续让材料相遇，或沿着文章读下去。</span
+              ><a href="#sparks">10 条 Sparks 索引 ↗</a
+              ><a href="#contents">8 篇文章 ↘</a>
+            </div>
+            <section
+              class="featured"
+              id="featured"
+              aria-labelledby="featured-question"
+            >
+              <div class="section-head">
+                <span>FOLLOW A CONNECTION / 关联台</span
+                ><span id="feature-number">EDITORIAL PROPOSAL / 001</span>
+              </div>
+              <div class="feature-layout">
+                <div class="feature-sources">
+                  <div class="material-pair">
+                    <a
+                      id="feature-a-link"
+                      class="material material-a"
+                      href="#spark-001"
+                      ><small id="feature-a-label"
+                        >MATERIAL A / CREATE JUNIOR</small
+                      >
+                      <div
+                        class="material-figure"
+                        id="feature-figure"
+                        aria-hidden="true"
+                      >
+                        <svg viewBox="0 0 300 150">
+                          <g
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            fill="none"
+                          >
+                            <path
+                              d="M88 14L201 32 197 82 84 61Z M84 61L60 132M197 82L219 143M84 61L197 82M111 18L108 67M169 27L166 76M60 132L219 143"
+                            />
+                            <ellipse cx="142" cy="72" rx="67" ry="18" />
+                            <path
+                              d="M36 111L249 39M30 108L40 114M245 35L253 43"
+                              stroke="#ff4e27"
+                            />
+                          </g>
+                        </svg>
+                      </div>
+                      <small class="figure-note"
+                        >SCHEMATIC / NOT A PROTOTYPE PHOTO</small
+                      ><strong id="feature-a-text">制作的门槛正在降低。</strong
+                      ><small>查看相关材料 ↗</small></a
+                    ><a
+                      id="feature-b-link"
+                      class="material material-b"
+                      href="#chapter-01"
+                      ><small id="feature-b-label">MATERIAL B / GRAYBOX</small
+                      ><strong id="feature-b-text">创作者也在被创造。</strong
+                      ><small id="feature-b-note"
+                        >ESSAY 01 / 阅读原稿 ↗</small
+                      ></a
+                    >
+                  </div>
+                  <p class="figure-caption">
+                    原创编辑示意 ·
+                    <a href="#chapter-01" id="feature-citation"
+                      >依据：Graybox 第一篇</a
+                    >
+                  </p>
+                  <div class="feature-join" aria-hidden="true">
+                    <svg viewBox="0 0 600 62" preserveAspectRatio="none">
+                      <path
+                        d="M150 0V21H450V0M300 21V58M294 51L300 58 306 51"
+                        stroke="currentColor"
+                        fill="none"
+                        vector-effect="non-scaling-stroke"
+                      /></svg
+                    ><span>RECOMPOSE</span>
+                  </div>
+                </div>
+                <div class="feature-result" id="feature-result">
+                  <small>NEW QUESTION / AI-HUMAN EDITORIAL PROPOSAL</small>
+                  <h2 id="featured-question">当制作变得廉价，什么变得昂贵？</h2>
+                  <p id="feature-summary">
+                    或许真正昂贵的，正在从制作转向判断。
+                  </p>
+                  <button id="feature-follow" aria-expanded="false">
+                    FOLLOW THE THOUGHT ↗
+                  </button>
+                  <div id="feature-detail" class="feature-detail" hidden>
+                    <p id="feature-hypothesis"></p>
+                    <p id="feature-counter"></p>
+                    <small
+                      >开放问题 · AI 编辑提议，不代表作者已经形成结论。</small
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="feature-nav">
+                <button id="feature-prev" aria-label="上一个关联选题">←</button
+                ><span id="feature-count">01 / 03</span
+                ><button id="feature-next" aria-label="下一个关联选题">→</button
+                ><span class="feature-note">THINKING IN CONNECTIONS.</span>
+              </div>
             </section>
           </section>
           <section id="issue" class="publication" aria-labelledby="issue-title">
             <div class="section-head">
-              <span>03 / THE LONG READ</span><span>ISSUE 001 · 08 ESSAYS</span>
+              <span>02 / READ</span><span>ISSUE 001 · 08 ESSAYS</span>
             </div>
             <div class="issue-heading">
               <div>
@@ -272,108 +395,60 @@
               ><button id="compose" aria-pressed="false">↻ RECOMPOSE</button>
             </div>
             <div id="collection" class="collection" data-view="index"></div>
-            <details class="optical-experiment">
-              <summary>
-                换一种观看方式 <span>INTERACTIVE READING EXPERIMENT ↗</span>
-              </summary>
-              <div class="intro">
-                <span>GRAYBOX / <span id="total"></span> ESSAYS</span
-                ><span>01 — WHAT IS OUTSIDE THE FRAME?</span>
-              </div>
-              <section class="stage" id="stage" aria-label="观看条件实验">
-                <div class="marks"></div>
-                <div class="number" id="fig"></div>
-                <div class="headline" aria-hidden="true">
-                  <span id="headline"></span>
-                </div>
-                <div class="under" aria-hidden="true">
-                  <div class="alt" id="alt"></div>
-                </div>
-                <button
-                  class="lens"
-                  id="lens"
-                  aria-label="拖动观察透镜；方向键移动，回车复位"
-                ></button>
-                <div class="stage-foot">
-                  <span id="lens-position">X 72 / Y 45</span
-                  ><span>DRAG THE LENS ↗</span>
-                </div>
-              </section>
-              <p
-                id="question-line"
-                class="question-line"
-                aria-live="polite"
-              ></p>
-              <div class="tools">
-                <div>
-                  <button id="prev" aria-label="上一篇">←</button>
-                  <span id="count"></span>
-                  <button id="next" aria-label="下一篇">→</button>
-                </div>
-                <button id="reset">RESET</button
-                ><button class="primary" id="read">READ ESSAY ↗</button>
-              </div>
-
-              <p class="figure-caption">
-                编辑交互 ·
-                拖动透镜或用方向键，改变标题与问题的相遇位置。正文保持原样。
-              </p>
-            </details>
-            <section class="artifact" id="artifact" hidden>
-              <a id="map-open"
-                ><img
-                  id="map"
-                  alt="以个人位置为原点的事件坐标原作图"
-                  loading="lazy"
-              /></a>
+          </section>
+          <section id="archive" class="archive" aria-labelledby="archive-title">
+            <div class="section-head">
+              <span>03 / SOURCES &amp; ARCHIVE</span
+              ><span>FOLLOW THE MATERIAL.</span>
+            </div>
+            <h2 id="archive-title">每份材料，<br />都有来处。</h2>
+            <div class="source-directory">
               <div>
-                <small>FROM THE ARCHIVE / FIG. 01</small>
-                <h2>我是世界的绝对中心。</h2>
-                <p>投影与位置 · 原作坐标图</p>
-                <button class="mapread" id="map-read">阅读相关原稿 ↗</button>
-                <p class="figure-caption">
-                  图 01 · 作者原稿配图。来源：Graybox 第四篇。
-                </p>
+                <span class="eyebrow">ORIGINAL MATERIAL / 原始材料</span>
+                <div class="archive-row">
+                  <strong>10 Sparks</strong
+                  ><button id="all-sparks" aria-expanded="false" disabled>
+                    ALL SPARKS ↗
+                  </button>
+                </div>
+                <div class="archive-row">
+                  <strong>Graybox · 原稿</strong
+                  ><a
+                    href="https://github.com/PseudoPau/Spark/tree/main/writings/graybox"
+                    >八篇文章与目录 ↗</a
+                  >
+                </div>
+                <div class="archive-row">
+                  <strong>图像与 Diagram</strong
+                  ><a
+                    href="https://github.com/PseudoPau/Spark/blob/main/docs/FIGURE-SOURCES.md"
+                    >逐项来源与依据 ↗</a
+                  >
+                </div>
               </div>
-            </section>
-          </section>
-          <section id="method" class="method">
-            <div class="section-head">
-              <span>04 / BEHIND THE SCENES</span
-              ><span>THE REPRODUCTION LOOP</span>
-            </div>
-            <h2>Nothing really ends.</h2>
-            <div
-              class="method-loop"
-              aria-label="观看、表征、创造、判断、生产，再次观看"
-            >
-              <span>01<br />观看</span><span>02<br />表征</span
-              ><span>03<br />创造</span
-              ><span class="judgment">04<br />判断</span
-              ><span>05<br />生产</span>
-            </div>
-            <div class="loop-return" aria-hidden="true">
-              ↳ NEW WORK BECOMES MATERIAL AGAIN ↰
-            </div>
-            <p>
-              已有的写作、项目、图像和实验，可以在新的关系中继续产生问题与作品。AI
-              参与发现、关联与提出假说；作者决定什么值得继续、修订与发表。
-            </p>
-            <p class="method-note">
-              当前的关联由人与 AI
-              共同编辑，不是实时自动生成。原始材料、编辑提议与作者原文保持可区分。
-            </p>
-          </section>
-          <section id="archive" class="archive">
-            <div class="section-head">
-              <span>05 / THE ARCHIVE</span><span>INDEX / OPEN ENDS</span>
-            </div>
-            <h2>Everything is material.</h2>
-            <div class="archive-row">
-              <strong>Sparks</strong
-              ><button id="all-sparks" aria-expanded="false" disabled>
-                ALL SPARKS ↗
-              </button>
+              <div>
+                <span class="eyebrow"
+                  >REFERENCES &amp; PROCESS / 参考与过程</span
+                >
+                <div class="archive-row">
+                  <strong>Sutéra</strong
+                  ><a href="https://www.sutera.ch/">视觉与探索参考 ↗</a>
+                </div>
+                <div class="archive-row">
+                  <strong>交互框架</strong
+                  ><a
+                    href="https://github.com/PseudoPau/Spark/blob/main/docs/OPTICAL-ARCHITECTURE.md"
+                    >材料与动作的关系 ↗</a
+                  >
+                </div>
+                <div class="archive-row">
+                  <strong>制作档案</strong
+                  ><a
+                    href="https://github.com/PseudoPau/Spark/tree/main/docs/evidence"
+                    >版本、实际检查与录屏 ↗</a
+                  >
+                </div>
+              </div>
             </div>
             <section id="spark-archive" hidden>
               <div class="section-head">
@@ -387,20 +462,36 @@
               </div>
               <div id="spark-list" class="spark-list"></div>
             </section>
-            <div class="archive-row">
-              <strong>Notes &amp; Experiments</strong
-              ><a href="#making">IN THE MAKING ↗</a>
-            </div>
-            <p class="archive-note">
-              独立随笔与可运行实验仍在整理；现阶段可浏览已发表的短问题及实验设想。
-            </p>
-            <div class="archive-row">
-              <strong>Publications</strong><a href="#issue">GRAYBOX / 001 ↗</a>
-            </div>
-            <div class="archive-row">
-              <strong>Sources &amp; colophon</strong
-              ><a href="#colophon">图像、出处与制作说明 ↓</a>
-            </div>
+            <details class="method-disclosure">
+              <summary>材料如何继续生长？ <span>ABOUT SPARK ↗</span></summary>
+              <section id="method" class="method">
+                <div class="section-head">
+                  <span>04 / BEHIND THE SCENES</span
+                  ><span>THE REPRODUCTION LOOP</span>
+                </div>
+                <h2>Nothing really ends.</h2>
+                <div
+                  class="method-loop"
+                  aria-label="观看、表征、创造、判断、生产，再次观看"
+                >
+                  <span>01<br />观看</span><span>02<br />表征</span
+                  ><span>03<br />创造</span
+                  ><span class="judgment">04<br />判断</span
+                  ><span>05<br />生产</span>
+                </div>
+                <div class="loop-return" aria-hidden="true">
+                  ↳ NEW WORK BECOMES MATERIAL AGAIN ↰
+                </div>
+                <p>
+                  已有的写作、项目、图像和实验，可以在新的关系中继续产生问题与作品。AI
+                  参与发现、关联与提出假说；作者决定什么值得继续、修订与发表。
+                </p>
+                <p class="method-note">
+                  当前的关联由人与 AI
+                  共同编辑，不是实时自动生成。原始材料、编辑提议与作者原文保持可区分。
+                </p>
+              </section>
+            </details>
           </section>
         </div>
         <div class="read-progress" id="progress" hidden></div>

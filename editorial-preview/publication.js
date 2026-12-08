@@ -1,5 +1,8 @@
 "use strict";
 import { renderDiagram, manuscripts } from "./reading-diagrams.js";
+import { createOpticalDesk } from "./optical-desk.js";
+let desk = null;
+let homeChapter = 0;
 const $ = (id) => document.getElementById(id);
 const exportURL = new URL("../exports/graybox/content.json", location.href);
 const assetBase = new URL("./", exportURL);
@@ -10,7 +13,7 @@ let chapters = [],
   y = 45,
   drag = false,
   homeScroll = 0,
-  mode = "index",
+  mode = "spread",
   readingOpen = false,
   returnTarget = null;
 const coverLines = {
@@ -36,6 +39,7 @@ narrowReading.addEventListener("change", (e) => {
   tocDisclosure.open = !e.matches;
 });
 function place() {
+  desk?.lensAt(x, y);
   stage.style.setProperty("--x", x + "%");
   stage.style.setProperty("--y", y + "%");
   $("lens-position").textContent =
@@ -44,9 +48,10 @@ function place() {
 function reset() {
   x = 72;
   y = 45;
+  desk?.reset();
   place();
 }
-function select(i) {
+function select(i, updateDesk = true) {
   cur = (i + chapters.length) % chapters.length;
   const d = chapters[cur];
   $("headline").replaceChildren();
@@ -62,8 +67,10 @@ function select(i) {
     b.classList.toggle("selected", i === cur);
     b.setAttribute("aria-pressed", String(i === cur));
   });
+  if (updateDesk) desk?.setChapter(cur);
 }
 function renderRead(d = chapters[cur]) {
+  if (sparkCurrent >= 0) desk?.syncSector(sparkCurrent);
   activeDocument = d;
   document.title = d.title + " — Spark";
   $("reading-group").textContent = d.group || "GRAYBOX / 序言";
@@ -279,14 +286,17 @@ async function loadPreface() {
   };
 }
 function read(i = cur) {
+  const index = (i + chapters.length) % chapters.length;
   if (!readingOpen) {
     homeScroll = window.scrollY;
     returnTarget = document.activeElement;
+    homeChapter = cur;
   }
-  select(i);
-  const hash = "#" + chapters[cur].id;
-  if (location.hash === hash) renderRead();
-  else location.hash = hash;
+  const hash = "#" + chapters[index].id;
+  if (location.hash === hash) {
+    select(index, false);
+    renderRead();
+  } else location.hash = hash;
 }
 function home() {
   document.title = "Spark ✳ — Notes, essays & other accidents";
@@ -298,6 +308,7 @@ function home() {
   $("reading").hidden = true;
   $("home").hidden = false;
   readingOpen = false;
+  select(homeChapter, false);
   window.scrollTo(0, homeScroll);
   (returnTarget && returnTarget.isConnected ? returnTarget : $("read")).focus({
     preventScroll: true,
@@ -318,10 +329,11 @@ function route() {
     if (!readingOpen) {
       homeScroll = window.scrollY;
       returnTarget = document.activeElement;
+      homeChapter = cur;
     }
     if (activeDocument?.id !== documentId || !readingOpen) {
       if (i >= 0) {
-        select(i);
+        select(i, false);
         renderRead();
       } else showPreface();
     }
@@ -332,6 +344,8 @@ function route() {
   }
   home();
   const h = location.hash;
+  if (h === "#method") document.querySelector(".method-disclosure").open = true;
+  if (h === "#making") $("explore").scrollIntoView({ block: "start" });
   if (h === "#home" && !restoreHomePosition) window.scrollTo(0, 0);
   restoreHomePosition = false;
   if (h === "#sparks") {
@@ -341,9 +355,9 @@ function route() {
     $("contents").scrollIntoView({ block: "start" });
   } else if (
     [
+      "#explore",
       "#issue",
       "#archive",
-      "#making",
       "#featured",
       "#method",
       "#colophon",
@@ -390,7 +404,7 @@ $("preface-original").href = new URL("writings/00-preface.md", assetBase).href;
 $("pause").onclick = () => {
   const p = document.body.classList.toggle("paused");
   $("pause").textContent = p ? "PLAY" : "PAUSE";
-  $("pause").setAttribute("aria-label", p ? "播放装饰动画" : "暂停装饰动画");
+  $("pause").setAttribute("aria-label", p ? "播放动态" : "暂停动态");
   $("pause").setAttribute("aria-pressed", String(p));
 };
 lens.addEventListener("pointerdown", (e) => {
@@ -488,6 +502,7 @@ const featureDiagrams = {
 function showFeature(i) {
   featureIndex = (i + featureEntries.length) % featureEntries.length;
   const d = featureEntries[featureIndex];
+  document.querySelector(".feature-layout").dataset.pair = String(featureIndex);
   $("feature-number").textContent =
     "EDITORIAL PROPOSAL / " + String(featureIndex + 1).padStart(3, "0");
   $("feature-citation").href = "#" + d.bLink;
@@ -558,6 +573,9 @@ function showSpark(i, record = false) {
   $("spark-previous").disabled = sparkHistory.length < 2;
   $("connection").hidden = true;
   $("spark-recompose").setAttribute("aria-expanded", "false");
+  const chapterIndex = chapters.findIndex((c) => c.id === d.chapter);
+  if (chapterIndex >= 0) select(chapterIndex);
+  desk?.syncSector(i);
 }
 function drawSpark() {
   if (!sparks.length) return;
@@ -570,10 +588,7 @@ function drawSpark() {
   }
   const i = bag.pop();
   if (i === undefined) return;
-  draws++;
-  $("draw-count").textContent = "DRAW / " + pad(draws);
-  $("wheel-rotor").style.transform = "rotate(" + draws * 137 + "deg)";
-  showSpark(i, true);
+  desk?.spinTo(i, 2);
 }
 function renderSparkList() {
   const filter = $("spark-filter").value;
@@ -602,21 +617,6 @@ async function initSparks() {
       throw Error("Invalid Spark fragments");
     sparks = data.items.filter((d) => d.status === "published");
     if (!sparks.length) throw Error("No published fragments");
-    for (const d of ["spark-003", "spark-007", "spark-008"]
-      .map((id) => sparks.find((x) => x.id === id))
-      .filter(Boolean)) {
-      const a = document.createElement("a");
-      a.className = "spark-tile";
-      a.href = "#" + d.id;
-      const k = document.createElement("small");
-      k.textContent = "#" + d.id.slice(6) + " / " + d.type;
-      const t = document.createElement("strong");
-      t.textContent = d.title;
-      const f = document.createElement("small");
-      f.textContent = "OPEN ↗";
-      a.append(k, t, f);
-      $("spark-recent").append(a);
-    }
     for (const type of [...new Set(sparks.map((d) => d.type))].sort()) {
       const o = document.createElement("option");
       o.value = type;
@@ -632,7 +632,15 @@ async function initSparks() {
       "all-sparks",
     ])
       $(id).disabled = false;
-    $("spin-wheel").onclick = drawSpark;
+    desk = createOpticalDesk({
+      items: sparks,
+      onSpin: drawSpark,
+      onSelect: (i) => {
+        draws++;
+        $("draw-count").textContent = "DRAW / " + pad(draws);
+        showSpark(i, true);
+      },
+    });
     $("spark-next").onclick = drawSpark;
     $("spark-previous").onclick = () => {
       if (sparkHistory.length < 2) return;
@@ -645,7 +653,8 @@ async function initSparks() {
       $("spark-recompose").setAttribute("aria-expanded", String(open));
     };
     $("all-sparks").onclick = () => openArchive($("spark-archive").hidden);
-    drawSpark();
+    showSpark(0, true);
+    place();
   } catch (e) {
     $("spark-error").hidden = false;
     $("spark-error").textContent = "短内容暂时无法加载：" + e.message;
@@ -694,26 +703,11 @@ async function init() {
       b.onclick = () => read(i);
       $("collection").append(b);
     });
-    const mapIndex = chapters.findIndex((d) => d.id === "chapter-04");
-    if (
-      mapIndex >= 0 &&
-      chapters[mapIndex].bodyHtml.includes("assets/event-coordinate-map.png")
-    ) {
-      const url = new URL("assets/event-coordinate-map.png", assetBase);
-      $("map").src = url.href;
-      $("map-open").href = "#chapter-04";
-      $("map-open").onclick = (e) => {
-        e.preventDefault();
-        read(mapIndex);
-      };
-      $("map-read").onclick = () => read(mapIndex);
-      $("artifact").hidden = false;
-    }
     $("status").hidden = true;
     $("home").hidden = false;
     $("index").disabled = false;
     select(0);
-    setMode("index");
+    setMode("spread");
     await loadPreface();
     await initSparks();
     route();

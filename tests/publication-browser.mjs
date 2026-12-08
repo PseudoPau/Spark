@@ -23,7 +23,7 @@ const result = spawnSync(
   { encoding: "utf8" },
 );
 assert.equal(result.status, 0, result.stderr);
-const evidence = path.join(root, "runtime-work/editorial-08");
+const evidence = path.join(root, "runtime-work/editorial-09");
 await fs.mkdir(evidence, { recursive: true });
 const types = {
   ".html": "text/html",
@@ -89,7 +89,7 @@ try {
     await page
       .locator("#home > section")
       .evaluateAll((els) => els.map((e) => e.id || e.className)),
-    ["mast", "featured", "spark-zone", "issue", "method", "archive"],
+    ["mast", "explore", "issue", "archive"],
   );
   check(
     "Home hierarchy, eight essays and ten public Sparks load from the allowlisted package",
@@ -107,12 +107,125 @@ try {
   );
   const before = await page.locator("#spark-meta").innerText();
   await page.locator("#spark-next").click();
+  await page.waitForFunction(
+    (before) => document.getElementById("spark-meta").textContent !== before,
+    before,
+  );
   assert.notEqual(await page.locator("#spark-meta").innerText(), before);
   await page.locator("#spark-previous").click();
   assert.equal(await page.locator("#spark-meta").innerText(), before);
   await page.locator("#spark-recompose").click();
   await page.locator("#connection").waitFor({ state: "visible" });
   check("Spark draw, history and source-linked connection work");
+  await page.goto(base + "#explore");
+  await page.locator("#spin-wheel").focus();
+  await page.keyboard.press("Home");
+  await page.waitForFunction(
+    () => document.getElementById("spin-wheel").dataset.sector === "0",
+  );
+  await page.keyboard.press("ArrowRight");
+  await page.waitForFunction(() =>
+    document.getElementById("spark-meta").textContent.startsWith("#002"),
+  );
+  assert.equal(
+    await page.locator("#spin-wheel").getAttribute("data-sector"),
+    "1",
+  );
+  assert.equal(await page.locator("#stage").getAttribute("data-chapter"), "5");
+  assert.match(
+    await page.locator("#question-line").innerText(),
+    /建筑、绘图与造世界/,
+  );
+  const dialBox = await page.locator("#spin-wheel svg").boundingBox();
+  const cx = dialBox.x + dialBox.width / 2,
+    cy = dialBox.y + dialBox.height / 2,
+    rad = dialBox.width * 0.36;
+  await page.mouse.move(cx + rad, cy);
+  await page.mouse.down();
+  await page.mouse.move(cx, cy - rad, { steps: 15 });
+  await page.mouse.up();
+  const selectedSector = Number(
+    await page.locator("#spin-wheel").getAttribute("data-sector"),
+  );
+  await page.waitForFunction(
+    (index) =>
+      document
+        .getElementById("spark-meta")
+        .textContent.startsWith("#" + String(index + 1).padStart(3, "0")),
+    selectedSector,
+  );
+  assert.equal(
+    await page.locator("#dial-picked").textContent(),
+    String(selectedSector + 1).padStart(2, "0"),
+  );
+  const detent = await page.locator("#spin-wheel").evaluate((wheel) => {
+    const sector = Number(wheel.dataset.sector);
+    const line = wheel.querySelector(
+      `#wheel-rotor [data-sector="${sector}"] line`,
+    );
+    const tip = new DOMPoint(
+      Number(line.getAttribute("x2")),
+      Number(line.getAttribute("y2")),
+    ).matrixTransform(line.getScreenCTM());
+    const center = new DOMPoint(120, 120).matrixTransform(
+      wheel.querySelector("svg").getScreenCTM(),
+    );
+    return { dx: tip.x - center.x, dy: tip.y - center.y };
+  });
+  assert(
+    Math.abs(detent.dx) < 1 && detent.dy < 0,
+    "The actual rendered selected spoke must meet the fixed top pointer",
+  );
+  const frame = page.locator('#desk-world [data-material="frame"]');
+  await frame.scrollIntoViewIfNeeded();
+  const frameBox = await frame.boundingBox();
+  const frameStyle = await frame.getAttribute("style");
+  await page.mouse.move(
+    frameBox.x + frameBox.width * 0.4,
+    frameBox.y + frameBox.height * 0.8,
+  );
+  await page.mouse.down();
+  await page.mouse.move(
+    frameBox.x + frameBox.width * 0.4 + 34,
+    frameBox.y + frameBox.height * 0.8 - 22,
+    { steps: 10 },
+  );
+  await page.mouse.up();
+  assert.notEqual(await frame.getAttribute("style"), frameStyle);
+  const fragmentBefore = await page.locator("#spark-meta").innerText();
+  const map = page.locator('#desk-world [data-material="map"]');
+  const poseBefore = await map.getAttribute("style");
+  await map.focus();
+  await page.keyboard.press("ArrowLeft");
+  await page.keyboard.press("r");
+  assert.notEqual(await map.getAttribute("style"), poseBefore);
+  const matrix = await map.getAttribute("style");
+  assert.equal(
+    await page
+      .locator('#lens-world [data-material="map"]')
+      .getAttribute("style"),
+    matrix,
+  );
+  const thread = await page.locator("#desk-threads").getAttribute("d");
+  await page.keyboard.press("ArrowDown");
+  assert.notEqual(
+    await page.locator("#desk-threads").getAttribute("d"),
+    thread,
+  );
+  await page.locator("#desk-recompose").click();
+  assert.equal(
+    await page.locator("#stage").getAttribute("data-composition"),
+    "1",
+  );
+  assert.equal(await page.locator("#spark-meta").innerText(), fragmentBefore);
+  await page.locator("#reset").click();
+  assert.equal(
+    await page.locator("#stage").getAttribute("data-composition"),
+    "0",
+  );
+  check(
+    "Dial sector selects the actual Spark and article; dragging/rotation, shared lens geometry, relationship lines and recomposition retain source identity",
+  );
   const chapters = JSON.parse(
     await fs.readFile(path.join(root, "exports/graybox/content.json"), "utf8"),
   ).chapters;
@@ -216,13 +329,12 @@ try {
     "spread",
   );
   await page.locator("#compose").click();
-  await page.locator(".optical-experiment summary").click();
+  await page.goto(base + "#explore");
   await page.locator("#lens").focus();
   await page.keyboard.press("ArrowLeft");
   assert.match(await page.locator("#lens-position").innerText(), /X 67/);
   await page.keyboard.press("Enter");
   assert.match(await page.locator("#lens-position").innerText(), /X 72/);
-  await page.locator(".optical-experiment summary").click();
   await page.locator("#collection .frag").nth(2).scrollIntoViewIfNeeded();
   const returnY = await page.evaluate(() => scrollY);
   await page.locator("#collection .frag").nth(2).click();
@@ -234,7 +346,7 @@ try {
     `returned ${await page.evaluate(() => scrollY)} expected ${returnY}`,
   );
   check(
-    "Index/grid, optional lens keyboard input, return scroll and focus remain usable",
+    "Index/grid, front-page lens keyboard input, return scroll and focus remain usable",
   );
   await page.goto(base + "#chapter-03");
   await page.locator("#reading").waitFor({ state: "visible" });
@@ -277,6 +389,114 @@ try {
   );
   check(
     "320/390/768 layouts have no horizontal overflow; reduced-motion disables decorative animation",
+  );
+  const touchContext = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true,
+    reducedMotion: "reduce",
+  });
+  const touchPage = await touchContext.newPage();
+  touchPage.on("pageerror", (e) => errors.push(e.message));
+  await touchPage.goto(base + "#explore");
+  await touchPage.waitForFunction(
+    () => !document.getElementById("spin-wheel").disabled,
+  );
+  await touchPage.locator("#lens").scrollIntoViewIfNeeded();
+  const lensBox = await touchPage.locator("#lens").boundingBox();
+  const initialLens = await touchPage.locator("#lens-position").innerText();
+  const session = await touchContext.newCDPSession(touchPage);
+  const tx = lensBox.x + lensBox.width / 2,
+    ty = lensBox.y + lensBox.height / 2;
+  await session.send("Input.dispatchTouchEvent", {
+    type: "touchStart",
+    touchPoints: [{ x: tx, y: ty }],
+  });
+  for (let i = 1; i <= 8; i++)
+    await session.send("Input.dispatchTouchEvent", {
+      type: "touchMove",
+      touchPoints: [{ x: tx - i * 5, y: ty - i * 2 }],
+    });
+  await session.send("Input.dispatchTouchEvent", {
+    type: "touchEnd",
+    touchPoints: [],
+  });
+  assert.notEqual(
+    await touchPage.locator("#lens-position").innerText(),
+    initialLens,
+  );
+  const touchSpark = await touchPage.locator("#spark-meta").innerText();
+  await touchPage.locator("#spin-wheel").tap();
+  await touchPage.waitForFunction(
+    (before) => document.getElementById("spark-meta").textContent !== before,
+    touchSpark,
+  );
+  await touchPage.locator("#desk-recompose").tap();
+  assert.equal(
+    await touchPage.locator("#stage").getAttribute("data-composition"),
+    "1",
+  );
+  await touchContext.close();
+  check(
+    "Touch-emulated lens drag, dial tap and material recomposition work on a 390px viewport",
+  );
+  const motionContext = await browser.newContext({
+    viewport: { width: 1440, height: 1000 },
+    reducedMotion: "no-preference",
+    recordVideo: { dir: evidence, size: { width: 1152, height: 800 } },
+  });
+  const motionPage = await motionContext.newPage();
+  motionPage.on("pageerror", (e) => errors.push(e.message));
+  await motionPage.goto(base + "#explore");
+  await motionPage.waitForFunction(
+    () => !document.getElementById("spin-wheel").disabled,
+  );
+  await motionPage.locator("#spin-wheel").click();
+  await motionPage.locator("#stage.is-turning").waitFor();
+  assert.match(await motionPage.locator("#spark-meta").innerText(), /#001/);
+  await motionPage.waitForFunction(
+    () => !document.getElementById("spin-wheel").hasAttribute("aria-busy"),
+  );
+  assert.doesNotMatch(
+    await motionPage.locator("#spark-meta").innerText(),
+    /#001/,
+  );
+  const lens = motionPage.locator("#lens");
+  await lens.scrollIntoViewIfNeeded();
+  const lb = await lens.boundingBox();
+  await motionPage.mouse.move(lb.x + lb.width / 2, lb.y + lb.height / 2);
+  await motionPage.mouse.down();
+  await motionPage.mouse.move(
+    lb.x + lb.width / 2 - 170,
+    lb.y + lb.height / 2 - 45,
+    { steps: 36 },
+  );
+  await motionPage.mouse.up();
+  await motionPage.locator("#desk-recompose").click();
+  await motionPage.waitForTimeout(650);
+  await motionPage.locator("#desk-rotate").click();
+  await motionPage.waitForTimeout(650);
+  const preserved = await motionPage
+    .locator('#desk-world [data-material="map"]')
+    .getAttribute("style");
+  await motionPage.locator("#read").click();
+  await motionPage.locator("#reading").waitFor({ state: "visible" });
+  await motionPage.locator("#back").click();
+  await motionPage.locator("#home").waitFor({ state: "visible" });
+  assert.equal(
+    await motionPage
+      .locator('#desk-world [data-material="map"]')
+      .getAttribute("style"),
+    preserved,
+  );
+  await motionPage.screenshot({
+    path: path.join(evidence, "desktop-play.png"),
+  });
+  const movie = motionPage.video();
+  await motionContext.close();
+  await movie.saveAs(path.join(evidence, "interaction.webm"));
+  check(
+    "Normal-motion dial commits content at its physical detent; manual composition survives reading and return; actual interaction video recorded",
   );
   const { createSparkServer } = await import("../server.mjs");
   const local = createSparkServer({ port: 0 });
