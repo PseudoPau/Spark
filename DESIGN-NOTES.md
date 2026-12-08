@@ -1,6 +1,14 @@
 # Spark / Design notes
 
-## Current edition — Editorial 08 / 2026-12-08
+## Current edition — Editorial 09 / Optical playground / 2026-12-08
+
+Source: the author's direct 13:50 amendment asks to restore the prominent lens and richer interactions, clarify the framework, foreground the strongest existing visual assets, and make motion arise from content and actual input. It supersedes Editorial 08's folded optical study and separated home-page displays, while retaining its quiet reader and source ledger.
+
+The primary structure is now **Explore / Read / Sources**. A single front-page desk connects the real ten-sector Spark selector, lens, source image, chair/drawing schematics and author quote. The selected published fragment determines its related article and authored composition. Source color is revealed through the lens at the same positions; material movement updates actual connection endpoints. Recomposition and rotation act on the same source objects. Reading remains a fixed, accessible route and preserves the desk on return.
+
+[Architecture and asset inventory](docs/OPTICAL-ARCHITECTURE.md) document the reason for each object and effect, the retained Sutéra/reference directions, provenance and input/reading boundaries. No new third-party imagery, generic effects layer, engine or runtime dependency was added. [Actual pointer/keyboard/touch-emulation and motion evidence](docs/evidence/editorial-09/README.md) are technical observations, not author aesthetic acceptance.
+
+## Editorial 08 / 2026-12-08 (previous edition)
 
 Source: the author's direct request to improve the current Spark layout/hierarchy, unify text pages, add necessary cited illustrations or interactive diagrams, clean the repository, merge into main and update related archive links. This authorizes this delivery and main integration; older release-gate wording below records the earlier preview process.
 

@@ -2,6 +2,8 @@
 
 - [当前设计与历史依据](../DESIGN-NOTES.md)
 - [图像、交互图和来源清单](FIGURE-SOURCES.md)
+- [交互框架与资产盘点](OPTICAL-ARCHITECTURE.md)
+- [Editorial 09 实际验证与录屏](evidence/editorial-09/README.md)
 - [Editorial 08 实际验证](evidence/editorial-08/README.md)
 - [原稿与目录](../writings/graybox/00-preface.md)
 - [Editorial 06 README 历史快照](archive/EDITORIAL-06-README.md)：保留原文与原相对链接语境；当前入口与运行说明以根 README 为准。
