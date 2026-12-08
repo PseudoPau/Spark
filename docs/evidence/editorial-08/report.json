@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-08",
+  "browser": "158.0.8127.108",
+  "checks": [
+    "Home hierarchy, eight essays and ten public Sparks load from the allowlisted package",
+    "Connection controls update materials, citation and hypothesis together",
+    "Spark draw, history and source-linked connection work",
+    "All eight direct article routes retain complete prose, section navigation and canonical source links",
+    "Three original diagrams switch geometry by pointer and keyboard, with explicit citations",
+    "Section deep link scrolls correctly; original image loads with its attached caption",
+    "Preface shares article format and links to essays; continuous reading includes the preface",
+    "Index/grid, optional lens keyboard input, return scroll and focus remain usable",
+    "Browser history restores the previous essay",
+    "320/390/768 layouts have no horizontal overflow; reduced-motion disables decorative animation",
+    "Local export reader loads eight articles with shared typography and an attached original caption",
+    "No duplicate IDs, browser exceptions or failed publication resources"
+  ],
+  "errors": []
+}

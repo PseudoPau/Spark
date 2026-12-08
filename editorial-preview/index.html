@@ -1,107 +1,495 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Spark ✳ — Notes, essays &amp; other accidents</title><meta name="description" content="Spark 是一份关于尚未成形的思想的独立出版物。"><meta property="og:title" content="Spark — A little confusion"><meta property="og:description" content="关于观看、替身、表征与造世界。"><meta property="og:type" content="website"><meta name="theme-color" content="#eeede6"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Cpath fill=%27%23ff4e27%27 d=%27M50 3 59 34 85 15 68 42 97 50 68 58 85 85 59 68 50 97 41 68 15 85 32 58 3 50 32 42 15 15 41 34Z%27/%3E%3C/svg%3E">
-<style>
-:root{--paper:#eeede6;--ink:#1c1c1a;--acid:#d7f746;--orange:#ff4e27;--rule:1px solid var(--ink);color-scheme:light}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif}button,a{color:inherit;font:inherit}button{background:none;border:0;cursor:pointer}a:hover,button:hover{color:var(--ink);background:var(--acid)}button:focus-visible,a:focus-visible{outline:3px solid #454bff;outline-offset:4px}button:disabled{cursor:default;opacity:.45}button:disabled:hover{background:none}[hidden]{display:none!important}img{max-width:100%;height:auto}
-.shell{max-width:1440px;margin:auto;padding:0 clamp(16px,4vw,64px)}.nav{display:flex;align-items:center;justify-content:space-between;border-bottom:var(--rule);padding:16px 0;gap:12px;font:11px monospace}.nav b{font:900 25px Arial;letter-spacing:-2px}.nav button{font:11px monospace;text-decoration:underline}.nav .spacer{flex:1}.mast{border-bottom:var(--rule);overflow:hidden}.mast h1{font-size:clamp(92px,24vw,340px);line-height:.85;letter-spacing:-.105em;margin:15px 0 28px;font-weight:900}.mast .sub{display:flex;justify-content:space-between;gap:12px;font:11px monospace;margin:14px 0}.star{display:inline-block;color:var(--orange);font-size:.57em;vertical-align:top;transform-origin:50% 53%;animation:turn 24s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}.paused .star{animation-play-state:paused}
-.intro,.tools,.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font:11px monospace;padding:15px 0}.stage{position:relative;border:var(--rule);height:clamp(300px,48vw,580px);overflow:hidden;isolation:isolate;--x:72%;--y:45%;--r:clamp(66px,13vw,156px)}.marks{position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.9%,#17171725 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.9%,#17171725 50%,transparent 50.2%);pointer-events:none}.number{position:absolute;left:16px;top:16px;font:11px monospace}.headline{position:absolute;inset:12% 5% 14%;display:flex;align-items:center;font-size:clamp(44px,9vw,128px);font-weight:900;letter-spacing:-.065em;line-height:1.05;overflow-wrap:anywhere}.headline span{max-width:95%}.under{position:absolute;inset:0;background:var(--acid);clip-path:circle(var(--r) at var(--x) var(--y));pointer-events:none}.alt{position:absolute;inset:12% 8% 14%;font-size:clamp(28px,5.6vw,75px);font-weight:900;letter-spacing:-.045em;line-height:1.2;display:flex;align-items:center}.lens{position:absolute;left:var(--x);top:var(--y);width:calc(var(--r)*2);height:calc(var(--r)*2);border:var(--rule);border-radius:50%;transform:translate(-50%,-50%);z-index:5;cursor:grab;touch-action:none;background:transparent!important}.lens:active{cursor:grabbing}.lens:before,.lens:after{content:"";position:absolute;background:var(--ink);opacity:.7}.lens:before{width:20px;height:1px;top:50%;left:calc(50% - 10px)}.lens:after{height:20px;width:1px;left:50%;top:calc(50% - 10px)}.stage-foot{position:absolute;bottom:12px;left:16px;right:16px;display:flex;justify-content:space-between;font:10px monospace;gap:10px;pointer-events:none}.stage-foot span:last-child{background:var(--orange);padding:4px}.tools{border-bottom:var(--rule)}.tools button,.section-head button{border:var(--rule);padding:8px 12px;font:11px monospace}.tools .primary{background:var(--ink);color:var(--paper)}.tools .primary:hover{background:var(--orange);color:var(--ink)}.question-line{font-size:14px;line-height:1.6;margin:12px 0 0;max-width:68ch}.interlude{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(16px,5vw,80px);align-items:end;margin-top:clamp(45px,8vw,110px);padding-bottom:32px;border-bottom:var(--rule)}.big{font-weight:900;font-size:clamp(42px,9vw,130px);letter-spacing:-.09em;line-height:.88}.big em{font-style:normal;color:var(--orange)}.interlude blockquote{font-size:clamp(17px,2.3vw,32px);line-height:1.65;margin:0}.interlude small{display:block;font:10px/1.5 monospace;margin-top:14px}.collection{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--ink);border:var(--rule)}.frag{background:var(--paper);text-align:left;min-height:clamp(115px,16vw,240px);padding:clamp(12px,2vw,28px);display:flex;flex-direction:column;justify-content:space-between;gap:20px;transition:background .2s}.frag:hover{background:var(--acid)}.frag.selected{background:var(--orange)}.idx{font:11px monospace;display:flex;justify-content:space-between}.name{font-size:clamp(19px,3.5vw,48px);font-weight:850;line-height:1.15;letter-spacing:-.055em}.frag:nth-child(1),.frag:nth-child(4),.frag:nth-child(5),.frag:nth-child(8){grid-column:span 4}.frag:nth-child(2),.frag:nth-child(3),.frag:nth-child(6),.frag:nth-child(7){grid-column:span 2}.collection[data-view="index"]{display:block;background:transparent}.collection[data-view="index"] .frag{width:100%;min-height:0;display:grid;grid-template-columns:45px 1fr;align-items:center;border-bottom:var(--rule);gap:12px}.collection[data-view="index"] .frag:last-child{border-bottom:0}.collection[data-view="index"] .name{font-size:clamp(18px,3vw,30px)}.collection[data-view="index"] .idx span:last-child{display:none}.artifact{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center;border-top:var(--rule);border-bottom:var(--rule);margin:60px 0;padding:28px 0}.artifact img{display:block;max-height:460px;object-fit:contain;background:#fff;width:100%}.artifact h2{font-size:clamp(25px,4.8vw,62px);letter-spacing:-.055em;margin:10px 0;line-height:1.05}.artifact p{line-height:1.7}.artifact small{font:11px monospace}.artifact a{display:block;text-decoration:none}.end{background:var(--ink);color:var(--paper);padding:clamp(22px,5vw,60px);margin:45px 0}.end h2{font-size:clamp(32px,7vw,96px);margin:0;letter-spacing:-.07em;line-height:1}.end small{font:11px monospace;color:var(--acid)}.footer{display:flex;justify-content:space-between;gap:12px;border-top:var(--rule);padding:18px 0;font:11px monospace}
-.reading{padding:25px 0 80px}.read-head{display:flex;justify-content:space-between;align-items:center;border-bottom:var(--rule);padding-bottom:14px;font:11px monospace}.read-head button{text-decoration:underline}.read-body{max-width:690px;margin:auto;padding:25px 0}.read-body h1{font-size:clamp(34px,6vw,70px);line-height:1.15;letter-spacing:-.065em;margin:35px 0 25px}.read-body .question{border-left:3px solid var(--orange);padding-left:16px;font-size:clamp(18px,2.5vw,24px);font-weight:600;line-height:1.7;margin:28px 0}.prose{font-family:"Songti SC","Noto Serif CJK SC",Georgia,serif;font-size:clamp(17px,2vw,20px);line-height:2.05;overflow-wrap:anywhere}.prose h2{font-family:Arial,"PingFang SC",sans-serif;font-size:1.4em;margin-top:2em;line-height:1.4}.prose figure{margin:2em 0}.prose a{text-decoration:underline}.read-next{border-top:var(--rule);margin-top:48px;padding-top:14px;display:flex;justify-content:space-between;gap:12px}.read-next button{text-decoration:underline}.status{padding:28px 0;font-size:16px;line-height:1.65}.skip{position:absolute;left:10px;top:-100px;background:var(--acid);padding:10px;z-index:10}.skip:focus{top:10px}
-@media(max-width:600px){.nav .tag{display:none}.mast h1{font-size:clamp(78px,24vw,144px)}.stage{--r:65px}.headline{font-size:clamp(39px,10vw,64px)}.alt{font-size:clamp(25px,6vw,36px)}.interlude,.artifact{grid-template-columns:1fr}.frag:nth-child(n){grid-column:span 3}.stage-foot{font-size:9px}.tools button{padding:8px 6px;font-size:10px}.footer{flex-wrap:wrap}.nav{gap:8px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Spark ✳ — Notes, essays &amp; other accidents</title>
+    <meta
+      name="description"
+      content="Spark 是一份关于尚未成形的思想的独立出版物。"
+    />
+    <meta
+      property="og:title"
+      content="Spark — Notes, essays &amp; other accidents"
+    />
+    <meta property="og:description" content="关于观看、替身、表征与造世界。" />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#eeede6" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Cpath fill=%27%23ff4e27%27 d=%27M50 3 59 34 85 15 68 42 97 50 68 58 85 85 59 68 50 97 41 68 15 85 32 58 3 50 32 42 15 15 41 34Z%27/%3E%3C/svg%3E"
+    />
+    <link
+      rel="canonical"
+      href="https://pseudopau.github.io/Spark/editorial-preview/"
+    />
+    <link rel="stylesheet" href="../reader/typography.css" />
+    <link rel="stylesheet" href="./publication.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到内容</a>
+    <div class="shell">
+      <header class="nav">
+        <a class="wordmark" href="#home" aria-label="Spark 首页"
+          >spark<span>⁕</span></a
+        ><span class="tag">INDEPENDENT PUBLICATION</span>
+        <nav aria-label="主导航">
+          <a href="#featured">精选</a><a href="#sparks">Sparks</a
+          ><a href="#contents">文集</a><a href="#archive">档案</a>
+        </nav>
+        <button id="pause" aria-pressed="false" aria-label="暂停装饰动画">
+          PAUSE</button
+        ><button id="index" hidden disabled>INDEX ↗</button>
+      </header>
+      <main id="main">
+        <p id="status" class="status" role="status">
+          正在读取 Spark 的公开文集…
+        </p>
+        <div id="home" hidden>
+          <section class="mast">
+            <div class="sub">
+              <span>NOTES, ESSAYS &amp; OTHER ACCIDENTS.</span
+              ><span>VOL. 01 / ONGOING</span>
+            </div>
+            <h1>spark<span class="star" aria-hidden="true">⁕</span></h1>
+            <div class="mast-intention">
+              <p>一份关于尚未成形的思想的出版物。</p>
+              <p>写作、观察与意外的联系。<br />让材料继续生长。</p>
+              <a href="#contents">打开本期文集 <span>↗</span></a>
+            </div>
+          </section>
+          <section
+            class="featured"
+            id="featured"
+            aria-labelledby="featured-question"
+          >
+            <div class="section-head">
+              <span>01 / A CONNECTION</span
+              ><span id="feature-number">EDITORIAL PROPOSAL / 001</span>
+            </div>
+            <div class="feature-layout">
+              <div class="feature-sources">
+                <div class="material-pair">
+                  <a
+                    id="feature-a-link"
+                    class="material material-a"
+                    href="#spark-001"
+                    ><small id="feature-a-label"
+                      >MATERIAL A / CREATE JUNIOR</small
+                    >
+                    <div
+                      class="material-figure"
+                      id="feature-figure"
+                      aria-hidden="true"
+                    >
+                      <svg viewBox="0 0 300 150">
+                        <g stroke="currentColor" stroke-width="1.5" fill="none">
+                          <path
+                            d="M88 14L201 32 197 82 84 61Z M84 61L60 132M197 82L219 143M84 61L197 82M111 18L108 67M169 27L166 76M60 132L219 143"
+                          />
+                          <ellipse cx="142" cy="72" rx="67" ry="18" />
+                          <path
+                            d="M36 111L249 39M30 108L40 114M245 35L253 43"
+                            stroke="#ff4e27"
+                          />
+                        </g>
+                      </svg>
+                    </div>
+                    <small class="figure-note"
+                      >SCHEMATIC / NOT A PROTOTYPE PHOTO</small
+                    ><strong id="feature-a-text">制作的门槛正在降低。</strong
+                    ><small>查看相关材料 ↗</small></a
+                  ><a
+                    id="feature-b-link"
+                    class="material material-b"
+                    href="#chapter-01"
+                    ><small id="feature-b-label">MATERIAL B / GRAYBOX</small
+                    ><strong id="feature-b-text">创作者也在被创造。</strong
+                    ><small id="feature-b-note"
+                      >ESSAY 01 / 阅读原稿 ↗</small
+                    ></a
+                  >
+                </div>
+                <p class="figure-caption">
+                  原创编辑示意 ·
+                  <a href="#chapter-01" id="feature-citation"
+                    >依据：Graybox 第一篇</a
+                  >
+                </p>
+                <div class="feature-join" aria-hidden="true">
+                  <svg viewBox="0 0 600 62" preserveAspectRatio="none">
+                    <path
+                      d="M150 0V21H450V0M300 21V58M294 51L300 58 306 51"
+                      stroke="currentColor"
+                      fill="none"
+                      vector-effect="non-scaling-stroke"
+                    /></svg
+                  ><span>RECOMPOSE</span>
+                </div>
+              </div>
+              <div class="feature-result" id="feature-result">
+                <small>NEW QUESTION / AI-HUMAN EDITORIAL PROPOSAL</small>
+                <h2 id="featured-question">当制作变得廉价，什么变得昂贵？</h2>
+                <p id="feature-summary">或许真正昂贵的，正在从制作转向判断。</p>
+                <button id="feature-follow" aria-expanded="false">
+                  FOLLOW THE THOUGHT ↗
+                </button>
+                <div id="feature-detail" class="feature-detail" hidden>
+                  <p id="feature-hypothesis"></p>
+                  <p id="feature-counter"></p>
+                  <small
+                    >开放问题 · AI 编辑提议，不代表作者已经形成结论。</small
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="feature-nav">
+              <button id="feature-prev" aria-label="上一个关联选题">←</button
+              ><span id="feature-count">01 / 03</span
+              ><button id="feature-next" aria-label="下一个关联选题">→</button
+              ><span class="feature-note">THINKING IN CONNECTIONS.</span>
+            </div>
+          </section>
+          <section
+            class="spark-section"
+            id="spark-zone"
+            aria-labelledby="spark-section-title"
+          >
+            <div class="section-head">
+              <span>02 / SPARKS</span><span>ACCIDENTAL ENCOUNTERS.</span>
+            </div>
+            <div class="spark-machine">
+              <div class="machine-side">
+                <button
+                  id="spin-wheel"
+                  class="spin-wheel"
+                  aria-label="随机抽取一条灵感"
+                  disabled
+                >
+                  <svg viewBox="0 0 240 240" aria-hidden="true">
+                    <circle
+                      cx="120"
+                      cy="120"
+                      r="113"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1"
+                      stroke-dasharray="2 6"
+                    />
+                    <g id="wheel-rotor">
+                      <circle
+                        cx="120"
+                        cy="120"
+                        r="91"
+                        fill="#d7f746"
+                        stroke="#171717"
+                      />
+                      <g
+                        stroke="#171717"
+                        stroke-width="13"
+                        stroke-linecap="square"
+                      >
+                        <path
+                          d="M120 42V68M120 172V198M42 120H68M172 120H198M65 65L83 83M157 157L175 175M65 175L83 157M157 83L175 65"
+                        />
+                      </g>
+                      <circle
+                        cx="120"
+                        cy="120"
+                        r="38"
+                        fill="#eeede6"
+                        stroke="#171717"
+                      />
+                      <path
+                        d="M120 93V147M93 120H147M101 101L139 139M101 139L139 101"
+                        stroke="#ff4e27"
+                        stroke-width="6"
+                      />
+                    </g>
+                    <path
+                      d="M108 2H132L120 23Z"
+                      fill="#ff4e27"
+                      stroke="#171717"
+                    /></svg
+                  ><span>SPIN / 转动</span>
+                </button>
+                <div class="machine-caption">
+                  <span>NO PARTICULAR ORDER.</span
+                  ><span id="draw-count">DRAW / 00</span>
+                </div>
+              </div>
+              <div class="spark-card" id="spark-card" aria-live="polite">
+                <div class="spark-meta" id="spark-meta">LOADING / 001</div>
+                <h2 id="spark-section-title">A new spark.</h2>
+                <p id="spark-body">正在读取第一批灵感。</p>
+                <div class="spark-source" id="spark-source"></div>
+                <a id="spark-direct" href="#sparks">查看这条 Spark ↗</a>
+              </div>
+            </div>
+            <div class="spark-actions">
+              <button id="spark-previous" disabled>← PREVIOUS</button
+              ><button id="spark-recompose" disabled aria-expanded="false">
+                ↻ MAKE A CONNECTION</button
+              ><button id="spark-next" disabled>ANOTHER SPARK →</button>
+            </div>
+            <section id="connection" class="connection" hidden>
+              <small>RECOMPOSE / AI 编辑提出的关联问题</small>
+              <h3 id="connection-question"></h3>
+              <a id="connection-link">阅读相关原稿 ↗</a>
+            </section>
+            <div id="spark-error" role="status" hidden></div>
+            <section id="making" class="making">
+              <div class="section-head">
+                <span>SELECTED FRAGMENTS</span
+                ><a href="#sparks">ALL SPARKS ↗</a>
+              </div>
+              <h2>仍在发生的想法。</h2>
+              <div class="spark-recent" id="spark-recent"></div>
+              <p class="making-note">
+                实验设想、阶段性认识与未完成的问题。这里的实验设想尚不等于已完成的作品。
+              </p>
+            </section>
+          </section>
+          <section id="issue" class="publication" aria-labelledby="issue-title">
+            <div class="section-head">
+              <span>03 / THE LONG READ</span><span>ISSUE 001 · 08 ESSAYS</span>
+            </div>
+            <div class="issue-heading">
+              <div>
+                <small>关于观看、替身、表征与造世界</small>
+                <h2 id="issue-title">Graybox.</h2>
+              </div>
+              <div>
+                <p>从创作者与工具，到图像、世界和未完成的表达。</p>
+                <a href="#chapter-01" class="text-link">从第一篇开始 ↗</a>
+                <a href="#preface" id="preface-link" class="text-link"
+                  >序言与阅读索引 ↗</a
+                ><a id="preface-original" class="source-link">原始序言 ↗</a>
+              </div>
+            </div>
+            <div class="section-head" id="contents">
+              <span>CONTENTS / <span id="pieces-total"></span> PIECES</span
+              ><button id="compose" aria-pressed="false">↻ RECOMPOSE</button>
+            </div>
+            <div id="collection" class="collection" data-view="index"></div>
+            <details class="optical-experiment">
+              <summary>
+                换一种观看方式 <span>INTERACTIVE READING EXPERIMENT ↗</span>
+              </summary>
+              <div class="intro">
+                <span>GRAYBOX / <span id="total"></span> ESSAYS</span
+                ><span>01 — WHAT IS OUTSIDE THE FRAME?</span>
+              </div>
+              <section class="stage" id="stage" aria-label="观看条件实验">
+                <div class="marks"></div>
+                <div class="number" id="fig"></div>
+                <div class="headline" aria-hidden="true">
+                  <span id="headline"></span>
+                </div>
+                <div class="under" aria-hidden="true">
+                  <div class="alt" id="alt"></div>
+                </div>
+                <button
+                  class="lens"
+                  id="lens"
+                  aria-label="拖动观察透镜；方向键移动，回车复位"
+                ></button>
+                <div class="stage-foot">
+                  <span id="lens-position">X 72 / Y 45</span
+                  ><span>DRAG THE LENS ↗</span>
+                </div>
+              </section>
+              <p
+                id="question-line"
+                class="question-line"
+                aria-live="polite"
+              ></p>
+              <div class="tools">
+                <div>
+                  <button id="prev" aria-label="上一篇">←</button>
+                  <span id="count"></span>
+                  <button id="next" aria-label="下一篇">→</button>
+                </div>
+                <button id="reset">RESET</button
+                ><button class="primary" id="read">READ ESSAY ↗</button>
+              </div>
 
-/* Editorial 03: optical surface, section rhythm, reading affordances */
-.stage{background:radial-gradient(ellipse at 82% 16%,#f8f7f0 0%,transparent 48%),var(--paper)}
-.under{background:radial-gradient(circle at var(--x) var(--y),#e7ff82 0%,#d7f746 58%,#a8c72b 100%)}
-.lens{border:1px solid #434d20;box-shadow:inset 0 0 0 5px #faffc87a,inset 0 0 24px #53660050,0 6px 18px #2224; background:radial-gradient(ellipse at 28% 15%,#ffffff80 0%,transparent 25%)!important}
-.lens:before,.lens:after{opacity:.4}.lens:hover{box-shadow:inset 0 0 0 5px #faffc8a0,inset 0 0 24px #53660060,0 9px 23px #2225}
-.stage .headline{transition:transform .24s cubic-bezier(.2,.8,.2,1)}.stage.dragging .lens{cursor:grabbing}
-.interlude .big{transform:rotate(-2deg);transform-origin:left bottom}
-.issue{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(18px,5vw,76px);border-bottom:var(--rule);padding:35px 0;align-items:end}.issue h2{font-size:clamp(44px,8vw,110px);letter-spacing:-.085em;line-height:.87;margin:12px 0}.issue p{font-size:clamp(17px,2.3vw,30px);line-height:1.55;margin:0}.issue small,.group-title{font:11px/1.5 monospace}.issue a{display:inline-block;margin-top:14px;font-size:12px;text-decoration:underline}.group-title{background:var(--ink);color:var(--paper);padding:12px;grid-column:1/-1;margin:0}.collection[data-view="index"] .group-title{display:block}.frag-question{font-size:13px;line-height:1.6;display:none}.collection[data-view="index"] .frag-question{display:block;grid-column:2}.frag[data-wide="true"]{grid-column:span 4}.frag[data-wide="false"]{grid-column:span 2}
-.read-progress{position:fixed;top:0;left:0;height:3px;background:var(--orange);width:0;z-index:20;pointer-events:none}.read-tools{display:flex;gap:12px;align-items:center}.read-tools button{font:11px monospace;text-decoration:underline}.read-meta{font:11px/1.6 monospace;color:#555}.artifact{position:relative}.artifact img{transition:transform .45s cubic-bezier(.2,.8,.2,1)}.artifact a:hover img{transform:scale(.98)}.artifact a:focus-visible{outline:3px solid #454bff}.mapread{border-bottom:1px solid;padding:6px 0}.end{position:relative;overflow:hidden}.end:after{content:"…";position:absolute;font-size:clamp(80px,19vw,240px);line-height:1;color:var(--acid);right:-.06em;bottom:-.22em;transform:rotate(12deg);opacity:.9;pointer-events:none}.end h2,.end small{position:relative;z-index:1}.end h2{max-width:85%}.paused *{animation-play-state:paused!important;transition:none!important}
-@media(max-width:600px){.issue{grid-template-columns:1fr}.frag[data-wide]{grid-column:span 3}.read-head{gap:10px;flex-wrap:wrap}.read-tools{gap:8px}.mast h1{font-size:clamp(78px,22vw,138px)}.stage .headline{inset:13% 5% 16%;font-size:clamp(36px,9vw,58px)}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-
-/* Each group is a spread, not a grid of equal cards. */
-.collection[data-view="spread"] .frag[data-span="6"]{grid-column:1/-1;min-height:105px}.collection[data-view="spread"] .frag[data-span="4"]{grid-column:span 4}.collection[data-view="spread"] .frag[data-span="3"]{grid-column:span 3}.collection[data-view="spread"] .frag[data-span="2"]{grid-column:span 2}
-.collection[data-view="spread"] .frag:nth-last-child(1){background:#e2e0d7}
-.collection[data-view="spread"] .frag:nth-last-child(1):hover{background:var(--acid)}
-.collection[data-view="spread"] .frag.selected{background:var(--orange)}
-.group-title{letter-spacing:.02em}
-@media(max-width:600px){.collection[data-view="spread"] .frag[data-span="6"],.collection[data-view="spread"] .frag[data-span="4"]{grid-column:1/-1}.collection[data-view="spread"] .frag[data-span="2"],.collection[data-view="spread"] .frag[data-span="3"]{grid-column:span 3}}
-
-/* Editorial 05 — the short form and the long form have distinct rhythms. */
-.navlink{font:11px monospace;text-decoration:underline;white-space:nowrap}.spark-section{margin-bottom:clamp(44px,8vw,100px)}.spark-machine{display:grid;grid-template-columns:minmax(170px,.72fr) minmax(0,1.28fr);border:var(--rule);min-height:330px}.machine-side{display:flex;flex-direction:column;justify-content:center;align-items:center;border-right:var(--rule);padding:clamp(15px,3vw,42px);position:relative;background:radial-gradient(ellipse at 50% 40%,#f9f8ef,var(--paper))}.spin-wheel{display:flex;flex-direction:column;align-items:center;width:min(100%,290px);gap:8px;font:11px monospace;touch-action:manipulation;background:transparent!important}.spin-wheel svg{width:100%;height:auto;overflow:visible}#wheel-rotor{transform-origin:120px 120px;transition:transform .65s cubic-bezier(.15,.8,.2,1)}.machine-caption{font:9px monospace;width:100%;display:flex;justify-content:space-between;margin-top:15px;gap:5px}.spark-card{background:var(--acid);padding:clamp(22px,4vw,65px);display:flex;flex-direction:column;justify-content:center;gap:17px;min-width:0}.spark-card[data-tone="1"]{background:#f8f5e9}.spark-card[data-tone="2"]{background:var(--orange)}.spark-meta,.spark-source{font:11px/1.6 monospace}.spark-card h2{font-weight:900;font-size:clamp(30px,5.1vw,75px);line-height:1.07;letter-spacing:-.06em;margin:0;overflow-wrap:anywhere}.spark-card p{font-size:clamp(16px,1.9vw,24px);line-height:1.6;margin:0}.spark-card a{font:12px monospace;align-self:flex-start}.spark-actions{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:12px 0;border-bottom:var(--rule)}.spark-actions button,.section-head select{font:11px monospace;border:var(--rule);padding:8px;background:transparent}.spark-actions button:last-child{background:var(--ink);color:var(--paper)}.spark-actions button:last-child:hover{background:var(--orange);color:var(--ink)}.connection{border:var(--rule);border-top:0;padding:clamp(20px,4vw,55px);background:#202020;color:#eeede6}.connection small{font:11px monospace;color:var(--acid)}.connection h3{font-size:clamp(22px,3.4vw,48px);line-height:1.3;margin:14px 0;letter-spacing:-.04em}.connection a{font:12px monospace}.spark-recent{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;border:var(--rule);background:var(--ink)}.spark-tile{display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:clamp(12px,2vw,30px);min-height:clamp(130px,17vw,235px);text-decoration:none;background:var(--paper)}.spark-tile:nth-child(2){background:#d7f746}.spark-tile:nth-child(3){background:#ff4e27}.spark-tile:hover{background:#fff}.spark-tile small,.spark-row small{font:10px monospace}.spark-tile strong{font-size:clamp(18px,3.2vw,44px);line-height:1.15;letter-spacing:-.05em}.spark-list{border-top:var(--rule)}.spark-row{display:grid;grid-template-columns:90px minmax(0,1fr) minmax(90px,.35fr);gap:14px;padding:16px 0;border-bottom:var(--rule);text-decoration:none;align-items:center}.spark-row strong{font-size:clamp(16px,2.2vw,26px)}.spark-row span{font-size:11px}.issue-heading,.notes-index{border-top:var(--rule);border-bottom:var(--rule);padding:24px 0}.issue-heading h2,.notes-index h2{font-size:clamp(50px,11vw,150px);letter-spacing:-.09em;line-height:.9;margin:12px 0}.issue-heading small,.notes-index small{font:11px monospace}.issue-heading p,.notes-index p{font-size:clamp(17px,2vw,27px);line-height:1.5}.notes-index{margin:55px 0}.notes-index h2{font-size:clamp(38px,7vw,92px)}#spark-error{padding:16px 0}
-@media(max-width:650px){.nav{flex-wrap:wrap}.nav .tag{display:none}.spark-machine{grid-template-columns:1fr}.machine-side{border-right:0;border-bottom:var(--rule);padding:12px}.spin-wheel{width:min(62%,205px)}.spark-card{min-height:260px}.spark-actions{flex-wrap:wrap}.spark-actions button{font-size:9px;padding:7px 5px}.spark-recent{grid-template-columns:1fr}.spark-tile{min-height:105px;gap:10px}.spark-row{grid-template-columns:65px 1fr;gap:8px}.spark-row span{grid-column:2}.spark-tile strong{font-size:23px}}
-@media(prefers-reduced-motion:reduce){#wheel-rotor{transition:none}}
-
-/* Editorial 06 — the reader encounters the method before reading its explanation. */
-.mast-intention{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;align-items:end;padding:20px 0 35px}.mast-intention h2{font-size:clamp(24px,4.3vw,59px);font-weight:850;letter-spacing:-.05em;line-height:1.2;margin:0}.mast-intention p{font:clamp(13px,1.4vw,18px)/1.5 Arial,sans-serif;margin:0;max-width:34ch}.featured{margin-bottom:clamp(38px,6vw,84px)}.material-pair{display:grid;grid-template-columns:1fr 1fr;gap:1px;border:var(--rule);background:var(--ink)}.material{display:flex;flex-direction:column;justify-content:space-between;min-width:0;min-height:clamp(195px,29vw,385px);gap:12px;padding:clamp(16px,3.4vw,45px);text-decoration:none;background:var(--paper)}.material-b{background:var(--ink);color:var(--paper)}.material-b:hover{background:var(--acid);color:var(--ink)}.material small,.feature-result small,.feature-nav,.publication-cover small,.archive-row a,.archive-row button{font:11px/1.5 monospace}.material strong{font-size:clamp(22px,4vw,58px);line-height:1.15;letter-spacing:-.055em}.material-b strong{font-size:clamp(30px,6vw,92px);line-height:1.03}.material-figure{width:100%;max-width:300px;margin:auto}.material-figure svg{display:block;width:100%;height:auto}.feature-join{position:relative;height:62px}.feature-join svg{width:100%;height:100%}.feature-join span{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:var(--paper);padding:3px 12px;font:11px monospace}.feature-result{background:var(--acid);border:var(--rule);padding:clamp(22px,4.5vw,64px);display:flex;flex-direction:column;gap:15px}.feature-result[data-tone="1"]{background:var(--orange)}.feature-result[data-tone="2"]{background:#d4d0c4}.feature-result h2{font-size:clamp(34px,6vw,87px);letter-spacing:-.07em;line-height:1.08;margin:0}.feature-result p{font-size:clamp(16px,2vw,25px);line-height:1.6;margin:0;max-width:55ch}.feature-result button,.publication-cover button{align-self:flex-start;border:1px solid;padding:9px 13px;font:11px monospace}.feature-detail{border-top:var(--rule);padding-top:20px;display:grid;gap:12px}.feature-detail p{font-size:clamp(16px,1.7vw,22px)}.feature-nav{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:var(--rule)}.feature-nav button{border:var(--rule);padding:7px 16px}.feature-note{margin-left:auto}.making{margin-top:clamp(38px,6vw,80px)}.making h2,.method h2,.archive h2{font-size:clamp(36px,7vw,100px);line-height:.98;letter-spacing:-.075em;margin:14px 0 25px}.making-note,.archive-note,.method-note{font-size:13px;line-height:1.7;max-width:75ch}.publication,.method,.archive{margin:clamp(40px,7vw,96px) 0;border-top:var(--rule)}.publication-cover{display:grid;grid-template-columns:1fr .8fr;gap:20px;align-items:center;background:var(--ink);color:var(--paper);padding:clamp(20px,4vw,54px)}.publication-cover h2{font-size:clamp(50px,10vw,125px);letter-spacing:-.085em;line-height:.9;margin:15px 0}.publication-cover p{font-size:clamp(16px,2vw,27px);line-height:1.5}.publication-cover button:hover{background:var(--acid);color:var(--ink)}.publication-cover svg{width:100%;height:auto}.method-loop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.method-loop span{border:var(--rule);padding:clamp(7px,2vw,22px);font-size:clamp(15px,2.4vw,32px);line-height:1.5}.method-loop .judgment{background:var(--orange)}.loop-return{font:10px monospace;text-align:center;border:var(--rule);border-top:0;margin:0 6%;padding:10px}.method>p:not(.method-note){font-size:clamp(17px,2.4vw,30px);line-height:1.7;max-width:42ch}.archive-row{display:flex;gap:15px;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:var(--rule)}.archive-row strong{font-size:clamp(20px,3vw,40px);letter-spacing:-.04em}.archive-row button{border:var(--rule);padding:8px}.spark-section{margin-bottom:0}.spark-tile{min-height:clamp(160px,20vw,280px)}
-@media(max-width:650px){.mast-intention,.publication-cover{grid-template-columns:1fr;gap:15px}.material{min-height:210px;padding:12px;gap:8px}.material small{font-size:9px}.material strong{font-size:23px}.material-b strong{font-size:31px}.feature-note{font-size:9px}.method-loop span{padding:6px}.loop-return{font-size:8px}.publication-cover svg{max-width:300px}}
-</style></head>
-<body><a class="skip" href="#main">跳到内容</a><div class="shell">
-<header class="nav"><b>spark.</b><span class="tag">INDEPENDENT PUBLICATION</span><span class="spacer"></span><button id="pause" aria-pressed="false">PAUSE</button><a href="#sparks" class="navlink">SPARKS</a><a href="#issue" class="navlink">ISSUES</a><a href="#archive" class="navlink">ARCHIVE</a><button id="index" disabled>INDEX ↗</button></header>
-<main id="main">
-<p id="status" class="status" role="status">正在读取 Spark 的公开文集…</p>
-<div id="home" hidden>
-<section class="mast"><div class="sub"><span>NOTES, ESSAYS &amp; OTHER ACCIDENTS.</span><span>EDITORIAL STUDY / 06</span></div><h1>spark<span class="star" aria-hidden="true">⁕</span></h1><div class="sub"><span>一份关于尚未成形的思想的出版物。</span><span>NOT QUITE FINISHED.</span></div><div class="mast-intention"><h2>思想并不止于它被表达的那一刻。</h2><p>An ongoing publication of thoughts, objects and their unexpected connections.</p></div></section>
-<section class="featured" id="featured" aria-labelledby="featured-question"><div class="section-head"><span>02 / AN UNEXPECTED CONNECTION</span><span id="feature-number">EDITORIAL PROPOSAL / 001</span></div><div class="material-pair"><a id="feature-a-link" class="material material-a" href="#spark-001"><small id="feature-a-label">MATERIAL A / CREATE JUNIOR</small><div class="material-figure" id="feature-figure" aria-hidden="true"><svg viewBox="0 0 300 150"><g stroke="currentColor" stroke-width="1.5" fill="none"><path d="M88 14L201 32 197 82 84 61Z M84 61L60 132M197 82L219 143M84 61L197 82M111 18L108 67M169 27L166 76M60 132L219 143"/><ellipse cx="142" cy="72" rx="67" ry="18"/><path d="M36 111L249 39M30 108L40 114M245 35L253 43" stroke="#ff4e27"/></g><text x="9" y="143" font-size="10" fill="currentColor">EDITORIAL DIAGRAM / NOT A PROTOTYPE PHOTO</text></svg></div><strong id="feature-a-text">制作的门槛正在降低。</strong><small>查看相关材料 ↗</small></a><a id="feature-b-link" class="material material-b" href="#chapter-01"><small id="feature-b-label">MATERIAL B / GRAYBOX</small><strong id="feature-b-text">创作者也在被创造。</strong><small id="feature-b-note">ESSAY 01 / 阅读原稿 ↗</small></a></div><div class="feature-join" aria-hidden="true"><svg viewBox="0 0 600 62" preserveAspectRatio="none"><path d="M150 0V21H450V0M300 21V58M294 51L300 58 306 51" stroke="currentColor" fill="none" vector-effect="non-scaling-stroke"/></svg><span>RECOMPOSE</span></div><div class="feature-result" id="feature-result"><small>NEW QUESTION / AI-HUMAN EDITORIAL PROPOSAL</small><h2 id="featured-question">当制作变得廉价，什么变得昂贵？</h2><p id="feature-summary">或许真正昂贵的，正在从制作转向判断。</p><button id="feature-follow" aria-expanded="false">FOLLOW THE THOUGHT ↗</button><div id="feature-detail" class="feature-detail" hidden><p id="feature-hypothesis"></p><p id="feature-counter"></p><small>开放问题 · AI 编辑提议，不代表作者已经形成结论。</small></div></div><div class="feature-nav"><button id="feature-prev" aria-label="上一个关联选题">←</button><span id="feature-count">01 / 03</span><button id="feature-next" aria-label="下一个关联选题">→</button><span class="feature-note">THINKING IN CONNECTIONS.</span></div></section><section class="spark-section" id="spark-zone" aria-labelledby="spark-section-title"><div class="section-head"><span>03 / THE SPARK MACHINE</span><span>ACCIDENTAL ENCOUNTERS.</span></div><div class="spark-machine"><div class="machine-side"><button id="spin-wheel" class="spin-wheel" aria-label="随机抽取一条灵感" disabled><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="113" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 6"/><g id="wheel-rotor"><circle cx="120" cy="120" r="91" fill="#d7f746" stroke="#171717"/><g stroke="#171717" stroke-width="13" stroke-linecap="square"><path d="M120 42V68M120 172V198M42 120H68M172 120H198M65 65L83 83M157 157L175 175M65 175L83 157M157 83L175 65"/></g><circle cx="120" cy="120" r="38" fill="#eeede6" stroke="#171717"/><path d="M120 93V147M93 120H147M101 101L139 139M101 139L139 101" stroke="#ff4e27" stroke-width="6"/></g><path d="M108 2H132L120 23Z" fill="#ff4e27" stroke="#171717"/></svg><span>SPIN / 转动</span></button><div class="machine-caption"><span>NO PARTICULAR ORDER.</span><span id="draw-count">DRAW / 00</span></div></div><div class="spark-card" id="spark-card" aria-live="polite"><div class="spark-meta" id="spark-meta">LOADING / 001</div><h2 id="spark-section-title">A new spark.</h2><p id="spark-body">正在读取第一批灵感。</p><div class="spark-source" id="spark-source"></div><a id="spark-direct" href="#sparks">查看这条 Spark ↗</a></div></div><div class="spark-actions"><button id="spark-previous" disabled>← PREVIOUS</button><button id="spark-recompose" disabled aria-expanded="false">↻ MAKE A CONNECTION</button><button id="spark-next" disabled>ANOTHER SPARK →</button></div><section id="connection" class="connection" hidden><small>RECOMPOSE / AI 编辑提出的关联问题</small><h3 id="connection-question"></h3><a id="connection-link">阅读相关原稿 ↗</a></section><div id="spark-error" role="status" hidden></div><section id="making" class="making"><div class="section-head"><span>04 / IN THE MAKING</span><a href="#sparks">ALL SPARKS ↗</a></div><h2>Some things are still happening.</h2><div class="spark-recent" id="spark-recent"></div><p class="making-note">实验设想、阶段性认识与未完成的问题。这里的实验设想尚不等于已完成的作品。</p></section></section><section id="issue" class="publication"><div class="section-head"><span>05 / SELECTED PUBLICATIONS</span><span>ISSUE NO.001</span></div><div class="publication-cover"><div><small>GRAYBOX / 08 ESSAYS</small><h2>Graybox.</h2><p>关于观看、替身、表征与造世界</p><button id="issue-toggle" aria-expanded="false" aria-controls="issue-body">ENTER THE PUBLICATION ↗</button></div><svg viewBox="0 0 300 210" aria-hidden="true"><text x="6" y="72" font-size="55" font-weight="900" fill="#eeede6">创作者</text><text x="6" y="140" font-size="55" font-weight="900" fill="#eeede6">也在被创造。</text><circle cx="218" cy="104" r="66" fill="#d7f746" fill-opacity=".95"/><path d="M218 85V123M199 104H237" stroke="#171717"/><text x="8" y="195" font-size="10" fill="#eeede6">ANOTHER WAY OF LOOKING.</text></svg></div><div id="issue-body" hidden><div class="intro"><span>GRAYBOX / <span id="total"></span> ESSAYS</span><span>01 — WHAT IS OUTSIDE THE FRAME?</span></div>
-<section class="stage" id="stage" aria-label="观看条件实验"><div class="marks"></div><div class="number" id="fig"></div><div class="headline" aria-hidden="true"><span id="headline"></span></div><div class="under" aria-hidden="true"><div class="alt" id="alt"></div></div><button class="lens" id="lens" aria-label="拖动观察透镜；方向键移动，回车复位"></button><div class="stage-foot"><span id="lens-position">X 72 / Y 45</span><span>DRAG THE LENS ↗</span></div></section>
-<p id="question-line" class="question-line" aria-live="polite"></p>
-<div class="tools"><div><button id="prev" aria-label="上一篇">←</button> <span id="count"></span> <button id="next" aria-label="下一篇">→</button></div><button id="reset">RESET</button><button class="primary" id="read">READ ESSAY ↗</button></div>
-<section class="interlude"><div class="big">A little<br>confusion<em>.</em></div><div><blockquote id="quote"></blockquote><small>FROM ESSAY 07 / 困惑、玩心与发表自己的世界</small></div></section>
-<section class="issue" aria-labelledby="issue-title"><div><small>ISSUE 001 / GRAYBOX</small><h2 id="issue-title">Graybox.</h2></div><div><p>关于观看、替身、表征与造世界</p><a href="#contents" id="preface-link">序言与阅读索引 ↓</a> · <a id="preface-original">原始序言 ↗</a></div></section><div class="section-head" id="contents"><span>CONTENTS / <span id="pieces-total"></span> PIECES</span><button id="compose" aria-pressed="false">↻ RECOMPOSE</button></div><div id="collection" class="collection" data-view="spread"></div>
-<section class="artifact" id="artifact" hidden><a id="map-open"><img id="map" alt="以个人位置为原点的事件坐标原作图" loading="lazy"></a><div><small>FROM THE ARCHIVE / FIG. 01</small><h2>我是世界的绝对中心。</h2><p>投影与位置 · 原作坐标图</p><button class="mapread" id="map-read">阅读相关原稿 ↗</button></div></section>
-</div></section><section id="method" class="method"><div class="section-head"><span>06 / BEHIND THE SCENES</span><span>THE REPRODUCTION LOOP</span></div><h2>Nothing really ends.</h2><div class="method-loop" aria-label="观看、表征、创造、判断、生产，再次观看"><span>01<br>观看</span><span>02<br>表征</span><span>03<br>创造</span><span class="judgment">04<br>判断</span><span>05<br>生产</span></div><div class="loop-return" aria-hidden="true">↳ NEW WORK BECOMES MATERIAL AGAIN ↰</div><p>已有的写作、项目、图像和实验，可以在新的关系中继续产生问题与作品。AI 参与发现、关联与提出假说；作者决定什么值得继续、修订与发表。</p><p class="method-note">当前的关联由人与 AI 共同编辑，不是实时自动生成。原始材料、编辑提议与作者原文保持可区分。</p></section><section id="archive" class="archive"><div class="section-head"><span>07 / THE ARCHIVE</span><span>INDEX / OPEN ENDS</span></div><h2>Everything is material.</h2><div class="archive-row"><strong>Sparks</strong><button id="all-sparks" aria-expanded="false" disabled>ALL SPARKS ↗</button></div><section id="spark-archive" hidden><div class="section-head"><span>ARCHIVE / ALL FRAGMENTS</span><label>TYPE <select id="spark-filter"><option value="ALL">ALL</option></select></label></div><div id="spark-list" class="spark-list"></div></section><div class="archive-row"><strong>Notes &amp; Experiments</strong><a href="#making">IN THE MAKING ↗</a></div><p class="archive-note">独立随笔与可运行实验仍在整理；现阶段可浏览已发表的短问题及实验设想。</p><div class="archive-row"><strong>Publications</strong><a href="#issue">GRAYBOX / 001 ↗</a></div></section><section class="end"><small>UNFINISHED / SPARK</small><h2>To be continued.</h2></section>
-</div>
-<div class="read-progress" id="progress" hidden></div><article class="reading" id="reading" hidden><div class="read-head"><button id="back">← BACK TO SPARK</button><div class="read-tools"><span id="reading-no"></span><button id="reading-index">INDEX ↗</button></div></div><div class="read-body"><div class="read-meta" id="reading-group"></div><h1 id="reading-title" tabindex="-1"></h1><p class="question" id="reading-question"></p><div class="prose" id="prose"></div><div class="read-next"><button id="read-prev">← PREVIOUS</button><button id="read-next">NEXT →</button></div></div></article>
-</main>
-<footer class="footer"><span>ALWAYS IN THE MAKING.</span><a href="https://github.com/PseudoPau/Spark">SOURCE ↗</a><a href="https://github.com/PseudoPau/Atlas">ATLAS ↗</a><a href="https://github.com/PseudoPau/graybox">GRAYBOX PROJECT ↗</a><a href="https://github.com/PseudoPau/Spark/blob/design/spark-editorial-v02/DESIGN-NOTES.md">DESIGN NOTES ↗</a></footer>
-</div><script>
-"use strict";
-const $=id=>document.getElementById(id);
-const exportURL=new URL("../exports/graybox/content.json",location.href);
-const assetBase=new URL("./",exportURL);
-const pad=n=>String(n).padStart(2,"0");
-let chapters=[],cur=0,x=72,y=45,drag=false,homeScroll=0,mode="spread",readingOpen=false,returnTarget=null;
-const coverLines={"chapter-01":"创作者|也在被|创造。","chapter-02":"被安排的|观看。","chapter-03":"无法切除|的替身。","chapter-04":"投影。|位置。","chapter-05":"绘图，|与造世界。","chapter-06":"时间与|未完成。","chapter-07":"一小段|困惑。","chapter-08":"还没有|说尽。"};
-const stage=$("stage"),lens=$("lens");
-function place(){stage.style.setProperty("--x",x+"%");stage.style.setProperty("--y",y+"%");$("lens-position").textContent="X "+pad(Math.round(x))+" / Y "+pad(Math.round(y))}
-function reset(){x=72;y=45;place()}
-function select(i){cur=(i+chapters.length)%chapters.length;const d=chapters[cur];$("headline").replaceChildren();(coverLines[d.id]||d.title).split("|").forEach((s,i)=>{if(i)$("headline").append(document.createElement("br"));$("headline").append(document.createTextNode(s))});$("alt").textContent=d.question;$("question-line").textContent=d.title+" — "+d.question;$("fig").textContent="FIG. "+pad(cur+1)+" / "+pad(chapters.length);$("count").textContent=pad(cur+1)+"/"+pad(chapters.length);document.querySelectorAll(".frag").forEach((b,i)=>{b.classList.toggle("selected",i===cur);b.setAttribute("aria-pressed",String(i===cur))})}
-function renderRead(){const d=chapters[cur];document.title=d.title+" — Spark";$("reading-group").textContent=d.group||"GRAYBOX";$("progress").hidden=false;$("reading-no").textContent="ESSAY "+pad(cur+1);$("reading-title").textContent=d.title;$("reading-question").textContent=d.question;
-// The canonical body is the repository's generated, escaped public HTML. Strip active nodes and attributes as defense in depth.
-const t=document.createElement("template");t.innerHTML=d.bodyHtml;
-const allowed=new Set(["P","H2","H3","H4","EM","STRONG","B","I","UL","OL","LI","BLOCKQUOTE","FIGURE","FIGCAPTION","IMG","A","BR","HR","CODE","PRE","TABLE","THEAD","TBODY","TR","TH","TD","SUP","SUB"]);
-for(const el of [...t.content.querySelectorAll("*")]){if(!allowed.has(el.tagName)){el.remove();continue}for(const a of [...el.attributes]){if(!["href","src","alt","title","loading","decoding","class"].includes(a.name))el.removeAttribute(a.name)}for(const attr of ["href","src"]){if(!el.hasAttribute(attr))continue;try{const u=new URL(el.getAttribute(attr),assetBase);if(!["http:","https:"].includes(u.protocol)||attr==="src"&&(u.origin!==assetBase.origin||!u.pathname.startsWith(assetBase.pathname+"assets/")))el.removeAttribute(attr);else el.setAttribute(attr,u.href)}catch{el.removeAttribute(attr)}}}
-$("prose").replaceChildren(t.content);$("read-prev").disabled=cur===0;$("read-next").disabled=cur===chapters.length-1;$("home").hidden=true;$("reading").hidden=false;readingOpen=true;window.scrollTo(0,0);$("reading-title").focus({preventScroll:true});updateProgress()}
-function read(i=cur){if(!readingOpen){homeScroll=window.scrollY;returnTarget=document.activeElement}select(i);const hash="#"+chapters[cur].id;if(location.hash===hash)renderRead();else location.hash=hash}
-function home(){document.title="Spark ✳ — Notes, essays & other accidents";$("progress").hidden=true;if(!readingOpen){$("home").hidden=false;return}$("reading").hidden=true;$("home").hidden=false;readingOpen=false;window.scrollTo(0,homeScroll);(returnTarget&&returnTarget.isConnected?returnTarget:$("read")).focus({preventScroll:true})}
-function updateProgress(){if(!readingOpen)return;const h=document.documentElement.scrollHeight-innerHeight;$("progress").style.width=(h>0?Math.min(100,Math.max(0,scrollY/h*100)):100)+"%"}
-window.addEventListener("scroll",updateProgress,{passive:true});window.addEventListener("resize",updateProgress);
-function route(){const i=chapters.findIndex(d=>"#"+d.id===location.hash);if(i>=0){if(!readingOpen&&!returnTarget)homeScroll=window.scrollY;select(i);renderRead();return}home();const h=location.hash;if(h==="#sparks"){openArchive(true);$("spark-archive").scrollIntoView({block:"start"})}else if(h==="#contents"){setIssue(true);$("contents").scrollIntoView({block:"start"})}else if(["#issue","#archive","#making","#featured","#method"].includes(h)){$(h.slice(1)).scrollIntoView({block:"start"})}else if(h.startsWith("#spark-")){const j=sparks.findIndex(d=>"#"+d.id===h);if(j>=0){showSpark(j,true);$("spark-zone").scrollIntoView({block:"start"})}}}
-function setMode(v){mode=v;$("collection").dataset.view=mode;$("compose").setAttribute("aria-pressed",String(mode==="index"))}
-$("prev").onclick=()=>select(cur-1);$("next").onclick=()=>select(cur+1);$("read").onclick=()=>read();$("reset").onclick=reset;$("back").onclick=()=>{location.hash="home"};$("read-prev").onclick=()=>read(cur-1);$("read-next").onclick=()=>read(cur+1);
-$("compose").onclick=()=>setMode(mode==="spread"?"index":"spread");function showIndex(e){if(e)e.preventDefault();if(readingOpen){history.replaceState(null,"","#home");home()}setIssue(true);setMode("index");$("contents").scrollIntoView({block:"start"});$("compose").focus({preventScroll:true})}$("index").onclick=showIndex;$("reading-index").onclick=showIndex;$("preface-link").onclick=showIndex;$("preface-original").href=new URL("writings/00-preface.md",assetBase).href;
-$("pause").onclick=()=>{const p=document.body.classList.toggle("paused");$("pause").textContent=p?"PLAY":"PAUSE";$("pause").setAttribute("aria-pressed",String(p))};
-lens.addEventListener("pointerdown",e=>{drag=true;stage.classList.add("dragging");lens.setPointerCapture(e.pointerId)});lens.addEventListener("pointermove",e=>{if(!drag)return;const r=stage.getBoundingClientRect();x=Math.max(5,Math.min(95,(e.clientX-r.left)/r.width*100));y=Math.max(5,Math.min(95,(e.clientY-r.top)/r.height*100));place()});["pointerup","pointercancel","lostpointercapture"].forEach(n=>lens.addEventListener(n,()=>{drag=false;stage.classList.remove("dragging")}));lens.addEventListener("keydown",e=>{const d={ArrowLeft:[-5,0],ArrowRight:[5,0],ArrowUp:[0,-5],ArrowDown:[0,5]}[e.key];if(d){e.preventDefault();x=Math.max(5,Math.min(95,x+d[0]));y=Math.max(5,Math.min(95,y+d[1]));place()}else if(e.key==="Enter"){reset()}});
-const featureEntries=[
-{a:"CREATE JUNIOR",aText:"制作的门槛正在降低。",aLink:"spark-001",b:"GRAYBOX",bText:"创作者也在被创造。",bLink:"chapter-01",bNote:"ESSAY 01 / 阅读原稿 ↗",q:"当制作变得廉价，什么变得昂贵？",summary:"或许真正昂贵的，正在从制作转向判断。",hypothesis:"假说：AI 降低制作成本的同时，也可能让错误的判断更容易被迅速实现。",counter:"反例：快速原型本身也能帮助人发现错误。什么样的生成过程提高了判断质量，什么样的过程只是在替代判断？",diagram:"chair"},
-{a:"SPATIAL CANVAS",aText:"浏览的痕迹也可以被重新使用。",aLink:"spark-004",b:"GRAYBOX",bText:"无法切除的替身。",bLink:"chapter-03",bNote:"ESSAY 03 / 阅读原稿 ↗",q:"浏览历史是不是一种数字身体？",summary:"一段探索结束之后，它留下的结构是否仍在替我们发生作用？",hypothesis:"假说：浏览痕迹不仅记录过去，也可以成为下一次探索的起点。",counter:"反例：记录只保存了部分行为，并不等于认知。哪些痕迹值得保留，哪些应该允许被遗忘？",diagram:"network"},
-{a:"ATLAS",aText:"有时候，迷路本身就是体验。",aLink:"spark-003",b:"SITESCOUT",bText:"探索也需要降低不确定性。",bLink:"spark-005",bNote:"SPARK 005 / 查看相关材料 ↗",q:"为什么有些探索需要迷路，而有些不能？",summary:"同一种空间探索机制，在不同的决策情境里可能具有相反的价值。",hypothesis:"假说：偶然性只有在试错代价可承受时，才更容易成为一种体验价值。",counter:"反例：过早消除不确定性也可能让选址者错过更好的选择。如何在探索自由与决策风险之间建立边界？",diagram:"routes"}
-];
-let featureIndex=0;const chairDiagram=$("feature-figure").innerHTML;
-const featureDiagrams={chair:chairDiagram,network:'<svg viewBox="0 0 300 150" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M35 28L150 76 260 32M150 76L224 130M150 76L68 128M68 128L224 130"/><rect x="18" y="15" width="34" height="26"/><rect x="243" y="19" width="34" height="26"/><rect x="51" y="115" width="34" height="26"/><rect x="207" y="117" width="34" height="26"/></g><circle cx="150" cy="76" r="13" fill="#ff4e27"/><text x="8" y="145" font-size="10" fill="currentColor">SCHEMATIC / BROWSING TRACES</text></svg>',routes:'<svg viewBox="0 0 300 150" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="1.5"><path d="M20 124H280M20 24H280M40 15V137M130 15V137M220 15V137" opacity=".3"/><path d="M40 124L130 124 130 24 220 24" stroke-dasharray="6 4"/><path d="M40 124L40 75 220 75 220 24" stroke="#ff4e27" stroke-width="3"/></g><circle cx="40" cy="124" r="6" fill="currentColor"/><circle cx="220" cy="24" r="7" fill="#d7f746" stroke="currentColor"/><text x="8" y="145" font-size="10" fill="currentColor">SCHEMATIC / TWO WAYS TO EXPLORE</text></svg>'};
-function showFeature(i){featureIndex=(i+featureEntries.length)%featureEntries.length;const d=featureEntries[featureIndex];$("feature-number").textContent="EDITORIAL PROPOSAL / "+String(featureIndex+1).padStart(3,"0");$("feature-count").textContent=pad(featureIndex+1)+" / "+pad(featureEntries.length);$("feature-a-label").textContent="MATERIAL A / "+d.a;$("feature-a-text").textContent=d.aText;$("feature-a-link").href="#"+d.aLink;$("feature-b-label").textContent="MATERIAL B / "+d.b;$("feature-b-text").textContent=d.bText;$("feature-b-link").href="#"+d.bLink;$("feature-b-note").textContent=d.bNote;$("feature-figure").innerHTML=featureDiagrams[d.diagram];$("featured-question").textContent=d.q;$("feature-summary").textContent=d.summary;$("feature-hypothesis").textContent=d.hypothesis;$("feature-counter").textContent=d.counter;$("feature-result").dataset.tone=String(featureIndex);$("feature-detail").hidden=true;$("feature-follow").setAttribute("aria-expanded","false")}
-$("feature-prev").onclick=()=>showFeature(featureIndex-1);$("feature-next").onclick=()=>showFeature(featureIndex+1);$("feature-follow").onclick=()=>{const open=$("feature-detail").hidden;$("feature-detail").hidden=!open;$("feature-follow").setAttribute("aria-expanded",String(open))};showFeature(0);
-function setIssue(open){$("issue-body").hidden=!open;$("issue-toggle").setAttribute("aria-expanded",String(open));$("issue-toggle").textContent=open?"CLOSE PUBLICATION ↑":"ENTER THE PUBLICATION ↗"}
-$("issue-toggle").onclick=()=>{const open=$("issue-body").hidden;setIssue(open);if(open)$("stage").scrollIntoView({block:"start"})};
-let sparks=[],sparkCurrent=-1,draws=0,bag=[],sparkHistory=[];
-const originLabel={editorial:"基于既有项目与讨论的编辑整理",proposal:"AI 编辑新提议 · 非作者原话",quote:"作者原文摘录"};
-function openArchive(open){$("spark-archive").hidden=!open;$("all-sparks").setAttribute("aria-expanded",String(open));$("all-sparks").textContent=open?"CLOSE INDEX ↑":"ALL SPARKS ↗"}
-function showSpark(i,record=false){if(i<0||i>=sparks.length)return;const d=sparks[i];sparkCurrent=i;if(record&&sparkHistory.at(-1)!==i)sparkHistory.push(i);$("spark-meta").textContent="#"+d.id.slice(6)+" / "+d.type;$("spark-section-title").textContent=d.title;$("spark-body").textContent=d.body;$("spark-source").textContent=d.source+" · "+originLabel[d.origin];$("spark-direct").href="#"+d.id;$("spark-card").dataset.tone=String(i%3);$("connection-question").textContent=d.question;const c=chapters.find(c=>c.id===d.chapter);$("connection-link").href="#"+d.chapter;$("connection-link").textContent="关联原稿 / "+(c?.title||d.chapter)+" ↗";$("spark-previous").disabled=sparkHistory.length<2;$("connection").hidden=true;$("spark-recompose").setAttribute("aria-expanded","false")}
-function drawSpark(){if(!sparks.length)return;if(!bag.length){bag=sparks.map((_,i)=>i).filter(i=>i!==sparkCurrent);for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}}const i=bag.pop();if(i===undefined)return;draws++;$("draw-count").textContent="DRAW / "+pad(draws);$("wheel-rotor").style.transform="rotate("+draws*137+"deg)";showSpark(i,true)}
-function renderSparkList(){const filter=$("spark-filter").value;const list=$("spark-list");list.replaceChildren();for(const d of sparks.filter(d=>filter==="ALL"||d.type===filter)){const a=document.createElement("a");a.className="spark-row";a.href="#"+d.id;const k=document.createElement("small");k.textContent="#"+d.id.slice(6)+" / "+d.type;const t=document.createElement("strong");t.textContent=d.title;const src=document.createElement("span");src.textContent=d.source;a.append(k,t,src);list.append(a)}}
-async function initSparks(){try{const r=await fetch(new URL("sparks.json",location.href));if(!r.ok)throw Error("HTTP "+r.status);const data=await r.json();if(data.schema!=="spark-fragments-v1"||!Array.isArray(data.items))throw Error("Invalid Spark fragments");sparks=data.items.filter(d=>d.status==="published");if(!sparks.length)throw Error("No published fragments");for(const d of ["spark-003","spark-007","spark-008"].map(id=>sparks.find(x=>x.id===id)).filter(Boolean)){const a=document.createElement("a");a.className="spark-tile";a.href="#"+d.id;const k=document.createElement("small");k.textContent="#"+d.id.slice(6)+" / "+d.type;const t=document.createElement("strong");t.textContent=d.title;const f=document.createElement("small");f.textContent="OPEN ↗";a.append(k,t,f);$("spark-recent").append(a)}for(const type of [...new Set(sparks.map(d=>d.type))].sort()){const o=document.createElement("option");o.value=type;o.textContent=type;$("spark-filter").append(o)}$("spark-filter").onchange=renderSparkList;renderSparkList();for(const id of ["spin-wheel","spark-next","spark-recompose","all-sparks"])$(id).disabled=false;$("spin-wheel").onclick=drawSpark;$("spark-next").onclick=drawSpark;$("spark-previous").onclick=()=>{if(sparkHistory.length<2)return;sparkHistory.pop();showSpark(sparkHistory.at(-1))};$("spark-recompose").onclick=()=>{const open=$("connection").hidden;$("connection").hidden=!open;$("spark-recompose").setAttribute("aria-expanded",String(open))};$("all-sparks").onclick=()=>openArchive($("spark-archive").hidden);drawSpark()}catch(e){$("spark-error").hidden=false;$("spark-error").textContent="短内容暂时无法加载："+e.message;$("spark-body").textContent="文集仍然可以正常阅读。"}}
-async function init(){try{const r=await fetch(exportURL);if(!r.ok)throw new Error("HTTP "+r.status);const data=await r.json();if(data.schema!=="spark-reader-v1"||!Array.isArray(data.chapters)||!data.chapters.length)throw new Error("Invalid Spark export");chapters=data.chapters;$("total").textContent=chapters.length;$("pieces-total").textContent=pad(chapters.length);let group=null;chapters.forEach((d,i)=>{if(d.group!==group){group=d.group;const heading=document.createElement("h3");heading.className="group-title";heading.textContent=group||"GRAYBOX";$("collection").append(heading)}const b=document.createElement("button");b.dataset.span=String([6,3,3,4,2,6,3,3][i]||3);b.className="frag";const a=document.createElement("span");a.className="idx";const n=document.createElement("span");n.textContent=pad(i+1);const arrow=document.createElement("span");arrow.textContent="↗";a.append(n,arrow);const t=document.createElement("span");t.className="name";t.textContent=d.title;const q=document.createElement("span");q.className="frag-question";q.textContent=d.question;b.append(a,t,q);b.onclick=()=>read(i);$("collection").append(b)});const seventh=chapters.find(d=>d.id==="chapter-07");$("quote").textContent=seventh?.excerpt?.match(/^.*?十分钟也好。/)?.[0]||seventh?.excerpt||"";const mapIndex=chapters.findIndex(d=>d.id==="chapter-04");if(mapIndex>=0&&chapters[mapIndex].bodyHtml.includes("assets/event-coordinate-map.png")){const url=new URL("assets/event-coordinate-map.png",assetBase);$("map").src=url.href;$("map-open").href="#chapter-04";$("map-open").onclick=e=>{e.preventDefault();read(mapIndex)};$("map-read").onclick=()=>read(mapIndex);$("artifact").hidden=false}$("status").hidden=true;$("home").hidden=false;$("index").disabled=false;select(0);await initSparks();route();window.addEventListener("hashchange",route)}catch(e){$("status").textContent="无法读取公开导出包："+e.message+"。请在仓库根目录启动静态 HTTP 服务，再打开 editorial-preview/。"}}init();
-</script></body></html>
+              <p class="figure-caption">
+                编辑交互 ·
+                拖动透镜或用方向键，改变标题与问题的相遇位置。正文保持原样。
+              </p>
+            </details>
+            <section class="artifact" id="artifact" hidden>
+              <a id="map-open"
+                ><img
+                  id="map"
+                  alt="以个人位置为原点的事件坐标原作图"
+                  loading="lazy"
+              /></a>
+              <div>
+                <small>FROM THE ARCHIVE / FIG. 01</small>
+                <h2>我是世界的绝对中心。</h2>
+                <p>投影与位置 · 原作坐标图</p>
+                <button class="mapread" id="map-read">阅读相关原稿 ↗</button>
+                <p class="figure-caption">
+                  图 01 · 作者原稿配图。来源：Graybox 第四篇。
+                </p>
+              </div>
+            </section>
+          </section>
+          <section id="method" class="method">
+            <div class="section-head">
+              <span>04 / BEHIND THE SCENES</span
+              ><span>THE REPRODUCTION LOOP</span>
+            </div>
+            <h2>Nothing really ends.</h2>
+            <div
+              class="method-loop"
+              aria-label="观看、表征、创造、判断、生产，再次观看"
+            >
+              <span>01<br />观看</span><span>02<br />表征</span
+              ><span>03<br />创造</span
+              ><span class="judgment">04<br />判断</span
+              ><span>05<br />生产</span>
+            </div>
+            <div class="loop-return" aria-hidden="true">
+              ↳ NEW WORK BECOMES MATERIAL AGAIN ↰
+            </div>
+            <p>
+              已有的写作、项目、图像和实验，可以在新的关系中继续产生问题与作品。AI
+              参与发现、关联与提出假说；作者决定什么值得继续、修订与发表。
+            </p>
+            <p class="method-note">
+              当前的关联由人与 AI
+              共同编辑，不是实时自动生成。原始材料、编辑提议与作者原文保持可区分。
+            </p>
+          </section>
+          <section id="archive" class="archive">
+            <div class="section-head">
+              <span>05 / THE ARCHIVE</span><span>INDEX / OPEN ENDS</span>
+            </div>
+            <h2>Everything is material.</h2>
+            <div class="archive-row">
+              <strong>Sparks</strong
+              ><button id="all-sparks" aria-expanded="false" disabled>
+                ALL SPARKS ↗
+              </button>
+            </div>
+            <section id="spark-archive" hidden>
+              <div class="section-head">
+                <span>ARCHIVE / ALL FRAGMENTS</span
+                ><label
+                  >TYPE
+                  <select id="spark-filter">
+                    <option value="ALL">ALL</option>
+                  </select></label
+                >
+              </div>
+              <div id="spark-list" class="spark-list"></div>
+            </section>
+            <div class="archive-row">
+              <strong>Notes &amp; Experiments</strong
+              ><a href="#making">IN THE MAKING ↗</a>
+            </div>
+            <p class="archive-note">
+              独立随笔与可运行实验仍在整理；现阶段可浏览已发表的短问题及实验设想。
+            </p>
+            <div class="archive-row">
+              <strong>Publications</strong><a href="#issue">GRAYBOX / 001 ↗</a>
+            </div>
+            <div class="archive-row">
+              <strong>Sources &amp; colophon</strong
+              ><a href="#colophon">图像、出处与制作说明 ↓</a>
+            </div>
+          </section>
+        </div>
+        <div class="read-progress" id="progress" hidden></div>
+        <article class="reading" id="reading" hidden>
+          <div class="read-head">
+            <button id="back">← 返回 Spark</button>
+            <div class="read-tools">
+              <span id="reading-no"></span
+              ><button id="reading-index">文集目录 ↗</button>
+            </div>
+          </div>
+          <div class="reading-layout">
+            <aside class="read-aside">
+              <p class="eyebrow">ON THIS PAGE</p>
+              <details class="toc-disclosure" open>
+                <summary>文章目录 <span>CONTENTS ↓</span></summary>
+                <nav id="read-toc" aria-label="文章章节"></nav>
+              </details>
+              <a class="text-link" href="#contents">全部八篇 ↗</a>
+            </aside>
+            <div class="read-body">
+              <header class="essay-header">
+                <div class="read-meta">
+                  <span id="reading-group"></span
+                  ><span id="reading-time"></span>
+                </div>
+                <h1 id="reading-title" tabindex="-1"></h1>
+                <p class="question" id="reading-question"></p>
+              </header>
+              <div class="prose" id="prose"></div>
+              <section
+                id="essay-visual"
+                class="essay-visual"
+                hidden
+                aria-label="相关交互图"
+              ></section>
+              <section class="essay-source" aria-label="文章来源">
+                <span class="eyebrow">SOURCE / 本文出处</span>
+                <p id="essay-credit"></p>
+                <a id="essay-source">查看 Markdown 原稿 ↗</a>
+                <p class="source-note">
+                  正文与编辑补充区分呈现。交互图是阅读辅助，不替代原作，也不是作者原话。
+                </p>
+              </section>
+              <nav class="read-next" aria-label="连续阅读">
+                <button id="read-prev">← 上一篇</button
+                ><button id="read-next">下一篇 →</button>
+              </nav>
+            </div>
+          </div>
+        </article>
+        <section id="colophon" class="colophon">
+          <div class="section-head">
+            <span>COLOPHON / SOURCES</span><a href="#home">回到首页 ↑</a>
+          </div>
+          <div class="colophon-grid">
+            <h2>材料有来处。<br />想法有下文。</h2>
+            <div>
+              <p>
+                八篇文章来自 Spark 的 Graybox
+                原稿；事件坐标图为原稿配图。图形实验与关联示意由 AI
+                辅助制作，标注依据，供阅读与讨论。
+              </p>
+              <p>
+                短内容分别标明原文摘录、编辑整理或 AI
+                提议。未验证的假说保持开放，不作为既定结论。
+              </p>
+              <a
+                href="https://github.com/PseudoPau/Spark/blob/main/DESIGN-NOTES.md"
+                >设计与配图来源 ↗</a
+              >
+              ·
+              <a
+                href="https://github.com/PseudoPau/Spark/tree/main/writings/graybox"
+                >原稿档案 ↗</a
+              >
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer class="footer">
+        <span>SPARK ⁕ / ALWAYS IN THE MAKING.</span>
+        <nav aria-label="相关项目">
+          <a href="https://github.com/PseudoPau/Spark">GitHub ↗</a
+          ><a href="https://pseudopau.github.io/Atlas/">Atlas ↗</a
+          ><a href="https://pseudopau.github.io/graybox/">Graybox ↗</a>
+        </nav>
+      </footer>
+    </div>
+    <script type="module" src="./publication.js"></script>
+  </body>
+</html>
