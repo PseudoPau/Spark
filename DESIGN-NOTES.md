@@ -1,8 +1,20 @@
 # Spark / Design notes
 
-## Current preview — Editorial 06 / Thinking in connections
+## Current edition — Editorial 08 / 2026-12-08
 
-The current entry is `editorial-preview/index.html`, with ten published Sparks and the existing Graybox issue. Connection topics and diagrams are editorial proposals; they are not new author-approved essays. The earlier Editorial 04 notes below preserve the visual rationale and provenance. They are not a separate runnable edition or a replacement for the current README. Actual desktop/mobile and accessibility review, final editorial approval and Pages release are still pending.
+Source: the author's direct request to improve the current Spark layout/hierarchy, unify text pages, add necessary cited illustrations or interactive diagrams, clean the repository, merge into main and update related archive links. This authorizes this delivery and main integration; older release-gate wording below records the earlier preview process.
+
+The existing paper/ink/orange/acid palette and wordmark remain. The home page now leads with a compact connection, followed by Sparks, the grouped Graybox directory, method and archive. The repeated issue cover/introduction is removed; the optical reading experiment is optional. The default contents view is a readable list with an alternate grid.
+
+The preface/index and all eight essays share the same reading layout, typography, section navigation, reading-time estimate, source block and continuous reading. The local export reader reuses the canonical type stylesheet. Original prose and the export contract remain unchanged by this layout pass.
+
+Three AI-assisted original SVG interactions support the existing arguments: tool/judgment feedback, chronological/relational organization, and plan/section. They are labeled editorial schematics, cite source passages and do not impersonate original drawings, photographs, measurements or author quotations. The event-coordinate original remains the existing file, with its original caption attached. See [the figure/source ledger](docs/FIGURE-SOURCES.md).
+
+The formerly monolithic HTML is split into structure, layout, interaction and diagram modules; the Pages builder explicitly includes each asset and the shared reading stylesheet. No runtime libraries, accounts, services or external images were added. Existing manuscript/asset/export/editor files and old branches are retained. [Actual verification](docs/evidence/editorial-08/README.md) records the tested limits; merge and deployment status are reported separately from aesthetic acceptance.
+
+## Editorial 06 / Thinking in connections (historical)
+
+Ten published Sparks and the existing Graybox issue introduced the connection proposals and original schematic diagrams. The earlier typography/mark choices and unfinished review notes below are provenance for that preview, not current status.
 
 ## Editorial 04 — A little confusion (historical rationale)
 
@@ -28,7 +40,7 @@ Spark is an independent interactive publication, not the Graybox world or the At
 
 Cover fragments and English interface labels are editorial design treatments, not additional author quotations. The canonical Chinese titles, questions and bodies remain in the export.
 
-## Release gates
+## Historical preview release checklist
 
 - Compare the actual rendered desktop and mobile experience with the reference, including motion, to identify distinctive combinations that should be changed.
 - Confirm author approval of provisional typography, marks, copy and composition.

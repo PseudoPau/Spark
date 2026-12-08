@@ -9,6 +9,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPORT = ROOT / "exports" / "graybox"
+PUBLICATION = ("index.html", "sparks.json", "publication.css", "publication.js", "reading-diagrams.js")
 PUBLIC = ("content.json", "writings/00-preface.md", "assets/event-coordinate-map.png")
 
 def checked_file(path, root):
@@ -35,7 +36,6 @@ def build(output):
         raise ValueError("Unexpected chapter list; review publication scope")
     if any(not c.get("title") or not c.get("question") or not c.get("bodyHtml") for c in data["chapters"]):
         raise ValueError("Incomplete chapter")
-    preview = checked_file(ROOT / "editorial-preview/index.html", ROOT)
     fragments_file = checked_file(ROOT / "editorial-preview/sparks.json", ROOT)
     fragments = json.loads(fragments_file.read_text(encoding="utf-8"))
     if fragments.get("schema") != "spark-fragments-v1" or not isinstance(fragments.get("items"), list):
@@ -58,8 +58,10 @@ def build(output):
     with tempfile.TemporaryDirectory(prefix=".spark-build-", dir=output.parent) as tmp:
         site = Path(tmp) / "site"
         (site / "editorial-preview").mkdir(parents=True)
-        shutil.copyfile(preview, site / "editorial-preview/index.html")
-        shutil.copyfile(fragments_file, site / "editorial-preview/sparks.json")
+        for name in PUBLICATION:
+            shutil.copyfile(checked_file(ROOT / "editorial-preview" / name, ROOT), site / "editorial-preview" / name)
+        (site / "reader").mkdir()
+        shutil.copyfile(checked_file(ROOT / "public/reader/typography.css", ROOT), site / "reader/typography.css")
         for relative in PUBLIC:
             target = site / "exports/graybox" / relative
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -73,7 +75,7 @@ def build(output):
             encoding="utf-8",
         )
         actual = {p.relative_to(site).as_posix() for p in site.rglob("*") if p.is_file()}
-        expected_files = {"index.html", ".nojekyll", "editorial-preview/index.html", "editorial-preview/sparks.json"} | {
+        expected_files = {"index.html", ".nojekyll", "reader/typography.css"} | {"editorial-preview/" + name for name in PUBLICATION} | {
             "exports/graybox/" + relative for relative in PUBLIC
         }
         if actual != expected_files:

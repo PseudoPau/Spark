@@ -1,0 +1,102 @@
+/* Canonical reading typography shared by the publication and the local export reader. */
+.read-body {
+  min-width: 0;
+  max-width: 720px;
+  padding-bottom: 48px;
+}
+.essay-header h1 {
+  font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: clamp(30px, 3.6vw, 48px);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  margin: 24px 0;
+}
+.essay-header h1:focus {
+  outline: none;
+}
+.essay-header .question {
+  font-size: 17px;
+  line-height: 1.9;
+  border-left: 3px solid #ff4e27;
+  padding-left: 20px;
+  margin: 24px 0 40px;
+  max-width: 34em;
+}
+.prose {
+  font-family: "Songti SC", "Noto Serif CJK SC", Georgia, serif;
+  font-size: 18px;
+  line-height: 2;
+  overflow-wrap: break-word;
+}
+.prose p {
+  margin: 0 0 1.4em;
+}
+.prose h2,
+.prose h3,
+.prose h4 {
+  font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.025em;
+  margin: 2.4em 0 1em;
+  scroll-margin-top: 32px;
+}
+.prose h2 {
+  font-size: 1.3em;
+}
+.prose h3 {
+  font-size: 1.15em;
+}
+.prose a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+.prose strong {
+  font-weight: 700;
+}
+.prose figure {
+  margin: 2em 0;
+}
+.prose figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.prose figcaption,
+.prose .figure-caption {
+  margin: 12px 0 0;
+  font:
+    12px/1.85 Arial,
+    "PingFang SC",
+    sans-serif;
+  color: #62625a;
+}
+.prose blockquote {
+  margin: 2em 0;
+  border-left: 1px solid currentColor;
+  padding-left: 24px;
+}
+.prose li {
+  margin: 0.5em 0;
+}
+.prose pre,
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow: auto;
+}
+@media (max-width: 700px) {
+  .prose {
+    font-size: 17px;
+    line-height: 1.95;
+  }
+  .essay-header h1 {
+    font-size: 30px;
+  }
+  .essay-header .question {
+    font-size: 16px;
+    padding-left: 16px;
+  }
+}
