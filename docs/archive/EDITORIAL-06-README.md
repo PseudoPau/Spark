@@ -1,5 +1,5 @@
 # Spark ⁕
-**From material to new material.**  
+**From material to new material.**\
 **Notes, essays & other accidents.**
 
 思想并不止于它被表达的那一刻。
@@ -10,7 +10,7 @@ Spark 是一项关于 **AI、思考与创造** 的方法论实验：让已有的
 
 [阅读原型源码](editorial-preview/index.html) · [首批 Sparks](editorial-preview/sparks.json) · [设计来源与原创性记录](DESIGN-NOTES.md)
 
-> **Status / Editorial 06 — Thinking in Connections**  
+> **Status / Editorial 06 — Thinking in Connections**\
 > 当前是 AI 协作编辑、静态内容与可交互出版界面的原型。尚未接入运行时 LLM、外部知识库或自主再生产 Agent；本分支已配置 Pages 发布流程，实际发布状态以工作流记录为准。
 
 ## 01 / WHAT — 素材如何继续生长？
