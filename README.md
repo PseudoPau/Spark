@@ -6,9 +6,9 @@
 
 [阅读 Spark](https://pseudopau.github.io/Spark/editorial-preview/) · [Graybox 文集](https://pseudopau.github.io/Spark/editorial-preview/#contents) · [短内容档案](https://pseudopau.github.io/Spark/editorial-preview/#sparks) · [图像与来源](docs/FIGURE-SOURCES.md)
 
-当前版本 **Editorial 13 — Clear blocks, one destination**：保留首版的巨大字标、整幅透镜、不对称目录与新版文字。作品区直接进入 [Eveneedle](https://pseudopau.github.io/Eveneedle/)，用真实页面预览替代首页重复的原作图；原图留在第四篇。Sparks 索引合到拨盘区，来源与制作说明合为一处，减少重复入口与标语。
+当前版本 **Editorial 14 — Read and discover**：保留首版巨大字标、整幅文字透镜、不对称目录与新版文字。首页从串联所有模块的长页，收敛为阅读封面与“文章 / 短想法 / 关联 / 作品”四个可切换入口。“来源与制作”整个访客模块及独立重复摘录已移除；正文出处、原图与仓库档案保留。作品仍进入 [Eveneedle](https://pseudopau.github.io/Eveneedle/)。
 
-[当前框架与素材来源](docs/OPTICAL-ARCHITECTURE.md) · [实际截图与检查](docs/evidence/editorial-13/README.md)
+[当前内容层次与入口](docs/OPTICAL-ARCHITECTURE.md) · [实际截图与检查](docs/evidence/editorial-14/README.md)
 
 ## 阅读与编辑
 
@@ -58,7 +58,7 @@ PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs \
 CHROME_PATH=/absolute/path/to/chrome node tests/publication-browser.mjs
 ```
 
-浏览器检查覆盖巨大字标/整幅透镜的实际比例、不对称目录无空格、真实文字透镜拖动、拨盘、触控模拟、正常运动的提交时机及录屏；继续检查八篇正文、原作图注、序言、段落直达、键盘/历史/返回、320/390/768px 与 reduced motion。[本次检查记录](docs/evidence/editorial-13/README.md) 区分技术验证与作者审美判断。
+浏览器检查覆盖巨大字标/整幅透镜的实际比例、不对称目录无空格、真实文字透镜拖动、拨盘、触控模拟、正常运动的提交时机及录屏；继续检查八篇正文、原作图注、序言、段落直达、键盘/历史/返回、320/390/768px 与 reduced motion。[本次检查记录](docs/evidence/editorial-14/README.md) 区分技术验证与作者审美判断。
 
 ## 发布与关联档案
 

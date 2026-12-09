@@ -23,7 +23,7 @@ const result = spawnSync(
   { encoding: "utf8" },
 );
 assert.equal(result.status, 0, result.stderr);
-const evidence = path.join(root, "runtime-work/editorial-13");
+const evidence = path.join(root, "runtime-work/editorial-14");
 await fs.mkdir(evidence, { recursive: true });
 const types = {
   ".html": "text/html",
@@ -89,16 +89,7 @@ try {
     await page
       .locator("#home > section")
       .evaluateAll((els) => els.map((e) => e.id || e.className)),
-    [
-      "mast",
-      "explore",
-      "interlude",
-      "issue",
-      "artifact",
-      "spark-machine",
-      "featured",
-      "archive",
-    ],
+    ["mast", "explore"],
   );
   check(
     "Home hierarchy, eight essays and ten public Sparks load from the allowlisted package",
@@ -154,13 +145,14 @@ try {
   await page
     .locator("#collection")
     .screenshot({ path: path.join(evidence, "contents.png") });
-  await page
-    .locator(".interlude")
-    .screenshot({ path: path.join(evidence, "current-quote.png") });
   await page.goto(base + "#artifact");
   await page.waitForFunction(() => {
-    const top = document.getElementById("artifact").getBoundingClientRect().top;
-    return top >= 0 && top < 80;
+    const panel = document.getElementById("artifact");
+    return (
+      !panel.hidden &&
+      document.querySelector("#tab-artifact").getAttribute("aria-selected") ===
+        "true"
+    );
   });
   await page.waitForFunction(
     () =>
@@ -184,6 +176,7 @@ try {
   );
   assert.equal(await page.locator(".colophon").count(), 0);
   assert.equal(await page.locator("#spark-machine #all-sparks").count(), 1);
+  await page.goto(base + "#spark-machine");
   await page.locator("#all-sparks").click();
   await page.locator("#spark-archive").waitFor({ state: "visible" });
   assert.equal(await page.locator("#spark-list .spark-row").count(), 10);
@@ -191,6 +184,7 @@ try {
   assert.equal(await page.locator("#spark-list .spark-row").count(), 1);
   await page.locator("#spark-list .spark-row").click();
   await page.waitForURL("**/#spark-010");
+  await page.waitForFunction(() => document.getElementById("spark-meta").textContent.startsWith("#010"));
   assert.match(await page.locator("#spark-meta").innerText(), /#010/);
   assert.equal(
     await page.locator("#spark-direct").getAttribute("href"),
@@ -199,25 +193,51 @@ try {
   await page.locator("#spark-direct").click();
   await page.locator("#reading").waitFor({ state: "visible" });
   assert.match(await page.locator("#reading-title").innerText(), /困惑、玩心/);
-  await page.goto(base + "#colophon");
-  await page.locator("#archive").waitFor({ state: "visible" });
-  await page.waitForFunction(() => {
-    const source = document.getElementById("archive");
-    const target = Math.max(
+  for (const hash of ["#archive", "#colophon", "#method"]) {
+    await page.goto(base + hash);
+    await page.waitForURL("**/#home");
+    assert.equal(
+      await page.locator("#archive,.method-disclosure,.interlude").count(),
       0,
-      Math.min(
-        source.getBoundingClientRect().top + scrollY - 24,
-        document.documentElement.scrollHeight - innerHeight,
-      ),
     );
-    return Math.abs(scrollY - target) < 3;
-  });
+    assert.equal(await page.evaluate(() => scrollY), 0);
+  }
   check(
-    "Eveneedle has the supplied live endpoint; one local Spark index filters and opens a real manuscript; legacy colophon resolves to the unified source block",
+    "Eveneedle retains the supplied endpoint; the single Spark index opens real prose; source/process UI is removed and old hashes safely return home",
   );
-  await page.goto(base);
-  await page.waitForFunction(
-    () => !document.getElementById("spin-wheel").disabled,
+  await page.goto(base + "#contents");
+  for (const [key, target] of [
+    ["ArrowRight", "spark-machine"],
+    ["ArrowRight", "featured"],
+    ["End", "artifact"],
+    ["Home", "issue"],
+  ]) {
+    await page.locator('.browse-tabs [aria-selected="true"]').focus();
+    await page.keyboard.press(key);
+    await page.waitForFunction(
+      (id) => !document.getElementById(id).hidden,
+      target,
+    );
+    assert.equal(
+      await page.locator(".browse > [role=tabpanel]:visible").count(),
+      1,
+    );
+    assert.equal(
+      await page
+        .locator('.browse-tabs [aria-selected="true"]')
+        .getAttribute("aria-controls"),
+      target,
+    );
+  }
+  await page.locator("#tab-featured").click();
+  await page.reload();
+  await page.locator("#featured").waitFor({ state: "visible" });
+  await page.locator("#tab-artifact").click();
+  await page.locator("#artifact").waitFor({ state: "visible" });
+  await page.goBack();
+  await page.locator("#featured").waitFor({ state: "visible" });
+  check(
+    "Four content views have a single visible panel, keyboard selection, refreshable deep links and browser Back",
   );
   await page.locator("#feature-next").click();
   assert.match(
@@ -232,6 +252,7 @@ try {
   check(
     "Connection controls update materials, citation and hypothesis together",
   );
+  await page.locator("#tab-spark-machine").click();
   const before = await page.locator("#spark-meta").innerText();
   await page.locator("#spark-next").click();
   await page.waitForFunction(
@@ -243,8 +264,21 @@ try {
   assert.equal(await page.locator("#spark-meta").innerText(), before);
   await page.locator("#spark-recompose").click();
   await page.locator("#connection").waitFor({ state: "visible" });
-  check("Spark draw, history and source-linked connection work");
-  await page.goto(base + "#explore");
+  const selectedSpark = await page.locator("#spark-meta").innerText();
+  await page.locator("#tab-featured").click();
+  await page.locator("#tab-spark-machine").click();
+  assert.equal(await page.locator("#spark-meta").innerText(), selectedSpark);
+  await page.locator("#connection").waitFor({ state: "visible" });
+  await page.locator("#spark-direct").click();
+  await page.locator("#reading").waitFor({ state: "visible" });
+  await page.locator("#back").click();
+  await page.locator("#spark-machine").waitFor({ state: "visible" });
+  assert.equal(await page.locator("#spark-meta").innerText(), selectedSpark);
+  await page.locator("#connection").waitFor({ state: "visible" });
+  check(
+    "Spark draw, history and source-linked connection work; selected view and fragment survive switching, reading and return",
+  );
+  await page.goto(base + "#spark-machine");
   await page.locator("#spin-wheel").focus();
   await page.keyboard.press("Home");
   await page.waitForFunction(
@@ -346,10 +380,6 @@ try {
     await fs.readFile(path.join(root, "editorial-preview/sparks.json"), "utf8"),
   ).items;
   const currentQuote = fragments.find((item) => item.id === "spark-010");
-  assert.equal(
-    await page.locator("#publication-quote").textContent(),
-    currentQuote.body,
-  );
   for (let i = 0; i < chapters.length; i++) {
     await page.locator("#next").click();
     const index =
@@ -373,10 +403,10 @@ try {
   );
   assert(
     sourceText.includes(currentQuote.body),
-    "Homepage and Spark quotation must be verbatim current prose",
+    "Spark quotation must be verbatim current prose",
   );
   check(
-    "Every text-lens title/question and the shared homepage/Spark quotation match the current manuscripts",
+    "Every text-lens title/question and the Spark quotation match the current manuscripts",
   );
   for (const d of chapters) {
     await page.goto(base + "#" + d.id);
@@ -474,10 +504,14 @@ try {
   await page.locator("#reading-index").click();
   await page.waitForURL("**/#contents");
   await page.locator("#collection").waitFor({ state: "visible" });
-  await page.locator("#compose").click();
   assert.equal(
     await page.locator("#collection").getAttribute("data-view"),
     "spread",
+  );
+  await page.locator("#compose").click();
+  assert.equal(
+    await page.locator("#collection").getAttribute("data-view"),
+    "index",
   );
   await page.locator("#compose").click();
   await page.goto(base + "#explore");
@@ -512,7 +546,14 @@ try {
   check("Browser history restores the previous essay");
   for (const width of [320, 390, 768]) {
     await page.setViewportSize({ width, height: 844 });
-    for (const hash of ["#home", "#chapter-04", "#preface"]) {
+    for (const hash of [
+      "#home",
+      "#spark-machine",
+      "#featured",
+      "#artifact",
+      "#chapter-04",
+      "#preface",
+    ]) {
       await page.goto(base + hash);
       await page.waitForFunction(
         () => document.getElementById("status").hidden,
@@ -540,15 +581,18 @@ try {
     path: path.join(evidence, "full-mobile.png"),
     fullPage: true,
   });
+  await page.goto(base + "#artifact");
   await page
     .locator("#artifact")
     .screenshot({ path: path.join(evidence, "mobile-project.png") });
+  await page.goto(base + "#spark-machine");
   await page
     .locator("#spark-machine")
     .screenshot({ path: path.join(evidence, "mobile-sparks.png") });
+  await page.goto(base + "#featured");
   await page
-    .locator("#archive")
-    .screenshot({ path: path.join(evidence, "mobile-sources.png") });
+    .locator("#featured")
+    .screenshot({ path: path.join(evidence, "mobile-connections.png") });
   await page.goto(base + "#chapter-04");
   await page.locator("#reading").waitFor({ state: "visible" });
   await page.screenshot({ path: path.join(evidence, "mobile-reader.png") });
@@ -596,6 +640,7 @@ try {
     await touchPage.locator("#lens-position").innerText(),
     initialLens,
   );
+  await touchPage.goto(base + "#spark-machine");
   const touchSpark = await touchPage.locator("#spark-meta").innerText();
   await touchPage.locator("#spin-wheel").tap();
   await touchPage.waitForFunction(
@@ -617,7 +662,7 @@ try {
   });
   const motionPage = await motionContext.newPage();
   motionPage.on("pageerror", (e) => errors.push(e.message));
-  await motionPage.goto(base + "#explore");
+  await motionPage.goto(base + "#spark-machine");
   await motionPage.waitForFunction(
     () => !document.getElementById("spin-wheel").disabled,
   );

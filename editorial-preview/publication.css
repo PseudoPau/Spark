@@ -182,9 +182,7 @@ summary {
 }
 .featured,
 .spark-section,
-.publication,
-.method,
-.archive {
+.publication {
   margin: var(--space) 0 0;
   border-top: var(--rule);
   scroll-margin-top: 24px;
@@ -492,9 +490,7 @@ summary {
     10px/1.6 ui-monospace,
     monospace;
 }
-.making-note,
-.method-note,
-.archive-note {
+.making-note {
   font-size: 13px;
   line-height: 1.8;
   color: var(--muted);
@@ -781,64 +777,6 @@ summary {
   text-decoration: underline;
   padding: 8px 0;
   font-size: 13px;
-}
-.method h2,
-.archive h2 {
-  font-size: clamp(32px, 4vw, 54px);
-  letter-spacing: -0.05em;
-  line-height: 1.2;
-  margin: 20px 0 28px;
-}
-.method-loop {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  border: var(--rule);
-}
-.method-loop span {
-  padding: 20px;
-  font-size: clamp(16px, 2vw, 28px);
-  line-height: 1.6;
-}
-.method-loop span + span {
-  border-left: var(--rule);
-}
-.method-loop .judgment {
-  background: var(--orange);
-}
-.loop-return {
-  text-align: center;
-  font:
-    10px/1.7 ui-monospace,
-    monospace;
-  padding: 12px;
-}
-.method > p:not(.method-note) {
-  font-size: clamp(18px, 2vw, 26px);
-  line-height: 1.85;
-  max-width: 40ch;
-}
-.archive-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 20px 0;
-  border-bottom: var(--rule);
-}
-.archive-row strong {
-  font-size: clamp(20px, 2.7vw, 36px);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-}
-.archive-row a,
-.archive-row button {
-  font:
-    11px/1.6 ui-monospace,
-    monospace;
-}
-.archive-row button {
-  border: var(--rule);
-  padding: 8px 12px;
 }
 .spark-row {
   display: grid;
@@ -1289,22 +1227,6 @@ summary {
   .artifact h2 {
     margin: 10px 0;
     font-size: 28px;
-  }
-  .method-loop span {
-    padding: 10px 8px;
-    font-size: 18px;
-  }
-  .archive-row {
-    align-items: start;
-    gap: 16px;
-  }
-  .archive-row strong {
-    font-size: 20px;
-  }
-  .archive-row a,
-  .archive-row button {
-    font-size: 10px;
-    text-align: right;
   }
   .spark-row {
     grid-template-columns: 65px 1fr;
