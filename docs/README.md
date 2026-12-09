@@ -1,5 +1,6 @@
 # Spark 文档与档案
 
+- [项目框架、UI 与交互提案](SPARK-FRAMEWORK-PROPOSAL.md)：2026-12-09 最新结构讨论；尚未替换线上 Editorial 14。
 - [当前设计与历史依据](../DESIGN-NOTES.md)
 - [图像、交互图和来源清单](FIGURE-SOURCES.md)
 - [交互框架与资产盘点](OPTICAL-ARCHITECTURE.md)
