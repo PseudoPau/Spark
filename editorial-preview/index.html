@@ -48,7 +48,7 @@
           <section class="mast">
             <div class="sub">
               <span>NOTES, ESSAYS &amp; OTHER ACCIDENTS.</span
-              ><span>INDEPENDENT PUBLICATION</span>
+              ><span>ISSUE 001 / GRAYBOX</span>
             </div>
             <h1>spark<span class="star" aria-hidden="true">✳</span></h1>
             <div class="sub">
@@ -121,23 +121,46 @@
             </p>
           </section>
           <section
-            class="artifact"
+            class="artifact project-feature"
             id="artifact"
             aria-labelledby="artifact-title"
           >
-            <a href="#chapter-04"
-              ><img
-                src="../exports/graybox/assets/event-coordinate-map.png"
-                alt="以个人位置为原点的事件坐标原作图"
-                width="1500"
-                height="1500"
+            <div class="section-head project-section-head">
+              <span>02 / PROJECT IN FOCUS</span><span>从阅读，进入作品</span>
+            </div>
+            <a
+              id="project-preview"
+              class="project-preview"
+              href="https://pseudopau.github.io/Eveneedle/"
+              aria-label="打开 Eveneedle 暗场星图"
+            >
+              <img
+                src="./eveneedle-preview.png"
+                alt="Eveneedle 正式页面实拍：时间斜轴与按距离、方位展开的事件星场"
+                width="1280"
+                height="800"
                 loading="lazy"
-            /></a>
-            <div>
-              <small>FROM THE ARCHIVE / FIG. 01</small>
-              <h2 id="artifact-title">我是坐标原点，世界却不属于我</h2>
-              <p>投影与位置 · 原作坐标图</p>
-              <a href="#chapter-04">阅读相关原稿与图注 ↗</a>
+              />
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </a>
+            <div class="project-copy">
+              <small>INTERACTIVE WORK / 暗场星图</small>
+              <h2 id="artifact-title">Eveneedle<span>.</span></h2>
+              <p class="project-deck">一根轴，一片星场。</p>
+              <p class="project-description">
+                时间、距离与方位，从观察者的位置展开。
+              </p>
+              <div class="project-actions">
+                <a
+                  id="project-open"
+                  class="project-primary"
+                  href="https://pseudopau.github.io/Eveneedle/"
+                  >进入作品 ↗</a
+                ><a href="#chapter-04">读《投影与位置》 ↗</a>
+              </div>
+              <p class="project-caption">
+                作品页面实拍 · 原坐标图保留于第四篇正文
+              </p>
             </div>
           </section>
           <section
@@ -146,8 +169,18 @@
             aria-labelledby="machine-title"
           >
             <div class="section-head">
-              <h2 id="machine-title">02 / SPARKS · 让下一次相遇发生</h2>
-              <span id="draw-count">DRAW / 00</span>
+              <h2 id="machine-title">03 / SPARKS · 短想法</h2>
+              <div class="machine-heading-tools">
+                <span id="draw-count">DRAW / 00</span
+                ><button
+                  id="all-sparks"
+                  aria-expanded="false"
+                  aria-controls="spark-archive"
+                  disabled
+                >
+                  全部 10 条 ↗
+                </button>
+              </div>
             </div>
             <div class="spark-machine">
               <div class="machine-side">
@@ -214,12 +247,12 @@
                   <h2 id="spark-section-title">A new spark.</h2>
                   <p id="spark-body">正在读取第一批灵感。</p>
                   <div class="spark-source" id="spark-source"></div>
-                  <a id="spark-direct" href="#sparks">查看这条 Spark ↗</a>
+                  <a id="spark-direct" href="#sparks">阅读相关原稿 ↗</a>
                 </div>
                 <div class="spark-actions">
                   <button id="spark-previous" disabled>← 上一条</button
                   ><button id="spark-recompose" disabled aria-expanded="false">
-                    提出关联问题</button
+                    看这条的关联问题</button
                   ><button id="spark-next" disabled>再选一条 →</button>
                 </div>
                 <section id="connection" class="connection" hidden>
@@ -230,9 +263,18 @@
               </div>
             </div>
             <p id="spark-error" role="status" hidden></p>
-            <p class="spark-index-link">
-              <a href="#sparks">查看全部 10 条 Sparks ↗</a>
-            </p>
+            <section id="spark-archive" hidden>
+              <div class="section-head">
+                <span>ARCHIVE / ALL FRAGMENTS</span
+                ><label
+                  >TYPE
+                  <select id="spark-filter">
+                    <option value="ALL">ALL</option>
+                  </select></label
+                >
+              </div>
+              <div id="spark-list" class="spark-list"></div>
+            </section>
           </section>
           <section
             class="featured"
@@ -240,7 +282,7 @@
             aria-labelledby="featured-question"
           >
             <div class="section-head">
-              <span>关联 / 两份材料，一个新问题</span
+              <span>04 / CONNECTIONS · 关联选题</span
               ><span id="feature-number">EDITORIAL PROPOSAL / 001</span>
             </div>
             <div class="feature-layout">
@@ -292,16 +334,6 @@
                     >依据：Graybox 第一篇</a
                   >
                 </p>
-                <div class="feature-join" aria-hidden="true">
-                  <svg viewBox="0 0 600 62" preserveAspectRatio="none">
-                    <path
-                      d="M150 0V21H450V0M300 21V58M294 51L300 58 306 51"
-                      stroke="currentColor"
-                      fill="none"
-                      vector-effect="non-scaling-stroke"
-                    /></svg
-                  ><span>RECOMPOSE</span>
-                </div>
               </div>
               <div class="feature-result" id="feature-result">
                 <small>NEW QUESTION / AI-HUMAN EDITORIAL PROPOSAL</small>
@@ -328,19 +360,17 @@
           </section>
           <section id="archive" class="archive" aria-labelledby="archive-title">
             <div class="section-head">
-              <span>03 / SOURCES &amp; ARCHIVE</span
+              <span>05 / SOURCES &amp; PROCESS</span
               ><span>FOLLOW THE MATERIAL.</span>
             </div>
-            <h2 id="archive-title">每份材料，<br />都有来处。</h2>
+            <h2 id="archive-title">来源与制作</h2>
+            <p class="archive-intro">
+              八篇文章与原坐标图来自 Graybox 原稿。图解和关联由人与 AI
+              共同编辑，注明依据；短内容区分原文摘录、编辑整理与开放提议。
+            </p>
             <div class="source-directory">
               <div>
                 <span class="eyebrow">ORIGINAL MATERIAL / 原始材料</span>
-                <div class="archive-row">
-                  <strong>10 Sparks</strong
-                  ><button id="all-sparks" aria-expanded="false" disabled>
-                    ALL SPARKS ↗
-                  </button>
-                </div>
                 <div class="archive-row">
                   <strong>Graybox · 原稿</strong
                   ><a
@@ -353,6 +383,12 @@
                   ><a
                     href="https://github.com/PseudoPau/Spark/blob/main/docs/FIGURE-SOURCES.md"
                     >逐项来源与依据 ↗</a
+                  >
+                </div>
+                <div class="archive-row">
+                  <strong>Eveneedle · 源码</strong
+                  ><a href="https://github.com/PseudoPau/Eveneedle"
+                    >作品代码与数据说明 ↗</a
                   >
                 </div>
               </div>
@@ -380,23 +416,11 @@
                 </div>
               </div>
             </div>
-            <section id="spark-archive" hidden>
-              <div class="section-head">
-                <span>ARCHIVE / ALL FRAGMENTS</span
-                ><label
-                  >TYPE
-                  <select id="spark-filter">
-                    <option value="ALL">ALL</option>
-                  </select></label
-                >
-              </div>
-              <div id="spark-list" class="spark-list"></div>
-            </section>
             <details class="method-disclosure">
               <summary>材料如何继续生长？ <span>ABOUT SPARK ↗</span></summary>
               <section id="method" class="method">
                 <div class="section-head">
-                  <span>04 / BEHIND THE SCENES</span
+                  <span>METHOD / 编辑方法</span
                   ><span>THE REPRODUCTION LOOP</span>
                 </div>
                 <h2>Nothing really ends.</h2>
@@ -473,34 +497,6 @@
             </div>
           </div>
         </article>
-        <section id="colophon" class="colophon">
-          <div class="section-head">
-            <span>COLOPHON / SOURCES</span><a href="#home">回到首页 ↑</a>
-          </div>
-          <div class="colophon-grid">
-            <h2>材料有来处。<br />想法有下文。</h2>
-            <div>
-              <p>
-                八篇文章来自 Spark 的 Graybox
-                原稿；事件坐标图为原稿配图。图形实验与关联示意由 AI
-                辅助制作，标注依据，供阅读与讨论。
-              </p>
-              <p>
-                短内容分别标明原文摘录、编辑整理或 AI
-                提议。未验证的假说保持开放，不作为既定结论。
-              </p>
-              <a
-                href="https://github.com/PseudoPau/Spark/blob/main/DESIGN-NOTES.md"
-                >设计与配图来源 ↗</a
-              >
-              ·
-              <a
-                href="https://github.com/PseudoPau/Spark/tree/main/writings/graybox"
-                >原稿档案 ↗</a
-              >
-            </div>
-          </div>
-        </section>
       </main>
       <footer class="footer">
         <span>SPARK ⁕ / ALWAYS IN THE MAKING.</span>

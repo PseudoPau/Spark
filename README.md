@@ -6,9 +6,9 @@
 
 [阅读 Spark](https://pseudopau.github.io/Spark/editorial-preview/) · [Graybox 文集](https://pseudopau.github.io/Spark/editorial-preview/#contents) · [短内容档案](https://pseudopau.github.io/Spark/editorial-preview/#sparks) · [图像与来源](docs/FIGURE-SOURCES.md)
 
-当前版本 **Editorial 12 — Current text, first layout**：保留作者选中的**巨大字标、整幅文字透镜、不对称目录**，文字统一使用 2026-12-07 修订稿。正文保持新版，透镜直接读取新版完整标题；首页与 Spark 010 共用新版第七篇摘录，原作图标题同步第四篇。构建时校验引语确实存在于当前原文。
+当前版本 **Editorial 13 — Clear blocks, one destination**：保留首版的巨大字标、整幅透镜、不对称目录与新版文字。作品区直接进入 [Eveneedle](https://pseudopau.github.io/Eveneedle/)，用真实页面预览替代首页重复的原作图；原图留在第四篇。Sparks 索引合到拨盘区，来源与制作说明合为一处，减少重复入口与标语。
 
-[版式与内容框架](docs/OPTICAL-ARCHITECTURE.md) · [新版文字核对与实际截图](docs/evidence/editorial-12/README.md)
+[当前框架与素材来源](docs/OPTICAL-ARCHITECTURE.md) · [实际截图与检查](docs/evidence/editorial-13/README.md)
 
 ## 阅读与编辑
 
@@ -38,6 +38,7 @@ node server.mjs
 | `editorial-preview/publication.css`、`publication.js` | 布局、浏览与阅读交互 |
 | `editorial-preview/optical-model.js`、`optical-desk.js`、`optical-desk.css` | 首版首页排版、拨盘输入与扇区角度映射 |
 | `editorial-preview/reading-diagrams.js` | 原创图解、切换状态与引用依据 |
+| `editorial-preview/eveneedle-preview.png` | 用户指定 Eveneedle 公开页面的实际截图，仅作作品入口预览 |
 | `editorial-preview/sparks.json` | 公开短内容的单一来源 |
 | `public/reader/typography.css` | 公开出版物与本地阅读器共用的正文排版 |
 | `public/editor/`、`content-admin.mjs`、`spark-capture.mjs` | 本地编辑、备份、回滚与私有捕捉 |
@@ -57,7 +58,7 @@ PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs \
 CHROME_PATH=/absolute/path/to/chrome node tests/publication-browser.mjs
 ```
 
-浏览器检查覆盖巨大字标/整幅透镜的实际比例、不对称目录无空格、真实文字透镜拖动、拨盘、触控模拟、正常运动的提交时机及录屏；继续检查八篇正文、原作图注、序言、段落直达、键盘/历史/返回、320/390/768px 与 reduced motion。[本次检查记录](docs/evidence/editorial-12/README.md) 区分技术验证与作者审美判断。
+浏览器检查覆盖巨大字标/整幅透镜的实际比例、不对称目录无空格、真实文字透镜拖动、拨盘、触控模拟、正常运动的提交时机及录屏；继续检查八篇正文、原作图注、序言、段落直达、键盘/历史/返回、320/390/768px 与 reduced motion。[本次检查记录](docs/evidence/editorial-13/README.md) 区分技术验证与作者审美判断。
 
 ## 发布与关联档案
 

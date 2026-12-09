@@ -1,10 +1,11 @@
 # 图像、交互图与引用
 
-Editorial 12 · 2026-12-09。图解辅助阅读，原稿保留原样。引用说明依据，不将编辑图解变成作者原作。
+Editorial 13 · 2026-12-09。图解辅助阅读，原稿保留原样。引用说明依据，不将编辑图解变成作者原作。
 
 | 图像 / 位置 | 来源与状态 | 实际使用 |
 | --- | --- | --- |
-| 事件坐标原作 / 首页与第四篇 | 既有 `assets/event-coordinate-map.png`；[原稿第四篇](../writings/graybox/04-representation-and-situated-worlds.md)“我是坐标原点，世界却不属于我”；初始文件摘要见 `MIGRATION.json` | 保留原图；正文图注随图附着，并补充出处；未另行下载或重绘原作 |
+| 事件坐标原作 / 第四篇 | 既有 `assets/event-coordinate-map.png`；[原稿第四篇](../writings/graybox/04-representation-and-situated-worlds.md)“我是坐标原点，世界却不属于我”；初始文件摘要见 `MIGRATION.json` | 保留原图；正文图注随图附着，并补充出处；未另行下载或重绘原作 |
+| Eveneedle / 首页作品入口 | 作者指定 [Eveneedle 正式页面](https://pseudopau.github.io/Eveneedle/)；2026-12-09 用 Chrome 实际访问并截图 | `editorial-preview/eveneedle-preview.png`，1280×800；图片和主按钮直达作品，标为页面实拍，不冒充原作图或交互画面嵌入 |
 | 工具与判断 / 第一篇阅读补充 | [第一篇](../writings/graybox/01-discipline-and-agency.md)“工具与评价如何塑造判断”；AI 辅助原创 SVG | 切换默认工具循环与回看判断；示意关系，不是实测因果模型 |
 | 两种组织方式 / 第四篇阅读补充 | [第四篇](../writings/graybox/04-representation-and-situated-worlds.md)“表达是一种选择”“我是坐标原点，世界却不属于我”；AI 辅助原创 SVG | 同一组示意事件由顺序排列切为关系排列；没有采用原作日期或距离，不冒充原作复绘 |
 | 平面与剖面 / 第五篇阅读补充 | [第五篇](../writings/graybox/05-architecture-drawing-and-worldmaking.md)“绘图参与思考”；结合[第四篇](../writings/graybox/04-representation-and-situated-worlds.md)“多个视角如何相互校正”；AI 辅助原创 SVG | 同一虚构构造的两种表达，不是实际建筑项目或作者原图 |
@@ -34,3 +35,7 @@ Editorial 12 · 2026-12-09。图解辅助阅读，原稿保留原样。引用说
 ## Editorial 12 · 新版文本对齐
 
 首版只作为排版基底。八篇正文继续使用 `8b3c088` 引入的 2026-12-07 修订稿；首页/Spark 010 的旧稿引语由第七篇“玩心让困惑成为探索”下的现行原文替换，两处共享同一公开记录，直达当前文章段落。透镜完整题名直接来自当前导出，不再沿用旧缩写。原作图旁标题采用新版第四篇小标题“我是坐标原点，世界却不属于我”；图像文件不变。上面 Editorial 09/11 的旧引语说明为历史记录，当前界面不再展示该旧稿句子。
+
+## Editorial 13 · 作品入口与重复清理
+
+作者给定 Eveneedle 公开地址。实际页面标题为“Eveneedle · 暗场星图”，页面可见文字“一根轴，一片星场”；首页采用其真实截图，不复绘或生成项目图。这个有明确边界的作品预览提供视觉反差，不把项目星场当作 Spark 的装饰背景。首页不再重复铺原坐标图；第四篇原图与图注继续保留。当前文字与八篇正文仍按 Editorial 12 的现行稿。

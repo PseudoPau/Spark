@@ -336,6 +336,7 @@ function route() {
   }
   home();
   const h = location.hash;
+  if (h === "#colophon") $("archive").scrollIntoView({ block: "start" });
   if (h === "#method") document.querySelector(".method-disclosure").open = true;
   if (h === "#making") $("explore").scrollIntoView({ block: "start" });
   if ((h === "#home" || !h) && !restoreHomePosition) window.scrollTo(0, 0);
@@ -353,7 +354,6 @@ function route() {
       "#featured",
       "#spark-machine",
       "#method",
-      "#colophon",
     ].includes(h)
   ) {
     $(h.slice(1)).scrollIntoView({ block: "start" });
@@ -545,7 +545,7 @@ const originLabel = {
 function openArchive(open) {
   $("spark-archive").hidden = !open;
   $("all-sparks").setAttribute("aria-expanded", String(open));
-  $("all-sparks").textContent = open ? "CLOSE INDEX ↑" : "ALL SPARKS ↗";
+  $("all-sparks").textContent = open ? "收起索引 ↑" : "全部 10 条 ↗";
 }
 function showSpark(i, record = false) {
   if (i < 0 || i >= sparks.length) return;
@@ -556,7 +556,7 @@ function showSpark(i, record = false) {
   $("spark-section-title").textContent = d.title;
   $("spark-body").textContent = d.body;
   $("spark-source").textContent = d.source + " · " + originLabel[d.origin];
-  $("spark-direct").href = "#" + d.id;
+  $("spark-direct").href = "#" + d.chapter;
   $("spark-card").dataset.tone = String(i % 3);
   $("connection-question").textContent = d.question;
   const c = chapters.find((c) => c.id === d.chapter);
