@@ -20,7 +20,7 @@ function home(){
  const plate=$("plate"),handle=$("lens-handle"),mask=$("lens-mask");
  let current=clamp((Number(params.get("essay"))||1)-1,0,7),x=500,y=218,drag=null;
  if(!Number.isInteger(current))current=0;
- function position(nx,ny){x=clamp(nx,122,678);y=clamp(ny,122,318);mask.setAttribute("cx",String(x));mask.setAttribute("cy",String(y));handle.setAttribute("transform","translate("+x+" "+y+")");$("coords").textContent="X "+Math.round(x)+" / Y "+Math.round(y)}
+ function position(nx,ny){x=clamp(nx,24,776);y=clamp(ny,24,416);mask.setAttribute("cx",String(x));mask.setAttribute("cy",String(y));handle.setAttribute("transform","translate("+x+" "+y+")");$("coords").textContent="X "+Math.round(x)+" / Y "+Math.round(y)}
  function surface(i){
   const e=essays[i],c=chapters[i];let lines=e.breaks;
   if(lines.join("")!==c.title)lines=[...c.title].length>8?[c.title.slice(0,6),c.title.slice(6)]:[c.title];
