@@ -23,7 +23,7 @@ const result = spawnSync(
   { encoding: "utf8" },
 );
 assert.equal(result.status, 0, result.stderr);
-const evidence = path.join(root, "runtime-work/editorial-09");
+const evidence = path.join(root, "runtime-work/editorial-10");
 await fs.mkdir(evidence, { recursive: true });
 const types = {
   ".html": "text/html",
@@ -94,7 +94,16 @@ try {
   check(
     "Home hierarchy, eight essays and ten public Sparks load from the allowlisted package",
   );
+  assert.equal(
+    await page.evaluate(() => scrollY),
+    0,
+    "Initial publication opens at its masthead",
+  );
   await page.screenshot({ path: path.join(evidence, "desktop.png") });
+  await page.screenshot({
+    path: path.join(evidence, "full-home.png"),
+    fullPage: true,
+  });
   await page.locator("#feature-next").click();
   assert.match(
     await page.locator("#featured-question").innerText(),
@@ -102,6 +111,9 @@ try {
   );
   await page.locator("#feature-follow").click();
   await page.locator("#feature-detail").waitFor({ state: "visible" });
+  await page
+    .locator("#featured")
+    .screenshot({ path: path.join(evidence, "connection.png") });
   check(
     "Connection controls update materials, citation and hypothesis together",
   );
@@ -133,7 +145,7 @@ try {
   );
   assert.equal(await page.locator("#stage").getAttribute("data-chapter"), "5");
   assert.match(
-    await page.locator("#question-line").innerText(),
+    await page.locator("#headline").innerText(),
     /建筑、绘图与造世界/,
   );
   const dialBox = await page.locator("#spin-wheel svg").boundingBox();
@@ -176,6 +188,22 @@ try {
     Math.abs(detent.dx) < 1 && detent.dy < 0,
     "The actual rendered selected spoke must meet the fixed top pointer",
   );
+  // Default observation is unambiguous: one visible source, four named selectors.
+  assert.equal(
+    await page.locator("#desk-world .desk-object:visible").count(),
+    1,
+  );
+  assert.equal(await page.locator("[data-pick]").count(), 4);
+  await page.locator('[data-pick="frame"]').click();
+  assert.match(await page.locator("#desk-focus-name").innerText(), /绘图/);
+  assert.equal(
+    await page.locator('[data-pick="frame"]').getAttribute("aria-pressed"),
+    "true",
+  );
+  assert.equal(
+    await page.locator("#desk-world .desk-object:visible").count(),
+    1,
+  );
   const frame = page.locator('#desk-world [data-material="frame"]');
   await frame.scrollIntoViewIfNeeded();
   const frameBox = await frame.boundingBox();
@@ -195,6 +223,11 @@ try {
   const fragmentBefore = await page.locator("#spark-meta").innerText();
   const map = page.locator('#desk-world [data-material="map"]');
   const poseBefore = await map.getAttribute("style");
+  await page.locator('[data-pick="map"]').click();
+  assert.equal(
+    await page.locator('[data-pick="map"]').getAttribute("aria-pressed"),
+    "true",
+  );
   await map.focus();
   await page.keyboard.press("ArrowLeft");
   await page.keyboard.press("r");
@@ -218,13 +251,35 @@ try {
     "1",
   );
   assert.equal(await page.locator("#spark-meta").innerText(), fragmentBefore);
+  assert.equal(
+    await page.locator("#desk-world .desk-object:visible").count(),
+    4,
+  );
+  assert.equal(
+    await page.locator("#desk-recompose").getAttribute("aria-pressed"),
+    "true",
+  );
+  const boxes = await page
+    .locator("#desk-world .desk-object")
+    .evaluateAll((els) =>
+      els.map((el) => {
+        const r = el.getBoundingClientRect();
+        return { left: r.left, right: r.right };
+      }),
+    );
+  for (let i = 1; i < boxes.length; i++)
+    assert(
+      boxes[i - 1].right < boxes[i].left,
+      "Comparison starts with distinct, nonoverlapping materials",
+    );
+  await page.screenshot({ path: path.join(evidence, "comparison.png") });
   await page.locator("#reset").click();
   assert.equal(
     await page.locator("#stage").getAttribute("data-composition"),
     "0",
   );
   check(
-    "Dial sector selects the actual Spark and article; dragging/rotation, shared lens geometry, relationship lines and recomposition retain source identity",
+    "Dial sector selects the actual Spark and article; dragging/rotation, shared lens geometry, explicit single/comparison modes retain source identity",
   );
   const chapters = JSON.parse(
     await fs.readFile(path.join(root, "exports/graybox/content.json"), "utf8"),
@@ -378,6 +433,10 @@ try {
   await page.goto(base + "#home");
   await page.locator("#home").waitFor({ state: "visible" });
   await page.screenshot({ path: path.join(evidence, "mobile.png") });
+  await page.screenshot({
+    path: path.join(evidence, "full-mobile.png"),
+    fullPage: true,
+  });
   await page.goto(base + "#chapter-04");
   await page.locator("#reading").waitFor({ state: "visible" });
   await page.screenshot({ path: path.join(evidence, "mobile-reader.png") });
@@ -436,6 +495,13 @@ try {
     await touchPage.locator("#stage").getAttribute("data-composition"),
     "1",
   );
+  assert.equal(
+    await touchPage.locator("#desk-world .desk-object:visible").count(),
+    4,
+  );
+  await touchPage
+    .locator(".optical-desk")
+    .screenshot({ path: path.join(evidence, "mobile-comparison.png") });
   await touchContext.close();
   check(
     "Touch-emulated lens drag, dial tap and material recomposition work on a 390px viewport",
@@ -533,7 +599,7 @@ try {
   await fs.writeFile(
     path.join(evidence, "report.json"),
     JSON.stringify(
-      { date: "2026-12-08", browser: await browser.version(), checks, errors },
+      { date: "2026-12-09", browser: await browser.version(), checks, errors },
       null,
       2,
     ) + "\n",

@@ -1,6 +1,14 @@
 # Spark / Design notes
 
-## Current edition — Editorial 09 / Optical playground / 2026-12-08
+## Current edition — Editorial 10 / Clear observation / 2026-12-09
+
+Source: the author's direct correction says the scene is too flashy and that its blocks, composition and interactivity are unclear. This supersedes Editorial 09's simultaneous overlapping desk, varying layouts and prominent decorative color, while retaining the expressly liked lens and content-driven dial.
+
+The page uses a stable observation workspace and a separate Spark selector/result column. Full article titles and questions sit outside the canvas. Four named material buttons select one source at a time; an explicit comparison mode starts with four separated, unrotated objects. Dragging, a labeled 15° rotation and reset remain available. The lens reveals source color at the identical position, without large text covering the image. Source information stays directly below the workspace. Reading stays a fixed action, and manual poses survive reading and return.
+
+The connection study uses stable aligned columns. Slanted cards, changing column proportions, oversized color fields, default relation spaghetti and chapter-specific scattered compositions are removed. Content, source files, references, eight complete essays, three reading diagrams and previous evidence remain. No new runtime dependency or imagery was added. See [current architecture](docs/OPTICAL-ARCHITECTURE.md) and [actual verification](docs/evidence/editorial-10/README.md). Engineering checks do not assert author aesthetic acceptance.
+
+## Editorial 09 / Optical playground / 2026-12-08 (previous edition)
 
 Source: the author's direct 13:50 amendment asks to restore the prominent lens and richer interactions, clarify the framework, foreground the strongest existing visual assets, and make motion arise from content and actual input. It supersedes Editorial 08's folded optical study and separated home-page displays, while retaining its quiet reader and source ledger.
 

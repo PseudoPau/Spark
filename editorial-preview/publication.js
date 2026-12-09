@@ -16,16 +16,6 @@ let chapters = [],
   mode = "spread",
   readingOpen = false,
   returnTarget = null;
-const coverLines = {
-  "chapter-01": "创作者|也在被|创造。",
-  "chapter-02": "被安排的|观看。",
-  "chapter-03": "无法切除|的替身。",
-  "chapter-04": "投影。|位置。",
-  "chapter-05": "绘图，|与造世界。",
-  "chapter-06": "时间与|未完成。",
-  "chapter-07": "一小段|困惑。",
-  "chapter-08": "还没有|说尽。",
-};
 const stage = $("stage"),
   lens = $("lens");
 let preface = null,
@@ -54,13 +44,8 @@ function reset() {
 function select(i, updateDesk = true) {
   cur = (i + chapters.length) % chapters.length;
   const d = chapters[cur];
-  $("headline").replaceChildren();
-  (coverLines[d.id] || d.title).split("|").forEach((s, i) => {
-    if (i) $("headline").append(document.createElement("br"));
-    $("headline").append(document.createTextNode(s));
-  });
-  $("alt").textContent = d.question;
-  $("question-line").textContent = d.title + " — " + d.question;
+  $("headline").textContent = d.title;
+  $("question-line").textContent = d.question;
   $("fig").textContent = "FIG. " + pad(cur + 1) + " / " + pad(chapters.length);
   $("count").textContent = pad(cur + 1) + "/" + pad(chapters.length);
   document.querySelectorAll(".frag").forEach((b, i) => {
@@ -346,7 +331,7 @@ function route() {
   const h = location.hash;
   if (h === "#method") document.querySelector(".method-disclosure").open = true;
   if (h === "#making") $("explore").scrollIntoView({ block: "start" });
-  if (h === "#home" && !restoreHomePosition) window.scrollTo(0, 0);
+  if ((h === "#home" || !h) && !restoreHomePosition) window.scrollTo(0, 0);
   restoreHomePosition = false;
   if (h === "#sparks") {
     openArchive(true);

@@ -35,7 +35,7 @@ test("Recomposition retains the same source identities with independent, reversi
       pose.map[0] = 999;
       assert.notEqual(poseFor(chapter, mode).map[0], 999);
     }
-    assert.deepEqual(poseFor(chapter, 3), original);
+    assert.deepEqual(poseFor(chapter, 2), original);
   }
 });
 test("Dragging cannot lose a material beyond the resettable desk boundary", () => {

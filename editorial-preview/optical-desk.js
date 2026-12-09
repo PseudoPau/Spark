@@ -15,11 +15,12 @@ export function createOpticalDesk({ items, onSelect, onSpin }) {
   const objects = [...world.querySelectorAll("[data-material]")];
   const wheel = $("spin-wheel"),
     rotor = $("wheel-rotor");
+  const compact = matchMedia("(max-width:700px)");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let chapter = 0,
     composition = 0,
     focus = "map",
-    poses = poseFor(0),
+    poses = poseFor(0, 0, compact.matches),
     angle = 0;
   let settledIndex = 0,
     wheelDrag = null,
@@ -42,7 +43,7 @@ export function createOpticalDesk({ items, onSelect, onSpin }) {
       cx: 120,
       cy: 120,
       r: 103,
-      fill: "#d7f746",
+      fill: "#eeede6",
       stroke: "currentColor",
     }),
   );
@@ -108,7 +109,7 @@ export function createOpticalDesk({ items, onSelect, onSpin }) {
       el.disabled = true;
       el.removeAttribute("aria-label");
     }
-    // The same objects are revealed in color. Only title ink changes into its associated question.
+    // The same source is revealed in color at exactly the same position.
     clone.querySelector(".headline")?.remove();
   }
   function syncClones() {
@@ -116,7 +117,10 @@ export function createOpticalDesk({ items, onSelect, onSpin }) {
       const other = clone.querySelector(
         `[data-material="${el.dataset.material}"]`,
       );
-      if (other) other.style.cssText = el.style.cssText;
+      if (other) {
+        other.style.cssText = el.style.cssText;
+        other.classList.toggle("is-selected", el.dataset.material === focus);
+      }
     });
   }
   function drawLines() {
@@ -134,9 +138,7 @@ export function createOpticalDesk({ items, onSelect, onSpin }) {
     const lens = [lensPosition[0] * 10, lensPosition[1] * 6];
     $("desk-threads").setAttribute(
       "d",
-      points
-        .map((p) => `M${active[0]},${active[1]}L${p[0]},${p[1]}`)
-        .join(" ") + `M${active[0]},${active[1]}L${lens[0]},${lens[1]}`,
+      `M${active[0]},${active[1]}L${lens[0]},${lens[1]}`,
     );
     $("desk-registration").setAttribute("cx", active[0]);
     $("desk-registration").setAttribute("cy", active[1]);
@@ -177,7 +179,15 @@ export function createOpticalDesk({ items, onSelect, onSpin }) {
       el.classList.toggle("is-selected", el.dataset.material === id);
       el.setAttribute("aria-pressed", String(el.dataset.material === id));
     });
+    document.querySelectorAll("[data-pick]").forEach((el) => {
+      el.setAttribute("aria-pressed", String(el.dataset.pick === id));
+    });
+    stage.dataset.material = id;
+    syncClones();
     drawLines();
+  }
+  for (const button of document.querySelectorAll("[data-pick]")) {
+    button.addEventListener("click", () => inspect(button.dataset.pick));
   }
   function setAngle(value) {
     angle = value;
@@ -335,7 +345,7 @@ export function createOpticalDesk({ items, onSelect, onSpin }) {
         p[3],
       );
       renderPose();
-      $("desk-state").textContent = "位置变了，关系线也随之改变。";
+      $("desk-state").textContent = "材料已移动；透镜内外位置同步。";
     });
     const end = () => {
       objectDrag = null;
@@ -371,15 +381,27 @@ export function createOpticalDesk({ items, onSelect, onSpin }) {
   }
   $("desk-rotate").onclick = rotate;
   $("desk-recompose").onclick = () => {
-    composition = (composition + 1) % 3;
-    poses = poseFor(chapter, composition);
+    composition = (composition + 1) % 2;
+    poses = poseFor(chapter, composition, compact.matches);
     renderPose();
-    $("desk-state").textContent = [
-      "回到散置。",
-      "并置：让差异更容易比较。",
-      "叠合：看看哪些关系会相遇。",
-    ][composition];
+    syncMode();
+    $("desk-state").textContent = composition
+      ? "并置比较；选择材料后可拖动、旋转。"
+      : "单件观察；拖动透镜查看原色。";
   };
+  function syncMode() {
+    $("desk-recompose").textContent = composition
+      ? "返回单件观察"
+      : "并置四份材料";
+    $("desk-recompose").setAttribute(
+      "aria-pressed",
+      String(Boolean(composition)),
+    );
+  }
+  compact.addEventListener("change", () => {
+    poses = poseFor(chapter, composition, compact.matches);
+    renderPose();
+  });
   new ResizeObserver(() => followLines()).observe(stage);
   refreshClone();
   renderPose();
@@ -396,17 +418,10 @@ export function createOpticalDesk({ items, onSelect, onSpin }) {
     setChapter(index) {
       chapter = index;
       composition = 0;
-      poses = poseFor(index);
+      poses = poseFor(index, 0, compact.matches);
       stage.dataset.chapter = String(index + 1);
       renderPose();
-      if (!reduced.matches && !document.body.classList.contains("paused"))
-        $("headline").animate(
-          [
-            { transform: "translateY(18px)", opacity: 0.25 },
-            { transform: "translateY(0)", opacity: 1 },
-          ],
-          { duration: 420, easing: "cubic-bezier(.2,.7,.2,1)" },
-        );
+      syncMode();
       inspect(
         index === 3
           ? "map"
@@ -423,9 +438,10 @@ export function createOpticalDesk({ items, onSelect, onSpin }) {
     },
     reset() {
       composition = 0;
-      poses = poseFor(chapter);
+      poses = poseFor(chapter, 0, compact.matches);
       renderPose();
-      $("desk-state").textContent = "拖动圆镜，也可以挪动图像。";
+      syncMode();
+      $("desk-state").textContent = "透镜内显示原色；材料可拖动。";
     },
     getState() {
       return {

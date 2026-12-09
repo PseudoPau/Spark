@@ -26,69 +26,18 @@ export const MATERIALS = {
     href: "https://github.com/PseudoPau/Spark/blob/e1e98c9a48d72a69a618127729c24247a286c5eb/writings/graybox/07-strangeness-and-address.md#L3",
   },
 };
-// x/y are the center of a material; w is its desk-relative width, r its paper rotation.
-const poses = [
-  {
-    map: [74, 32, 32, 9],
-    chair: [75, 76, 30, -12],
-    frame: [21, 82, 30, 5],
-    quote: [45, 75, 23, -9],
-  },
-  {
-    map: [70, 42, 46, -9],
-    chair: [24, 77, 25, 14],
-    frame: [79, 83, 23, 8],
-    quote: [39, 76, 24, -4],
-  },
-  {
-    map: [81, 60, 30, 12],
-    chair: [29, 79, 25, -16],
-    frame: [60, 37, 42, -7],
-    quote: [43, 74, 23, 6],
-  },
-  {
-    map: [67, 51, 53, 8],
-    chair: [14, 83, 20, -9],
-    frame: [80, 84, 21, -8],
-    quote: [37, 77, 22, -10],
-  },
-  {
-    map: [81, 28, 25, 12],
-    chair: [68, 75, 35, -10],
-    frame: [26, 72, 38, 6],
-    quote: [55, 65, 24, -8],
-  },
-  {
-    map: [79, 72, 30, -14],
-    chair: [20, 78, 29, -5],
-    frame: [79, 30, 24, 12],
-    quote: [57, 58, 31, 6],
-  },
-  {
-    map: [79, 61, 34, 13],
-    chair: [28, 81, 30, -12],
-    frame: [73, 25, 22, 5],
-    quote: [54, 60, 32, -8],
-  },
-  {
-    map: [78, 35, 34, -12],
-    chair: [68, 80, 27, 11],
-    frame: [26, 81, 30, -8],
-    quote: [48, 65, 26, 9],
-  },
-];
-export function poseFor(chapterIndex, composition = 0) {
-  const base =
-    poses[((chapterIndex % poses.length) + poses.length) % poses.length];
+// Fixed observation positions. Comparison uses four separated columns, never an overlapping pile.
+export function poseFor(chapterIndex, composition = 0, compact = false) {
+  const widths = { map: 40, chair: 56, frame: 52, quote: 32 };
   return Object.fromEntries(
-    Object.entries(base).map(([id, p], i) => {
-      const [x, y, w, r] = p;
-      if (composition % 3 === 1)
-        return [id, [20 + i * 20, 66 + (i % 2) * 9, w * 0.8, (i - 1.5) * 8]];
-      if (composition % 3 === 2)
-        return [id, [x * 0.65 + 18, y * 0.7 + 15, w * 0.88, r * -1]];
-      return [id, [...p]];
-    }),
+    Object.entries(widths).map(([id, width], i) => [
+      id,
+      composition % 2 === 1
+        ? compact
+          ? [i % 2 ? 74 : 27, i < 2 ? 29 : 73, id === "map" ? 36 : 38, 0]
+          : [14 + i * 24, 50, id === "map" ? 21 : 22, 0]
+        : [50, 50, width, 0],
+    ]),
   );
 }
 export const normalize = (angle) => ((angle % 360) + 360) % 360;
