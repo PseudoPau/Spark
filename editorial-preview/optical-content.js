@@ -168,9 +168,9 @@ export const workExamples={
   "kulper": {
     "title": "David’s Island, Strategic Plot Drawing",
     "date": "1996–97",
-    "credit": "© Perry Kulper；Archinect 作者访谈配图",
+    "credit": "© Perry Kulper；Archinect 作者访谈配图（网站预览可能裁切）",
     "url": "https://archinect.com/news/article/54767042/drawing-architecture-conversation-with-perry-kulper",
-    "image": "https://archinect.gumlet.io/uploads/7n/7npdqcs87wv01w0d.jpg?auto=compress%2Cformat&fit=contain&w=1200",
+    "image": "https://archinect.gumlet.io/uploads/7n/7npdqcs87wv01w0d.jpg?auto=compress%2Cformat&crop=faces&enlarge=true&fit=crop&h=707&w=1200",
     "observation": "图纸同时使用地图底图、异质图像、细线、颜色区域及文字标记。访谈记录其幅面为 24 × 36 英寸，材料包括 Mylar、石墨、墨水、照片、X 光片与剪纸等。这些记号没有被统一成单一透视空间。可以观察某个记号怎样同时指向位置与尚待发展的关系。",
     "citation": "Kulper, Perry. David’s Island Strategic Plot Drawing. 1996–97. Illustrated in “Drawing Architecture – Conversation with Perry Kulper.” Archinect."
   },
