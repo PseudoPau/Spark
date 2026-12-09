@@ -22,6 +22,7 @@ let sparkQuery = "",
   sparkOrigin = "all",
   sparkLimit = 6,
   sparkOpen = -1;
+let sparkMomentBag = [];
 
 // Only break positions are authored; the cover is fixed to the first essay.
 const titleBreaks = [[3, 6], [5, 9], [4], [2], [3, 6], [3], [6, 11], [3, 6]];
@@ -161,6 +162,21 @@ function closeSpark() {
   $("sparks-browse").hidden = false;
   $("spark-detail").hidden = true;
   $("sparks-back").hidden = true;
+}
+function nextSparkMoment() {
+  if (!sparks.length) return;
+  if (!sparkMomentBag.length) {
+    sparkMomentBag = sparks.map((_, i) => i);
+    for (let i = sparkMomentBag.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [sparkMomentBag[i], sparkMomentBag[j]] = [sparkMomentBag[j], sparkMomentBag[i]];
+    }
+  }
+  const i = sparkMomentBag.pop();
+  const d = sparks[i];
+  $("spark-moment-no").textContent = "#" + d.id.slice(6);
+  $("spark-moment-title").textContent = d.title;
+  $("spark-moment-body").textContent = d.body;
 }
 
 // ---- Reader ----
@@ -549,6 +565,7 @@ $("spark-detail-read").onclick = () => {
   const i = chapters.findIndex((c) => c.id === d.chapter);
   if (i >= 0) openChapter(i);
 };
+$("spark-moment-next").onclick = nextSparkMoment;
 
 // ---- Selected readings (essays 04 & 05) ----
 function renderTeasers() {
@@ -620,6 +637,8 @@ async function init() {
       console.warn("Fragments unavailable:", e);
     }
     renderSparks();
+    if (sparks.length) nextSparkMoment();
+    else $("spark-moment").hidden = true;
     await loadPreface();
     $("status").hidden = true;
     $("home").hidden = false;
