@@ -1,6 +1,16 @@
 # Spark / Design notes
 
-## Current edition — Editorial 12 / Current text, first layout / 2026-12-09
+## Current edition — Editorial 13 / Clear blocks, one destination / 2026-12-09
+
+Source: the author supplies `https://pseudopau.github.io/Eveneedle/` for the work shown beside the original coordinate figure, and asks to strengthen visuals, clarify blocks and reduce repetition within the existing UI hierarchy. Preserve the selected first-prototype wordmark, full-width lens, asymmetric contents and current text.
+
+Replace the repeated home-page coordinate reproduction with one focused Eveneedle entry: a real capture of the supplied live page, project identity, one primary work action and a secondary chapter-04 reading link. The original coordinate image stays in its source essay. The live work supplies the dark visual contrast; no unrelated effect or simulated project rendering is added.
+
+Consolidate the short-content index into its dial section. A Spark’s direct action now opens its related manuscript instead of scrolling back to the same fragment. Merge the repeated colophon/source declarations into one source/process section, retain the old colophon hash as an alias, remove the static RECOMPOSE connector and number the lower sections consistently. The edition label replaces the repeated publication label in the masthead. Reader, current quotations, citations and previous evidence remain.
+
+[Actual desktop/mobile evidence](docs/evidence/editorial-13/README.md) records link, index, legacy-anchor and full reading checks. The new thumbnail is a dated live screenshot, not an AI-generated illustration or the historic coordinate original. This bounded refinement is implementation, not a claim of final author aesthetic acceptance.
+
+## Editorial 12 / Current text, first layout / 2026-12-09 (previous edition)
 
 Source: after selecting the first-prototype layout, the author explicitly reminds that the text must be the new text. The manuscript baseline is the edited eight-essay set introduced by `8b3c088` on 2026-12-07; the article bodies were already current, but the restored home quote and abbreviated optical titles still carried older wording.
 

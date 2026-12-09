@@ -23,7 +23,7 @@ const result = spawnSync(
   { encoding: "utf8" },
 );
 assert.equal(result.status, 0, result.stderr);
-const evidence = path.join(root, "runtime-work/editorial-12");
+const evidence = path.join(root, "runtime-work/editorial-13");
 await fs.mkdir(evidence, { recursive: true });
 const types = {
   ".html": "text/html",
@@ -157,7 +157,11 @@ try {
   await page
     .locator(".interlude")
     .screenshot({ path: path.join(evidence, "current-quote.png") });
-  await page.locator("#artifact").scrollIntoViewIfNeeded();
+  await page.goto(base + "#artifact");
+  await page.waitForFunction(() => {
+    const top = document.getElementById("artifact").getBoundingClientRect().top;
+    return top >= 0 && top < 80;
+  });
   await page.waitForFunction(
     () =>
       document.querySelector("#artifact img").complete &&
@@ -165,7 +169,56 @@ try {
   );
   await page
     .locator("#artifact")
-    .screenshot({ path: path.join(evidence, "original.png") });
+    .screenshot({ path: path.join(evidence, "project.png") });
+  assert.equal(
+    await page.locator("#project-open").getAttribute("href"),
+    "https://pseudopau.github.io/Eveneedle/",
+  );
+  assert.equal(
+    await page.locator("#project-preview").getAttribute("href"),
+    "https://pseudopau.github.io/Eveneedle/",
+  );
+  assert.equal(
+    await page.locator('#home img[src*="event-coordinate-map"]').count(),
+    0,
+  );
+  assert.equal(await page.locator(".colophon").count(), 0);
+  assert.equal(await page.locator("#spark-machine #all-sparks").count(), 1);
+  await page.locator("#all-sparks").click();
+  await page.locator("#spark-archive").waitFor({ state: "visible" });
+  assert.equal(await page.locator("#spark-list .spark-row").count(), 10);
+  await page.locator("#spark-filter").selectOption("QUOTE");
+  assert.equal(await page.locator("#spark-list .spark-row").count(), 1);
+  await page.locator("#spark-list .spark-row").click();
+  await page.waitForURL("**/#spark-010");
+  assert.match(await page.locator("#spark-meta").innerText(), /#010/);
+  assert.equal(
+    await page.locator("#spark-direct").getAttribute("href"),
+    "#chapter-07",
+  );
+  await page.locator("#spark-direct").click();
+  await page.locator("#reading").waitFor({ state: "visible" });
+  assert.match(await page.locator("#reading-title").innerText(), /困惑、玩心/);
+  await page.goto(base + "#colophon");
+  await page.locator("#archive").waitFor({ state: "visible" });
+  await page.waitForFunction(() => {
+    const source = document.getElementById("archive");
+    const target = Math.max(
+      0,
+      Math.min(
+        source.getBoundingClientRect().top + scrollY - 24,
+        document.documentElement.scrollHeight - innerHeight,
+      ),
+    );
+    return Math.abs(scrollY - target) < 3;
+  });
+  check(
+    "Eveneedle has the supplied live endpoint; one local Spark index filters and opens a real manuscript; legacy colophon resolves to the unified source block",
+  );
+  await page.goto(base);
+  await page.waitForFunction(
+    () => !document.getElementById("spin-wheel").disabled,
+  );
   await page.locator("#feature-next").click();
   assert.match(
     await page.locator("#featured-question").innerText(),
@@ -487,6 +540,15 @@ try {
     path: path.join(evidence, "full-mobile.png"),
     fullPage: true,
   });
+  await page
+    .locator("#artifact")
+    .screenshot({ path: path.join(evidence, "mobile-project.png") });
+  await page
+    .locator("#spark-machine")
+    .screenshot({ path: path.join(evidence, "mobile-sparks.png") });
+  await page
+    .locator("#archive")
+    .screenshot({ path: path.join(evidence, "mobile-sources.png") });
   await page.goto(base + "#chapter-04");
   await page.locator("#reading").waitFor({ state: "visible" });
   await page.screenshot({ path: path.join(evidence, "mobile-reader.png") });
