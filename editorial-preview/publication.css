@@ -55,6 +55,11 @@ a:hover {
   outline: 3px solid #454bff;
   outline-offset: 4px;
 }
+/* The reader focuses the essay title for screen readers; it is not an
+   interactive control, so it should not paint a focus ring on deep links. */
+#reading-title:focus {
+  outline: none;
+}
 button:disabled {
   opacity: 0.4;
   cursor: default;
