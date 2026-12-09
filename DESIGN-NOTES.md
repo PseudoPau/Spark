@@ -1,6 +1,14 @@
 # Spark / Design notes
 
-## Current edition — Editorial 10 / Clear observation / 2026-12-09
+## Current edition — Editorial 11 / Return to the first layout / 2026-12-09
+
+Source: after rejecting the later layout, the author explicitly selected the reconstructed first prototype: “最早原型：巨大字标＋整幅透镜”. The demonstrated baseline is the repository’s first editorial page at `28c3780`. This supersedes Editorial 09/10’s desk layout and Editorial 10’s one-material observation UI as the current presentation direction.
+
+Restore the actual first-page proportions: huge wordmark, full-width article-title/question lens, the “A little confusion.” interlude, asymmetric 4/2–2/4 contents and independent original coordinate image. The later Spark machine and connection study follow that reading sequence. Retain current manuscripts, unified reading, diagrams, provenance, direct links and history. The first edition’s old quotation is explicitly credited to its historical source; current texts are not rolled back.
+
+The original lens mechanism is restored, while the ten-sector dial keeps its real content mapping in a separate lower block. No material pile, observation dashboard, image-color lens, title wobble or newly invented interaction replaces the chosen baseline. Historical implementations and evidence remain. See [current architecture](docs/OPTICAL-ARCHITECTURE.md) and [actual verification](docs/evidence/editorial-11/README.md). The author selected the baseline; this delivery still distinguishes implementation/testing from final visual acceptance.
+
+## Editorial 10 / Clear observation / 2026-12-09 (previous edition)
 
 Source: the author's direct correction says the scene is too flashy and that its blocks, composition and interactivity are unclear. This supersedes Editorial 09's simultaneous overlapping desk, varying layouts and prominent decorative color, while retaining the expressly liked lens and content-driven dial.
 

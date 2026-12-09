@@ -1,7 +1,7 @@
 "use strict";
 import { renderDiagram, manuscripts } from "./reading-diagrams.js";
-import { createOpticalDesk } from "./optical-desk.js";
-let desk = null;
+import { createSparkDial } from "./optical-desk.js";
+let dial = null;
 let homeChapter = 0;
 const $ = (id) => document.getElementById(id);
 const exportURL = new URL("../exports/graybox/content.json", location.href);
@@ -16,6 +16,16 @@ let chapters = [],
   mode = "spread",
   readingOpen = false,
   returnTarget = null;
+const coverLines = {
+  "chapter-01": "创作者|也在被|创造。",
+  "chapter-02": "被安排的|观看。",
+  "chapter-03": "无法切除|的替身。",
+  "chapter-04": "投影。|位置。",
+  "chapter-05": "绘图，|与造世界。",
+  "chapter-06": "时间与|未完成。",
+  "chapter-07": "一小段|困惑。",
+  "chapter-08": "还没有|说尽。",
+};
 const stage = $("stage"),
   lens = $("lens");
 let preface = null,
@@ -29,7 +39,6 @@ narrowReading.addEventListener("change", (e) => {
   tocDisclosure.open = !e.matches;
 });
 function place() {
-  desk?.lensAt(x, y);
   stage.style.setProperty("--x", x + "%");
   stage.style.setProperty("--y", y + "%");
   $("lens-position").textContent =
@@ -38,24 +47,28 @@ function place() {
 function reset() {
   x = 72;
   y = 45;
-  desk?.reset();
   place();
 }
-function select(i, updateDesk = true) {
+function select(i) {
   cur = (i + chapters.length) % chapters.length;
   const d = chapters[cur];
-  $("headline").textContent = d.title;
-  $("question-line").textContent = d.question;
+  $("headline").replaceChildren();
+  (coverLines[d.id] || d.title).split("|").forEach((line, i) => {
+    if (i) $("headline").append(document.createElement("br"));
+    $("headline").append(document.createTextNode(line));
+  });
+  $("alt").textContent = d.question;
+  $("question-line").textContent = d.title + " — " + d.question;
   $("fig").textContent = "FIG. " + pad(cur + 1) + " / " + pad(chapters.length);
   $("count").textContent = pad(cur + 1) + "/" + pad(chapters.length);
   document.querySelectorAll(".frag").forEach((b, i) => {
     b.classList.toggle("selected", i === cur);
     b.setAttribute("aria-pressed", String(i === cur));
   });
-  if (updateDesk) desk?.setChapter(cur);
+  stage.dataset.chapter = String(cur + 1);
 }
 function renderRead(d = chapters[cur]) {
-  if (sparkCurrent >= 0) desk?.syncSector(sparkCurrent);
+  if (sparkCurrent >= 0) dial?.syncSector(sparkCurrent);
   activeDocument = d;
   document.title = d.title + " — Spark";
   $("reading-group").textContent = d.group || "GRAYBOX / 序言";
@@ -344,6 +357,7 @@ function route() {
       "#issue",
       "#archive",
       "#featured",
+      "#spark-machine",
       "#method",
       "#colophon",
     ].includes(h)
@@ -560,7 +574,7 @@ function showSpark(i, record = false) {
   $("spark-recompose").setAttribute("aria-expanded", "false");
   const chapterIndex = chapters.findIndex((c) => c.id === d.chapter);
   if (chapterIndex >= 0) select(chapterIndex);
-  desk?.syncSector(i);
+  dial?.syncSector(i);
 }
 function drawSpark() {
   if (!sparks.length) return;
@@ -573,7 +587,7 @@ function drawSpark() {
   }
   const i = bag.pop();
   if (i === undefined) return;
-  desk?.spinTo(i, 2);
+  dial?.spinTo(i, 2);
 }
 function renderSparkList() {
   const filter = $("spark-filter").value;
@@ -617,7 +631,7 @@ async function initSparks() {
       "all-sparks",
     ])
       $(id).disabled = false;
-    desk = createOpticalDesk({
+    dial = createSparkDial({
       items: sparks,
       onSpin: drawSpark,
       onSelect: (i) => {
@@ -659,17 +673,9 @@ async function init() {
       throw new Error("Invalid Spark export");
     chapters = data.chapters;
     $("pieces-total").textContent = pad(chapters.length);
-    let group = null;
     chapters.forEach((d, i) => {
-      if (d.group !== group) {
-        group = d.group;
-        const heading = document.createElement("h3");
-        heading.className = "group-title";
-        heading.textContent = group || "GRAYBOX";
-        $("collection").append(heading);
-      }
       const b = document.createElement("button");
-      b.dataset.span = String([6, 3, 3, 4, 2, 6, 3, 3][i] || 3);
+      b.dataset.span = String([4, 2, 2, 4, 4, 2, 2, 4][i] || 3);
       b.className = "frag";
       const a = document.createElement("span");
       a.className = "idx";
@@ -681,10 +687,7 @@ async function init() {
       const t = document.createElement("span");
       t.className = "name";
       t.textContent = d.title;
-      const q = document.createElement("span");
-      q.className = "frag-question";
-      q.textContent = d.question;
-      b.append(a, t, q);
+      b.append(a, t);
       b.onclick = () => read(i);
       $("collection").append(b);
     });

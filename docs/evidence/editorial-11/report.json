@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-09",
+  "browser": "158.0.8127.108",
+  "checks": [
+    "Home hierarchy, eight essays and ten public Sparks load from the allowlisted package",
+    "Connection controls update materials, citation and hypothesis together",
+    "Spark draw, history and source-linked connection work",
+    "Dial detent selects the actual Spark and article; full-width text lens reveals that article's question by real dragging and reset",
+    "All eight direct article routes retain complete prose, section navigation and canonical source links",
+    "Three original diagrams switch geometry by pointer and keyboard, with explicit citations",
+    "Section deep link scrolls correctly; original image loads with its attached caption",
+    "Preface shares article format and links to essays; continuous reading includes the preface",
+    "Index/grid, front-page lens keyboard input, return scroll and focus remain usable",
+    "Browser history restores the previous essay",
+    "320/390/768 layouts have no horizontal overflow; reduced-motion disables decorative animation",
+    "Touch-emulated text-lens drag and source-linked dial tap work on a 390px viewport",
+    "Normal-motion dial commits content at its physical detent; text-lens position survives reading and return; actual interaction video recorded",
+    "Local export reader loads eight articles with shared typography and an attached original caption",
+    "No duplicate IDs, browser exceptions or failed publication resources"
+  ],
+  "errors": []
+}

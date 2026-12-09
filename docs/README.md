@@ -3,6 +3,7 @@
 - [当前设计与历史依据](../DESIGN-NOTES.md)
 - [图像、交互图和来源清单](FIGURE-SOURCES.md)
 - [交互框架与资产盘点](OPTICAL-ARCHITECTURE.md)
+- [Editorial 11 实际验证与录屏](evidence/editorial-11/README.md)
 - [Editorial 10 实际验证与录屏](evidence/editorial-10/README.md)
 - [Editorial 09 实际验证与录屏](evidence/editorial-09/README.md)
 - [Editorial 08 实际验证](evidence/editorial-08/README.md)
