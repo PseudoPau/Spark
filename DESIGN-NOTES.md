@@ -2,7 +2,7 @@
 
 ## Framework review — 2026-12-09 / proposal, not runtime delivery
 
-The author challenges the dial’s scalability, the necessity of the standalone Connections view, and the unsupported classification of Eveneedle as a Spark Work. The author asks for a fresh project framework, UI hierarchy and interaction design. [The framework proposal](docs/SPARK-FRAMEWORK-PROPOSAL.md) separates public publication, existing local authoring and future method experiments; proposes Sparks and issue/essay browsing, preserves the selected first-layout identity, and distinguishes provenance from editorial reading links. It does not replace the deployed Editorial 14 or claim a new author-approved product definition.
+The author challenges the dial’s scalability, the necessity of the standalone Connections view, and the unsupported classification of Eveneedle as a Spark Work. The author asks for a fresh project framework, UI hierarchy and interaction design. [The framework proposal](docs/SPARK-FRAMEWORK-PROPOSAL.md) separates public publication, existing local authoring and future method experiments; after the author questions short-content priority and Graybox naming and reaffirms Sutéra, proposes reading as the main entry with fragments subordinate, preserves the selected first-layout identity, and distinguishes provenance from editorial reading links. It does not replace the deployed Editorial 14 or claim a new author-approved product definition.
 
 ## Current edition — Editorial 14 / Read and discover / 2026-12-09
 
