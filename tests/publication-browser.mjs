@@ -23,7 +23,7 @@ const result = spawnSync(
   { encoding: "utf8" },
 );
 assert.equal(result.status, 0, result.stderr);
-const evidence = path.join(root, "runtime-work/editorial-11");
+const evidence = path.join(root, "runtime-work/editorial-12");
 await fs.mkdir(evidence, { recursive: true });
 const types = {
   ".html": "text/html",
@@ -154,6 +154,9 @@ try {
   await page
     .locator("#collection")
     .screenshot({ path: path.join(evidence, "contents.png") });
+  await page
+    .locator(".interlude")
+    .screenshot({ path: path.join(evidence, "current-quote.png") });
   await page.locator("#artifact").scrollIntoViewIfNeeded();
   await page.waitForFunction(
     () =>
@@ -286,10 +289,48 @@ try {
   const chapters = JSON.parse(
     await fs.readFile(path.join(root, "exports/graybox/content.json"), "utf8"),
   ).chapters;
+  const fragments = JSON.parse(
+    await fs.readFile(path.join(root, "editorial-preview/sparks.json"), "utf8"),
+  ).items;
+  const currentQuote = fragments.find((item) => item.id === "spark-010");
+  assert.equal(
+    await page.locator("#publication-quote").textContent(),
+    currentQuote.body,
+  );
+  for (let i = 0; i < chapters.length; i++) {
+    await page.locator("#next").click();
+    const index =
+      Number(await page.locator("#stage").getAttribute("data-chapter")) - 1;
+    assert.equal(
+      await page.locator("#headline").textContent(),
+      chapters[index].title,
+    );
+    assert.equal(
+      await page.locator("#alt").textContent(),
+      chapters[index].question,
+    );
+  }
+  const sourceText = await page.evaluate(
+    (html) => {
+      const t = document.createElement("template");
+      t.innerHTML = html;
+      return t.content.textContent;
+    },
+    chapters.find((d) => d.id === currentQuote.chapter).bodyHtml,
+  );
+  assert(
+    sourceText.includes(currentQuote.body),
+    "Homepage and Spark quotation must be verbatim current prose",
+  );
+  check(
+    "Every text-lens title/question and the shared homepage/Spark quotation match the current manuscripts",
+  );
   for (const d of chapters) {
     await page.goto(base + "#" + d.id);
     await page.locator("#reading").waitFor({ state: "visible" });
     assert.equal(await page.locator("#reading-title").innerText(), d.title);
+    if (d.id === "chapter-02")
+      await page.screenshot({ path: path.join(evidence, "chapter-02.png") });
     const expected = await page.evaluate((html) => {
       const t = document.createElement("template");
       t.innerHTML = html;

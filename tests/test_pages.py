@@ -1,4 +1,5 @@
 """Public package boundaries are explicit: new repository files never publish implicitly."""
+import json
 import importlib.util
 from pathlib import Path
 import shutil
@@ -37,6 +38,16 @@ class PagesTest(unittest.TestCase):
         self.assertFalse(any('editor/' in p or 'private' in p for p in actual))
         with self.assertRaises(FileExistsError):
             pages.build(self.output)
+
+    def test_stale_quotation_cannot_publish_as_current_source(self):
+        fragments = self.root / 'editorial-preview/sparks.json'
+        data = json.loads(fragments.read_text())
+        quote = next(item for item in data['items'] if item['origin'] == 'quote')
+        quote['body'] = 'An old quote that is not in the current manuscript'
+        fragments.write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError, 'Quotation is absent from current chapter'):
+            pages.build(self.output)
+        self.assertFalse(self.output.exists())
 
     def test_modified_export_cannot_publish(self):
         (pages.EXPORT / 'content.json').write_text('{}')

@@ -16,16 +16,8 @@ let chapters = [],
   mode = "spread",
   readingOpen = false,
   returnTarget = null;
-const coverLines = {
-  "chapter-01": "创作者|也在被|创造。",
-  "chapter-02": "被安排的|观看。",
-  "chapter-03": "无法切除|的替身。",
-  "chapter-04": "投影。|位置。",
-  "chapter-05": "绘图，|与造世界。",
-  "chapter-06": "时间与|未完成。",
-  "chapter-07": "一小段|困惑。",
-  "chapter-08": "还没有|说尽。",
-};
+// Only break positions are authored; every character comes from the current exported title.
+const titleBreaks = [[3, 6], [5, 9], [4], [2], [3, 6], [3], [6, 11], [3, 6]];
 const stage = $("stage"),
   lens = $("lens");
 let preface = null,
@@ -53,9 +45,11 @@ function select(i) {
   cur = (i + chapters.length) % chapters.length;
   const d = chapters[cur];
   $("headline").replaceChildren();
-  (coverLines[d.id] || d.title).split("|").forEach((line, i) => {
-    if (i) $("headline").append(document.createElement("br"));
-    $("headline").append(document.createTextNode(line));
+  const titleCharacters = [...d.title];
+  titleCharacters.forEach((character, index) => {
+    if ((titleBreaks[cur] || []).includes(index))
+      $("headline").append(document.createElement("br"));
+    $("headline").append(document.createTextNode(character));
   });
   $("alt").textContent = d.question;
   $("question-line").textContent = d.title + " — " + d.question;
@@ -616,6 +610,12 @@ async function initSparks() {
       throw Error("Invalid Spark fragments");
     sparks = data.items.filter((d) => d.status === "published");
     if (!sparks.length) throw Error("No published fragments");
+    const quote = sparks.find(
+      (item) => item.id === "spark-010" && item.origin === "quote",
+    );
+    if (!quote) throw Error("Missing current publication quote");
+    $("publication-quote").textContent = quote.body;
+
     for (const type of [...new Set(sparks.map((d) => d.type))].sort()) {
       const o = document.createElement("option");
       o.value = type;

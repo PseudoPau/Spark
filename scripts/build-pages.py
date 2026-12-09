@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Create an allowlisted Spark Pages artifact. Never publish the repository root."""
 import argparse
+from html.parser import HTMLParser
 import hashlib
 import json
 import shutil
@@ -11,6 +12,15 @@ ROOT = Path(__file__).resolve().parents[1]
 EXPORT = ROOT / "exports" / "graybox"
 PUBLICATION = ("index.html", "sparks.json", "publication.css", "publication.js", "reading-diagrams.js", "optical-desk.css", "optical-desk.js", "optical-model.js")
 PUBLIC = ("content.json", "writings/00-preface.md", "assets/event-coordinate-map.png")
+
+class VisibleText(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.parts = []
+
+    def handle_data(self, text):
+        self.parts.append(text)
+
 
 def checked_file(path, root):
     if not path.is_file() or path.resolve() != path.absolute() or not path.resolve().is_relative_to(root.resolve()):
@@ -52,6 +62,11 @@ def build(output):
             raise ValueError("Untraceable fragment")
         if any(not isinstance(item.get(k), str) or not item[k].strip() for k in ("type", "title", "body", "source", "question")):
             raise ValueError("Incomplete fragment")
+        if item["origin"] == "quote":
+            parser = VisibleText()
+            parser.feed(next(c["bodyHtml"] for c in data["chapters"] if c["id"] == item["chapter"]))
+            if item["body"] not in "".join(parser.parts):
+                raise ValueError("Quotation is absent from current chapter: " + key)
     if not seen:
         raise ValueError("No published fragments")
     output.parent.mkdir(parents=True, exist_ok=True)
