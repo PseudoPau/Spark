@@ -1,6 +1,6 @@
 {
   "schema": "spark-fragments-v1",
-  "edition": "001",
+  "edition": "002-review",
   "items": [
     {
       "id": "spark-001",
@@ -22,7 +22,8 @@
       "chapter": "chapter-05",
       "question": "把椅子看作一个微型世界：材料的排列如何转化为身体可以经历的空间？",
       "origin": "editorial",
-      "status": "published"
+      "status": "archived",
+      "archiveReason": "选题前提未经证实，不再推荐。"
     },
     {
       "id": "spark-003",
@@ -55,7 +56,8 @@
       "chapter": "chapter-02",
       "question": "Atlas 鼓励偶然相遇，而选址需要降低不确定性。同一种探索机制在两者中应当有怎样的边界？",
       "origin": "editorial",
-      "status": "published"
+      "status": "archived",
+      "archiveReason": "选题前提未经证实，不再推荐。"
     },
     {
       "id": "spark-006",
@@ -111,6 +113,102 @@
       "question": "私人表达怎样让他人愿意进入，又容得下与我不同的理解？",
       "origin": "quote",
       "status": "published"
+    },
+    {
+      "id": "spark-011",
+      "type": "DESIGN",
+      "title": "制作之后再讨论",
+      "body": "以前讨论一个方案，可能先花半天制作一张图。现在有时可以先做出几个方案，再开始讨论。看到方案之后，提出的问题也会发生变化。",
+      "source": "AI 辅助原型与设计判断讨论",
+      "chapter": null,
+      "question": "哪些问题必须在制作前解决，哪些可以留到原型出现以后？",
+      "origin": "proposal",
+      "status": "published",
+      "review": "candidate"
+    },
+    {
+      "id": "spark-012",
+      "type": "OBSERVATION",
+      "title": "越改越像",
+      "body": "让 AI 提出十条修改意见，再让另一个 AI 逐条执行，最后得到的东西可能更完善，却没有原来有趣。一些特征单独看来是缺点，放在整件作品里却是它的特点。",
+      "source": "Spark 多轮页面迭代讨论",
+      "chapter": null,
+      "question": "修改之前，哪些特征需要作为整体保留？",
+      "origin": "proposal",
+      "status": "published",
+      "review": "candidate"
+    },
+    {
+      "id": "spark-013",
+      "type": "EXPERIMENT",
+      "title": "缩放",
+      "body": "在房间里，门把手很重要。到了城市尺度，墙壁的位置也未必值得标出。如果缩放时改变的不只是大小，还有事物的组织方式，会发生什么？",
+      "source": "Graybox 跨尺度体验讨论",
+      "chapter": null,
+      "question": "能否让缩放改变信息之间的关系？",
+      "origin": "proposal",
+      "status": "published",
+      "review": "candidate"
+    },
+    {
+      "id": "spark-014",
+      "type": "IMAGINATION",
+      "title": "一个会忘记东西的档案馆",
+      "body": "忘记的不是那些年代久远的东西，而是那些已经很长时间没有与其他事物发生联系的东西。",
+      "source": "Spark / Graybox 编辑设想",
+      "chapter": null,
+      "question": "哪些很少被使用的材料仍然值得保存？",
+      "origin": "proposal",
+      "status": "published",
+      "review": "candidate"
+    },
+    {
+      "id": "spark-015",
+      "type": "DESIGN",
+      "title": "最近使用",
+      "body": "有些软件会把最近使用过的功能放在容易找到的位置。如果一个人因为不熟悉某项功能而很少使用它，那么这种设计可能使他更难发现这项功能。",
+      "source": "工具交互与使用习惯讨论",
+      "chapter": null,
+      "question": "如何让熟悉的功能容易找到，同时让陌生的功能有被发现的机会？",
+      "origin": "proposal",
+      "status": "published",
+      "review": "candidate"
+    },
+    {
+      "id": "spark-016",
+      "type": "OBSERVATION",
+      "title": "新的邻居",
+      "body": "同一篇文章，发表在建筑杂志和游戏设计杂志上，读者可能会注意到不同的段落。编辑的工作有时只是为一件已有的东西寻找新的邻居。",
+      "source": "Spark 出版形式讨论",
+      "chapter": null,
+      "question": "换一种内容组合，会不会改变文章的含义？",
+      "origin": "proposal",
+      "status": "published",
+      "review": "candidate"
+    },
+    {
+      "id": "spark-017",
+      "type": "MAKING",
+      "title": "留下理由",
+      "body": "保存一个失败方案时，可以顺便记下当初为什么觉得它会成功。如果几年后回来看，发现这个理由依然成立，可能还有必要再做一次。",
+      "source": "废案与创作档案讨论",
+      "chapter": null,
+      "question": "哪些失败来自当时的条件，哪些来自方案本身？",
+      "origin": "proposal",
+      "status": "published",
+      "review": "candidate"
+    },
+    {
+      "id": "spark-018",
+      "type": "QUESTION",
+      "title": "读者",
+      "body": "假如一个人可以改变文章中的一幅图、一组参数，甚至其中一个论证的前提，那么他还是只在阅读吗？",
+      "source": "Spark 读者参与讨论",
+      "chapter": null,
+      "question": "什么时候操作能够成为阅读的一部分？",
+      "origin": "proposal",
+      "status": "published",
+      "review": "candidate"
     }
   ]
 }
