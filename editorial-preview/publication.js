@@ -443,6 +443,10 @@ function openChapter(target) {
 }
 
 function back() {
+  if (returnView === "home" && location.pathname.endsWith("/reader.html")) {
+    location.href = "./?essay=" + pad(Math.max(0, cur) + 1) + "#essays";
+    return;
+  }
   document.title = "Spark — Notes, essays & other accidents";
   if (returnView === "sparks") closeSpark();
   showPanel(returnView);
