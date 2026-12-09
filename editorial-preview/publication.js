@@ -23,6 +23,8 @@ let sparkQuery = "",
   sparkLimit = 6,
   sparkOpen = -1;
 let sparkMomentBag = [];
+let sparkMomentFx = -1;
+let sparkMomentTimer = null;
 
 // Only break positions are authored; the cover is fixed to the first essay.
 const titleBreaks = [[3, 6], [5, 9], [4], [2], [3, 6], [3], [6, 11], [3, 6]];
@@ -33,6 +35,7 @@ const originLabel = {
   proposal: "开放提议",
 };
 const EVENEEDLE_URL = "https://pseudopau.github.io/Eveneedle/";
+const sparkFx = ["fx-rise", "fx-blur", "fx-pop", "fx-shift", "fx-reveal", "fx-flash"];
 
 const stage = $("stage"),
   lens = $("lens");
@@ -177,6 +180,22 @@ function nextSparkMoment() {
   $("spark-moment-no").textContent = "#" + d.id.slice(6);
   $("spark-moment-title").textContent = d.title;
   $("spark-moment-body").textContent = d.body;
+  // pick a different entry motion each time
+  let fx;
+  do {
+    fx = Math.floor(Math.random() * sparkFx.length);
+  } while (sparkFx.length > 1 && fx === sparkMomentFx);
+  sparkMomentFx = fx;
+  const root = $("spark-moment");
+  root.classList.remove(...sparkFx);
+  void root.offsetWidth;
+  root.classList.add(sparkFx[fx]);
+  scheduleSparkMoment();
+}
+function scheduleSparkMoment() {
+  clearTimeout(sparkMomentTimer);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  sparkMomentTimer = setTimeout(nextSparkMoment, 8000);
 }
 
 // ---- Reader ----
@@ -424,7 +443,7 @@ function openChapter(target) {
 }
 
 function back() {
-  document.title = "Spark ✳ — Notes, essays & other accidents";
+  document.title = "Spark — Notes, essays & other accidents";
   if (returnView === "sparks") closeSpark();
   showPanel(returnView);
   const hash =
@@ -474,7 +493,7 @@ function route() {
     history.replaceState(null, "", "#home");
     view = "home";
   } else view = "home";
-  document.title = "Spark ✳ — Notes, essays & other accidents";
+  document.title = "Spark — Notes, essays & other accidents";
   showPanel(view);
   if (view === "sparks") closeSpark();
   if (view !== "sparks") window.scrollTo(0, 0);
@@ -566,6 +585,11 @@ $("spark-detail-read").onclick = () => {
   if (i >= 0) openChapter(i);
 };
 $("spark-moment-next").onclick = nextSparkMoment;
+const sparkMomentEl = $("spark-moment");
+sparkMomentEl.addEventListener("mouseenter", () => clearTimeout(sparkMomentTimer));
+sparkMomentEl.addEventListener("mouseleave", scheduleSparkMoment);
+$("spark-moment-next").addEventListener("focus", () => clearTimeout(sparkMomentTimer));
+$("spark-moment-next").addEventListener("blur", scheduleSparkMoment);
 
 // ---- Selected readings (essays 04 & 05) ----
 function renderTeasers() {
