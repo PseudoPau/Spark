@@ -7,6 +7,6 @@
     "start": "node server.mjs",
     "build": "python3 scripts/build.py",
     "test": "node --test tests/content-admin.mjs",
-    "test:edition": "node --test tests/edition-browser.mjs"
+    "test:optical": "node --test tests/optical-browser.mjs"
   }
 }
