@@ -33,7 +33,7 @@
         <a class="wordmark" href="#home" aria-label="Spark 首页"
           >spark<span aria-hidden="true">.</span></a
         ><span class="tag">INDEPENDENT PUBLICATION</span>
-        <nav aria-label="主导航"><a href="#contents">阅读</a></nav>
+        <nav aria-label="主导航"><a href="#contents">阅读</a><a href="#play">探索</a><a href="#sparks">索引</a></nav>
       </header>
       <main id="main">
         <p id="status" class="status" role="status">
@@ -41,21 +41,53 @@
         </p>
 
         <div id="home" hidden>
-          <section class="mast">
-            <div class="sub">
-              <span>NOTES, ESSAYS &amp; OTHER ACCIDENTS.</span
-              ><span>GRAYBOX / 08 篇</span>
+          <section class="edition-head">
+            <h1>spark<span aria-hidden="true">✳</span></h1>
+            <p>Notes, essays &amp; other accidents.<br>思想、物件，以及它们之间偶然发生的联系。</p>
+          </section>
+          <section class="front-spread" aria-label="本期内容">
+            <div id="machine-dock">
+              <section id="machine" class="collision" aria-label="素材关联装置">
+                <div class="collision-head"><span>01 / TWO THINGS</span><span id="pair-number">01 / 03</span></div>
+                <div class="collision-stage" id="collision-stage">
+                  <svg class="orbits" viewBox="0 0 600 340" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                    <g fill="none" stroke="currentColor" stroke-width=".8">
+                      <ellipse cx="300" cy="170" rx="265" ry="92" transform="rotate(-22 300 170)"/>
+                      <ellipse cx="300" cy="170" rx="265" ry="92" transform="rotate(22 300 170)"/>
+                      <circle cx="300" cy="170" r="133" stroke-dasharray="3 7"/>
+                      <circle cx="300" cy="170" r="85"/>
+                      <path d="M300 12V328M18 170H582" stroke-dasharray="2 9"/>
+                    </g>
+                  </svg>
+                  <div class="orbit-particle" aria-hidden="true"></div>
+                  <a class="material-slip material-left" id="pair-a-link" href="#spark-001"><small>MATERIAL A</small><strong id="pair-a"></strong></a>
+                  <button class="collision-core" id="pair-connect" aria-expanded="false" aria-controls="pair-result" aria-label="查看两件材料的关联">✳</button>
+                  <a class="material-slip material-right" id="pair-b-link" href="#chapter-06"><small>MATERIAL B</small><strong id="pair-b"></strong></a>
+                </div>
+                <div class="collision-actions"><button id="pair-next">换一组 ↻</button><button id="pair-reveal">让它们相遇 ↗</button></div>
+                <div id="pair-result" class="collision-result" hidden><small>EDITORIAL PROPOSAL / 编辑推演</small><h2 id="pair-title"></h2><p id="pair-body"></p><a id="pair-follow" href="#note-completeness">继续阅读 ↗</a></div>
+                <p class="machine-foot">三组编辑预设的材料关联，不是实时 AI 生成。</p>
+              </section>
             </div>
-            <h1>spark<span class="star" aria-hidden="true">✳</span></h1>
-            <div class="sub">
-              <span>一份关于尚未成形的思想的出版物。</span
-              ><span>NOT QUITE FINISHED.</span>
+            <article class="front-note">
+              <small>02 / NEW NOTE · 编辑候选</small>
+              <a href="#note-completeness"><h2>关于方案的完成度<span>↗</span></h2></a>
+              <p>比较两把椅子的造型，一张草图或许就够了。如果其中一把的特点是坐下时靠背的变化，那张草图又能告诉我们什么？</p>
+              <a href="#note-completeness" class="front-link">阅读全文 ↗</a>
+              <div class="note-figure" aria-hidden="true"><svg viewBox="0 0 240 116"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12L76 12 80 62H22ZM22 62L16 79H92L80 62M20 79V110M88 79V110"/><path d="M150 12L156 62H214M156 62V110M214 62V110M148 12H156M149 62H220"/><path d="M156 110L214 62M156 62L214 110" stroke-dasharray="3 4"/><path d="M181 19V49M174 41L181 49 188 41" stroke="#ff4e27"/></g><text x="18" y="10" font-size="8">FORM</text><text x="148" y="10" font-size="8">LOAD</text></svg></div>
+            </article>
+          </section>
+          <section class="cabinet" aria-labelledby="cabinet-title">
+            <div class="cabinet-heading"><h2 id="cabinet-title">Things on the table.</h2><a href="#sparks">全部片段 ↗</a></div>
+            <div class="cabinet-grid">
+              <a class="cabinet-map" href="#chapter-04"><img src="../exports/graybox/assets/event-coordinate-map.png" alt="作者原作事件坐标图" loading="lazy"><span>原作 / 事件坐标图 ↗</span></a>
+              <a class="cabinet-object" href="#spark-014"><small>UNMADE OBJECT / 设想</small><h3>一个会忘记东西的档案馆。</h3><span>阅读片段 ↗</span></a>
+              <a class="cabinet-work" href="https://pseudopau.github.io/Eveneedle/"><img src="./eveneedle-preview.png" alt="Eveneedle 实际页面截图" loading="lazy"><span>WORK / Eveneedle ↗</span></a>
             </div>
           </section>
-
-          <section id="explore" class="explore" aria-labelledby="explore-title">
+          <section id="explore" class="explore compact-lens" aria-labelledby="explore-title">
             <div class="intro">
-              <span>01 · COVER STORY / 封面主文</span
+              <span>OPTICAL STUDY / 文字透镜</span
               ><span id="explore-title">拖动透镜，发现这篇文章的问题</span>
             </div>
             <div
@@ -104,7 +136,7 @@
             </div>
             <div class="spark-moment-actions">
               <button id="spark-moment-next">换一条 ↗</button>
-              <a href="#sparks">全部 10 条 ↗</a>
+              <a href="#sparks">全部片段 ↗</a>
             </div>
           </section>
 
@@ -132,6 +164,28 @@
           </section>
         </div>
 
+        <div id="play-panel" class="publication" hidden>
+          <div class="section-head"><div><small>PLAY / 素材与关联</small><h2>遇见两个东西。</h2></div><a href="#home">返回首页 ↗</a></div>
+          <div id="play-dock"></div>
+          <p class="question-line">选择一组材料，看看它们能否形成一个值得继续的问题。你也可以沿材料链接去读原文。</p>
+        </div>
+        <article id="note-panel" class="independent-note" hidden>
+          <a href="#home" id="note-back">← 返回 Spark</a>
+          <p class="kicker">NOTE 001 / 编辑候选 · 尚未定稿</p>
+          <h1>关于方案的完成度</h1>
+          <div class="note-prose">
+            <p>之前做生成实验时，有过一个规定：整个探索阶段不超过四周，每个变体生成之后，最多再花三小时调整。</p>
+            <p>这个规定是为了让不同方案能够在相近的条件下进行比较。如果一个方案已经做了几天，另一个才刚刚开始，我们很难判断差距究竟来自设计本身，还是投入时间的多少。</p>
+            <p>但给所有方案相同的制作时间也有问题。</p>
+            <p>假如有两把椅子，一把的特点在于造型，另一把的特点在于坐下去时靠背的变化。前者可能只需要一张图就能让人产生兴趣，后者却需要做出一个能够承重的模型。如果都只给三个小时，第二把椅子的特点甚至还没有机会被认识。</p>
+            <p>这时候应该比较的，或许不是方案的完成度，而是我们已经能够对它们作出哪些判断。</p>
+            <p>现在可以很快得到一张精致的家具效果图，但图上的椅子是否坐着舒服、结构是否合理、能不能以预期的成本制造，仍然需要分别研究。图像的完成度，与这些问题被解决的程度，未必有多大关系。</p>
+            <p>熟悉建模软件的人，在画草图时往往就能预判之后的制作难度。如果一个想法很容易实现，另一个却需要寻找新的建模方法，那么两者还没有获得充分表达，就已经面临不同的待遇。</p>
+            <p>所以重新看待那个三小时的规定，似乎应该先问清楚：这三个小时里，我们究竟需要知道什么？</p>
+            <p>如果 AI 能够进一步降低不同表达方式的制作成本，它带来的价值或许不仅是让我们更快地完成设计，还包括让一些原本不会被认真考虑的想法进入比较。</p>
+          </div>
+          <div class="note-sources"><small>材料与状态</small><p>由原有生成实验的时间规则和 AI 辅助设计讨论发展而来。椅子是思想实验，尚无对照试验数据；本文是 AI 协作编辑候选。</p><a href="#chapter-06">原文：时间与未完成 ↗</a> · <a href="#spark-001">AI 与设计判断 ↗</a></div>
+        </article>
         <div id="issues" class="publication" hidden>
           <div class="section-head" id="contents">
             <div>
@@ -150,12 +204,12 @@
         <div id="sparks" class="publication" hidden>
           <div class="section-head sparks-head">
             <div>
-              <small class="kicker">FRAGMENTS / 片段与摘录</small>
+              <small class="kicker">INDEX / 片段与摘录</small>
               <h2>片段与摘录<span aria-hidden="true">.</span></h2>
             </div>
             <button id="sparks-back" hidden>← 返回列表</button>
           </div>
-          <div id="sparks-browse">
+          <div id="sparks-browse"><p class="index-links"><a href="#note-completeness">新笔记：关于方案的完成度 ↗</a> · <a href="#contents">Graybox 文集 ↗</a> · <a href="#play">素材关联 ↗</a></p>
             <p class="sparks-intro">
               问题、观察、摘录，以及尚未定论的想法。收录顺序稳定，可搜索标题、内容与来源。
             </p>
