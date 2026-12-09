@@ -6,9 +6,9 @@
 
 [阅读 Spark](https://pseudopau.github.io/Spark/editorial-preview/) · [Graybox 文集](https://pseudopau.github.io/Spark/editorial-preview/#contents) · [短内容档案](https://pseudopau.github.io/Spark/editorial-preview/#sparks) · [图像与来源](docs/FIGURE-SOURCES.md)
 
-当前版本 **Editorial 10 — Clear observation**：**探索 / 阅读 / 来源**。左侧观察材料，右侧转盘及选中的 Spark；标题和问题固定在画布外。默认单件观察，四个具名按钮切换素材，明确选择并置、旋转或复位。透镜显露同位置原色；选择、操作与阅读各有固定位置。去除默认叠压、斜卡和大色块，保留内容相关交互与统一正文。
+当前版本 **Editorial 11 — Return to the first layout**：按作者明确选中的最早原型恢复**巨大字标、整幅文字透镜、不对称目录**。标题与问题重新通过圆镜发生关系；首版摘录、独立原作图与版面节奏回归。Sparks、关联与来源放在下方；统一正文、引用、三幅阅读 Diagram 与当前稿件继续使用。
 
-[交互框架与素材来源](docs/OPTICAL-ARCHITECTURE.md) · [实际检查与交互录屏](docs/evidence/editorial-10/README.md)
+[首版依据与当前交互框架](docs/OPTICAL-ARCHITECTURE.md) · [实际截图、检查与交互录屏](docs/evidence/editorial-11/README.md)
 
 ## 阅读与编辑
 
@@ -36,7 +36,7 @@ node server.mjs
 | `writings/graybox/`、`assets/`、`collections.json` | 原稿、原作配图与文集索引 |
 | `editorial-preview/index.html` | 出版页面结构；保留既有公开地址 |
 | `editorial-preview/publication.css`、`publication.js` | 布局、浏览与阅读交互 |
-| `editorial-preview/optical-model.js`、`optical-desk.js`、`optical-desk.css` | 内容构图、透镜、扇区选择、素材输入与运动 |
+| `editorial-preview/optical-model.js`、`optical-desk.js`、`optical-desk.css` | 首版首页排版、拨盘输入与扇区角度映射 |
 | `editorial-preview/reading-diagrams.js` | 原创图解、切换状态与引用依据 |
 | `editorial-preview/sparks.json` | 公开短内容的单一来源 |
 | `public/reader/typography.css` | 公开出版物与本地阅读器共用的正文排版 |
@@ -57,7 +57,7 @@ PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs \
 CHROME_PATH=/absolute/path/to/chrome node tests/publication-browser.mjs
 ```
 
-浏览器检查覆盖真实拨盘、素材拖动/旋转、共享透镜位置、重组、触控模拟、正常运动的提交时机及录屏；继续检查八篇正文、原作图注、序言、段落直达、键盘/历史/返回、320/390/768px 与 reduced motion。[本次检查记录](docs/evidence/editorial-10/README.md) 区分技术验证与作者审美判断。
+浏览器检查覆盖巨大字标/整幅透镜的实际比例、不对称目录无空格、真实文字透镜拖动、拨盘、触控模拟、正常运动的提交时机及录屏；继续检查八篇正文、原作图注、序言、段落直达、键盘/历史/返回、320/390/768px 与 reduced motion。[本次检查记录](docs/evidence/editorial-11/README.md) 区分技术验证与作者审美判断。
 
 ## 发布与关联档案
 
