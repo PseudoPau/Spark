@@ -501,7 +501,7 @@ function route() {
   else if (["#sparks", "#archive"].includes(h)) view = "sparks";
   else if (["#play", "#spark-machine", "#featured"].includes(h)) view = "play";
   else if (h === "#note-completeness") view = "note";
-  else if (["#artifact", "#colophon", "#method"].includes(h)) {
+  else if (["#colophon", "#method"].includes(h)) {
     history.replaceState(null, "", "#home");
     view = "home";
   } else view = "home";
@@ -510,7 +510,8 @@ function route() {
   if (view === "note") document.title = "关于方案的完成度 — Spark";
   if (view === "play") document.title = "素材关联 — Spark";
   if (view === "sparks") closeSpark();
-  if (view !== "sparks") window.scrollTo(0, 0);
+  if (h === "#artifact") document.querySelector(".cabinet-work")?.scrollIntoView({block:"start"});
+  else if (view !== "sparks") window.scrollTo(0, 0);
 }
 
 // ---- Wire up events ----
@@ -702,6 +703,7 @@ function paintPair() {
   $("pair-title").textContent=p.title; $("pair-body").textContent=p.body; $("pair-follow").href=p.follow;
   $("pair-result").hidden=!pairOpen;
   $("pair-connect").setAttribute("aria-expanded",String(pairOpen));
+  $("pair-reveal").setAttribute("aria-expanded",String(pairOpen));
   $("pair-reveal").textContent=pairOpen?"收起关联 ↑":"让它们相遇 ↗";
   $("collision-stage").classList.toggle("joined",pairOpen);
 }
