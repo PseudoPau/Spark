@@ -101,14 +101,14 @@ export const studies=[
 "《The Manhattan Transcripts》（1976—1981）通过图纸提出建筑的理论问题。MoMA 的作品说明将它的组织理解为三个相互区别的领域：空间、身体运动和事件。",
 "在日常建筑图纸中，一间房常常先被命名为某种功能，人的活动则被简化为一条流线。但同一个房间里发生一场争论、一次等待或一段追逐时，身体所占据的空间与原先的功能描述可能相去甚远。",
 "如果不急于让事件服从空间，可以分别保留三套记录。将它们放在同一个时间序列中比较，便有可能看到何处建筑支持了某种行为、何处发生了抵抗。这里的研究不是复刻 Tschumi 的图纸，而是借用三种记录并列的做法。"
-],experiment:"在同一个走廊记录三次不同的经过：匆忙赶路、寻找一个人、无目的地停留。分别画平面、动作轨迹与事件序列，再叠合三套记录。",source:"Museum of Modern Art. “Bernard Tschumi. The Manhattan Transcripts Project, New York, New York, Episode 1: The Park. 1976–77.” Accessed December 9, 2026.",url:"https://www.moma.org/collection/works/19",chapter:2},
+],experiment:"在同一个走廊记录三次不同的经过：匆忙赶路、寻找一个人、无目的地停留。分别画平面、动作轨迹与事件序列，再叠合三套记录。",source:"Museum of Modern Art. “Bernard Tschumi. The Manhattan Transcripts Project, New York, New York, Episode 1: The Park. 1976–77.” Accessed December 9, 2026.",url:"https://www.moma.org/collection/works/20",chapter:2},
 {id:"mehretu",number:"04",name:"Julie Mehretu",title:"让图层拥有不同的时间",kind:"叠层 / 擦除",lead:"一幅图可以容纳彼此不相容的城市、痕迹和尺度，而不需要把它们解释成同一个地点。",paragraphs:[
 "MoMA 在介绍 Mehretu 的实践时，描述了她将照片、蓝图及计算机图形等材料投射至画布、描摹、擦除，再以薄层丙烯分隔并继续叠加的过程。",
 "在这里，图层不是一个方便随时关闭的技术选项。前一层的线可能被下一层遮盖，但仍然影响后面能够看见的结构。画面的形成因此具有时间性：有些事情发生在前面，有些事情只能通过残余被辨认。",
 "在数字绘图中，默认的图层常常是完全可逆的。可以尝试一套不同的规则：每完成一层，都将一部分信息永久合并、淡化或遮蔽，让下一层在已经改变的材料上继续工作。图像是否会因此具有不同的时间感？"
 ],experiment:"用三组不同尺度的自制图形作为输入：街道、房间、手势。每一轮只能保留上一层的一部分，禁止一键恢复全部旧图。记录哪些关系会在连续覆盖中重新出现。",source:"Museum of Modern Art. “Julie Mehretu.” Accessed December 9, 2026.",url:"https://www.moma.org/artists/25414-julie-mehretu",chapter:8},
 {id:"munari",number:"05",name:"Bruno Munari",title:"一本没有文字的书",kind:"材料 / 顺序",lead:"如果一本书没有文字，翻页本身能不能成为一种叙事？",paragraphs:[
-"Toledo Museum of Art 收藏的《Libro illeggible》n. 20 属于 Munari 的无字书实验。馆方说明这些书使用彩色纸及开孔等材料操作，挑战书的内容必须由印刷文字构成的惯例。",
+"Munari 的无字书实验并不要求纸页提供文字叙述。1967 年的《Libro Illeggibile N.Y. 1》以纸与线为材料，Walker Art Center 的馆藏记录提供了两个观看角度。",
 "孔洞使读者提前看见后一页的一部分，翻页又改变已出现形状之间的关系。一个对象不需要被画在纸上，也可以由两页纸的位置关系产生。",
 "这对数字出版很有启发：导航通常只负责把读者送到内容那里，而翻页、揭示、遮挡也可以参与内容本身。Spark 的透镜就是一个可以继续探索的方向。它不必只揭示预先藏好的答案，也可以建立两个视觉层之间的关系。"
 ],experiment:"制作六张只有颜色、开孔与不同边界的纸，不写一句文字。改变装订顺序，比较不同的阅读节奏。随后用同样的规则制作一个数字版。",source:"Toledo Museum of Art. “‘Libro illeggible’ n. 20.” Accessed December 9, 2026.",url:"https://emuseum.toledomuseum.org/objects/44574/libro-illeggible-n-20",chapter:7},
@@ -153,3 +153,65 @@ export function studyDrawing(id,mode=0){
  }
  return R(0,0,800,440,'fill="'+bg+'" stroke="none"')+G(s,'stroke="'+fg+'" fill="'+fg+'" font-family="system-ui, sans-serif" stroke-linejoin="round"');
 }
+
+// External reference images for branch review. Not bundled or asserted licensed.
+export const workExamples={
+  "woods": {
+    "title": "Conflict Space 4",
+    "date": "2006",
+    "credit": "Lebbeus Woods；The Drawing Center 展览图录（Meer）",
+    "url": "https://www.meer.com/the-drawing-center/artworks/39465",
+    "image": "https://media.meer.com/attachments/76c4590ba3d8519a663980d6b2b8b5af9a0762bb/store/fill/860/645/2d45c7e9be50e62fb1be39144810648bbb3c9b856de00ef1899316e4cf6d/Lebbeus-Woods-Conflict-Space-4-2006.jpg",
+    "observation": "观察白线的粗细、疏密以及几组相互穿插的边界。图中的空间并不依赖熟悉的建筑轮廓；线条之间的相对位置与力度本身已经形成空间。结合 Woods 的制作自述，可以理解为什么真实幅面与手工痕迹是研究的重要条件。",
+    "citation": "Woods, Lebbeus. Conflict Space 4. 2006. The Drawing Center, exhibition image via Meer."
+  },
+  "kulper": {
+    "title": "David’s Island, Strategic Plot Drawing",
+    "date": "1996–97",
+    "credit": "© Perry Kulper；Archinect 作者访谈配图",
+    "url": "https://archinect.com/news/article/54767042/drawing-architecture-conversation-with-perry-kulper",
+    "image": "https://archinect.gumlet.io/uploads/7n/7npdqcs87wv01w0d.jpg?auto=compress%2Cformat&fit=contain&w=1200",
+    "observation": "图纸同时使用地图底图、异质图像、细线、颜色区域及文字标记。访谈记录其幅面为 24 × 36 英寸，材料包括 Mylar、石墨、墨水、照片、X 光片与剪纸等。这些记号没有被统一成单一透视空间。可以观察某个记号怎样同时指向位置与尚待发展的关系。",
+    "citation": "Kulper, Perry. David’s Island Strategic Plot Drawing. 1996–97. Illustrated in “Drawing Architecture – Conversation with Perry Kulper.” Archinect."
+  },
+  "tschumi": {
+    "title": "The Manhattan Transcripts — Episode 1: The Park",
+    "date": "1976–77",
+    "credit": "© Bernard Tschumi；The Museum of Modern Art",
+    "url": "https://www.moma.org/collection/works/20",
+    "image": "https://www.moma.org/media/W1siZiIsIjUyNzUzMiJdLFsicCIsImNvbnZlcnQiLCItcXVhbGl0eSA5MCAtcmVzaXplIDIwMDB4MjAwMFx1MDAzZSJdXQ.jpg?sha=df5131bba29b570e",
+    "observation": "这一页把摄影图像、场地图及轨迹式图示放在并列框格中。三者不是同一对象的三种渲染风格：它们各自记录不同的信息。试着从左到右逐栏观看，再将它们当作同一事件的不同证据对照。",
+    "citation": "Tschumi, Bernard. The Manhattan Transcripts Project, New York, New York, Episode 1: The Park. 1976–77. The Museum of Modern Art, collection record."
+  },
+  "mehretu": {
+    "title": "Stadia II",
+    "date": "2004",
+    "credit": "© Julie Mehretu；Carnegie Museum of Art；摄影 Richard Stoner，Marian Goodman Gallery 提供，Art21",
+    "url": "https://art21.org/gallery/julie-mehretu-artwork-survey-2000s/",
+    "image": "https://art21.org/wp-content/uploads/2011/12/mehretu-photo-021.jpg",
+    "secondImage": "https://art21.org/wp-content/uploads/2011/12/mehretu-photo-022.jpg",
+    "secondCaption": "Stadia II，局部；同一作品的细节图。",
+    "observation": "这幅墨水及丙烯作品有约 108 × 144 英寸的幅面。在大范围中可以辨认体育场般的弧线和几何色块；靠近细节，又会看到细小的标记穿过底层的建筑关系。比较整体与局部，可以发现画面并非按照一种统一尺度构成。",
+    "citation": "Mehretu, Julie. Stadia II. 2004. Ink and acrylic on canvas. Carnegie Museum of Art. Photographed by Richard Stoner. Art21, “Artwork Survey: 2000s.”"
+  },
+  "munari": {
+    "title": "Libro Illeggibile N.Y. 1",
+    "date": "1967",
+    "credit": "Bruno Munari；Rosemary Furtak Collection, Walker Art Center Library",
+    "url": "https://www.walkerart.org/collections/artwork/libro-illeggibile-n-y-1/",
+    "image": "https://walker-col.imgix.net/wac_26576.tif?fit=fit&fm=jpg&h=1800&w=1800",
+    "secondImage": "https://walker-col.imgix.net/wac_26578.tif?fit=fit&fm=jpg&h=1800&w=1800",
+    "secondCaption": "同一件艺术家书籍的另一张馆藏照片。",
+    "observation": "这本书由纸、平版印刷与线构成。孔洞、纸页的边缘和穿过纸页的线使前后页发生实际联系。阅读时，翻动一页就会改变能看见的形状与颜色；这些关系不需要依靠文字指令建立。",
+    "citation": "Munari, Bruno. Libro Illeggibile N.Y. 1. 1967. Offset lithograph on paper, string. Rosemary Furtak Collection, Walker Art Center Library, LIB2000.252."
+  },
+  "perec": {
+    "title": "An Attempt at Exhausting a Place in Paris",
+    "date": "1974 年观察；英译本 2010",
+    "credit": "Georges Perec；译者 Marc Lowenthal；Wakefield Press 出版物封面",
+    "url": "https://wakefieldpress.com/products/an-attempt-at-exhausting-a-place-in-paris",
+    "image": "https://wakefieldpress.com/cdn/shop/files/Georges-Perec-Attempt-at-Exhausting3.jpg?v=1682536379&width=1946",
+    "observation": "据出版社介绍，Perec 连续三天从不同咖啡馆的窗口观察广场，记录过路者、公交车、驾校车辆、鸽群、教堂的婚礼和葬礼。这些不同尺度的事件在记录中并列；值得注意的是重复和时间间隔，而不只是具有情节的事件。这里展示的是英译本封面，不是原始手稿。",
+    "citation": "Perec, Georges. An Attempt at Exhausting a Place in Paris. Translated by Marc Lowenthal. Wakefield Press, 2010."
+  }
+};
