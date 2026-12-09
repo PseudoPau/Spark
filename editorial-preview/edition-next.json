@@ -1,0 +1,194 @@
+{
+  "edition": "Editorial 15 / review",
+  "items": [
+    {
+      "id": "three-hours",
+      "type": "规则",
+      "title": "四周，三小时",
+      "body": "探索阶段不超过四周。每个变体生成后，最多再花三小时调整。",
+      "detail": "这条规定原本是为了让不同完成度的方案可以比较。它是一条实验计划中的约束，不是已经验证过的有效方法。",
+      "source": "Graybox 第六篇：原有实验计划",
+      "url": "reader.html#chapter-06",
+      "status": "编辑整理"
+    },
+    {
+      "id": "completeness",
+      "type": "笔记",
+      "title": "关于方案的完成度",
+      "body": "两把椅子，一把的特点在造型，另一把的特点在坐下去时靠背的变化。如果都只给三个小时，第二把椅子的特点可能还没有机会被认识。",
+      "detail": "之前的实验计划限制每个变体的调整时间，是为了避免把制作水平误认为方案的价值。\n\n但不同方案需要不同的表达手段。比较轮廓可能只需要一张草图，验证靠背的变化却需要一个可以承重的模型。等时制作并不等于等量信息。\n\nAI 可以很快给出一张精致的效果图。结构、舒适度和制造成本仍然需要各自的证据。下一轮比较之前，或许应该先确定需要知道什么，再决定做什么。",
+      "source": "原实验规则与 Spark 编辑讨论",
+      "url": "reader.html#chapter-06",
+      "status": "待审笔记"
+    },
+    {
+      "id": "tool-habit",
+      "type": "片段",
+      "title": "熟练",
+      "body": "熟悉建模软件的人，画草图时已经知道后面怎么建模。有些想法还没画出来，就因为不知道该怎么做而被放弃了。",
+      "detail": "这并不意味着不熟练一定更有创造力。值得比较的是，不同工具使用者在开始制作之前放弃了哪些想法。",
+      "source": "Graybox 第一篇与创作讨论",
+      "url": "reader.html#chapter-01",
+      "status": "编辑提议"
+    },
+    {
+      "id": "ai-start",
+      "type": "片段",
+      "title": "开始做东西",
+      "body": "AI 可以降低开始设计和学习工具的困难。至于一个东西是否合适，仍然需要判断。有时先做出来，才能知道要判断什么。",
+      "source": "Create Junior 复盘与 Spark 001",
+      "url": "reader.html#spark-001",
+      "status": "编辑提议"
+    },
+    {
+      "id": "map",
+      "type": "图纸",
+      "title": "事件坐标图",
+      "body": "把家、航班、毕业和公共事件放进同一张图。如果改变距离的定义，这些事情还会以同样的方式排列吗？",
+      "image": "../exports/graybox/assets/event-coordinate-map.png",
+      "alt": "作者原作事件坐标图",
+      "source": "Graybox 第四篇所附原图",
+      "url": "reader.html#chapter-04",
+      "status": "原图与编辑提问"
+    },
+    {
+      "id": "birthday",
+      "type": "设想",
+      "title": "生日歌模型",
+      "body": "一座会唱生日歌的建筑模型。想看看它被放进毕业设计展时是什么样子。",
+      "detail": "目前只是一个物件设想。没有做出来，也没有观众反馈。",
+      "source": "Graybox 第七篇原有设想",
+      "url": "reader.html#chapter-07",
+      "status": "未制作"
+    },
+    {
+      "id": "camera",
+      "type": "笔记",
+      "title": "看照片挑餐厅",
+      "body": "照片里最好看的座位，到了现场未必最想坐。但即使很少有人坐，只要照片能吸引顾客，这个座位就可能有经营价值。",
+      "detail": "假设靠窗座位下午太晒，却在其他时间很适合拍照。照片能够选择时间，顾客却需要经历一段连续的时间。\n\n同一套空间在服务两类人：已经来到餐厅的人，以及还在屏幕上挑选餐厅的人。\n\n如果要继续讨论，可以找一家真实的店，对照照片、一天中的光照、客人实际坐的位置和到访原因。这里还没有做过这项观察。",
+      "source": "Graybox 第二篇的观看问题；编辑思想实验",
+      "url": "reader.html#chapter-02",
+      "status": "待审笔记 / 假设"
+    },
+    {
+      "id": "archive",
+      "type": "片段",
+      "title": "没做完的方案",
+      "body": "保存一个被放弃的方案时，可以记下为什么放弃它。如果原因只是当时的材料太贵，几年后或许还值得再看一次。",
+      "source": "Graybox 第六篇与编辑讨论",
+      "url": "reader.html#chapter-06",
+      "status": "编辑提议"
+    },
+    {
+      "id": "scale",
+      "type": "片段",
+      "title": "缩放",
+      "body": "从房间缩小到城市，门把手不再重要，街道开始重要。如果缩放时也改变事物之间的关系，而不只是它们的大小呢？",
+      "source": "Graybox 多尺度探索；编辑提议",
+      "url": "reader.html#chapter-04",
+      "status": "开放问题"
+    },
+    {
+      "id": "interface",
+      "type": "片段",
+      "title": "最近使用",
+      "body": "软件把最近使用的功能放在容易找到的位置。如果一个人因为不熟悉某项功能而很少使用它，这种排序也可能让他更难遇到它。",
+      "source": "Spark 编辑推演；未做用户验证",
+      "status": "待验证"
+    },
+    {
+      "id": "review",
+      "type": "片段",
+      "title": "十条修改意见",
+      "body": "让 AI 提十条修改意见，再让另一个 AI 逐条执行。每个局部都可能得到改善，整件作品却不一定变得更有趣。",
+      "detail": "一种可检验的做法：保留修改前后的版本，先让读者不看修改清单，分别体验两个版本，再讨论他们记住了什么。",
+      "source": "本轮 Spark 多版本编辑过程引出的假说",
+      "status": "编辑提议"
+    },
+    {
+      "id": "warburg",
+      "type": "外部材料",
+      "title": "一面可以重新排列的图板",
+      "body": "阿比·瓦尔堡的《记忆女神图集》通过并置图像组织研究，项目未完成。可以看看图板上哪些联系不需要文字说明，哪些又离不开历史背景。",
+      "detail": "这里不复制图板图像。点击出处可以查看 Cornell 与 Warburg Institute 提供的资料。",
+      "source": "Warburg Institute. “Bilderatlas Mnemosyne.” Accessed December 9, 2026.",
+      "url": "https://warburg.sas.ac.uk/library-collections/warburg-institute-archive/bilderatlas-mnemosyne",
+      "extra": "https://warburg.library.cornell.edu/panels/",
+      "status": "外部事实与编辑提问"
+    },
+    {
+      "id": "engelhart",
+      "type": "外部材料",
+      "title": "1968 年的一次演示",
+      "body": "1968 年 12 月 9 日，Douglas Engelbart 展示了鼠标、超文本与屏幕协作等能力。可以反过来看这场演示：它提出的是怎样的工作方式，而不只是展示了哪些设备？",
+      "source": "Doug Engelbart Institute. “Firsts: The Demo.” Accessed December 9, 2026.",
+      "url": "https://dougengelbart.org/content/view/209/",
+      "status": "外部事实与编辑提问"
+    },
+    {
+      "id": "eveneedle",
+      "type": "作品",
+      "title": "Eveneedle",
+      "body": "进入现有交互作品。",
+      "image": "./eveneedle-preview.png",
+      "alt": "Eveneedle 现有页面截图",
+      "source": "仓库内现有作品截图及正式链接",
+      "url": "https://pseudopau.github.io/Eveneedle/",
+      "status": "现有作品"
+    },
+    {
+      "id": "graybox",
+      "type": "文集",
+      "title": "Graybox",
+      "body": "关于观看、替身、表征与造世界。八篇文章。",
+      "source": "Spark Graybox 文集",
+      "url": "reader.html#contents",
+      "status": "现行文集"
+    }
+  ],
+  "pairs": [
+    {
+      "a": "three-hours",
+      "b": "ai-start",
+      "title": "什么时候应该开始比较方案？",
+      "body": "制作时间相同，不代表我们获得的信息相同。先确定每个方案需要回答的问题，再决定做什么。",
+      "next": "completeness"
+    },
+    {
+      "a": "map",
+      "b": "scale",
+      "title": "距离的定义",
+      "body": "如果重要性随尺度变化，同一批事件可以构成不同的地图。先从改变距离的定义开始。",
+      "next": "map"
+    },
+    {
+      "a": "warburg",
+      "b": "archive",
+      "title": "档案的下一次排列",
+      "body": "保存失败的理由，可能使一件旧材料在新的条件下重新进入工作。试试把旧方案按放弃原因而不是日期排列。",
+      "next": "archive"
+    },
+    {
+      "a": "birthday",
+      "b": "review",
+      "title": "先不要修改",
+      "body": "有些作品的特点只有在体验之后才能辨认。先做出最简单的发声模型，再判断哪些地方需要改变。",
+      "next": "birthday"
+    },
+    {
+      "a": "engelhart",
+      "b": "interface",
+      "title": "熟悉的工具与陌生的工作方式",
+      "body": "把工具按使用频率排列，可能很方便；但想学习新的工作方式时，或许需要一个主动暴露陌生能力的入口。",
+      "next": "interface"
+    },
+    {
+      "a": "camera",
+      "b": "completeness",
+      "title": "照片能说明什么？",
+      "body": "一张图能够表现空间的某些方面，却不能替代对持续使用的观察。评审时可以明确哪些判断有图像支持，哪些没有。",
+      "next": "camera"
+    }
+  ]
+}
