@@ -107,12 +107,13 @@ function setMode(v) {
 }
 
 // ---- Fragments & excerpts ----
+const entryLabel = d => d.status === "archived" ? "已归档" : d.review === "candidate" ? "编辑候选" : originLabel[d.origin];
 const filtered = () =>
   sparks
     .map((d, i) => ({ d, i }))
     .filter(
       ({ d }) =>
-        (sparkOrigin === "all" || d.origin === sparkOrigin) &&
+        d.status === "published" && (sparkOrigin === "all" || d.origin === sparkOrigin) &&
         [d.title, d.body, d.source]
           .join(" ")
           .toLocaleLowerCase()
@@ -122,7 +123,7 @@ function sparkRow(d, i) {
   const el = document.createElement("article");
   el.className = "spark-row";
   const meta = document.createElement("small");
-  meta.textContent = d.id.toUpperCase() + " / " + originLabel[d.origin];
+  meta.textContent = d.id.toUpperCase() + " / " + entryLabel(d);
   const heading = document.createElement("h3");
   heading.textContent = d.title;
   const body = document.createElement("p");
@@ -147,17 +148,18 @@ function renderSparks() {
 }
 function openSpark(i) {
   if (i < 0 || i >= sparks.length) return;
-  sparkOpen = i;
   const d = sparks[i];
-  $("spark-detail-meta").textContent = d.id.toUpperCase() + " / " + originLabel[d.origin];
+  if (location.hash !== "#" + d.id) { location.hash = d.id; return; }
+  sparkOpen = i;
+  $("spark-detail-meta").textContent = d.id.toUpperCase() + " / " + entryLabel(d);
   $("spark-detail-title").textContent = d.title;
   $("spark-detail-body").textContent = d.body;
-  $("spark-detail-source").textContent = "已记录来源：" + d.source;
-  $("spark-detail-read").hidden = d.origin !== "quote";
+  $("spark-detail-source").textContent = "来源：" + d.source + (d.archiveReason ? " · " + d.archiveReason : d.review === "candidate" ? " · AI 协作编辑提议，尚未定稿。" : "");
+  $("spark-detail-read").hidden = !d.chapter;
   $("sparks-browse").hidden = true;
   $("spark-detail").hidden = false;
   $("sparks-back").hidden = false;
-  history.replaceState(null, "", "#" + d.id);
+  document.title = d.title + " — Spark";
   $("sparks").scrollIntoView({ block: "start" });
 }
 function closeSpark() {
@@ -167,9 +169,9 @@ function closeSpark() {
   $("sparks-back").hidden = true;
 }
 function nextSparkMoment() {
-  if (!sparks.length) return;
+  if (!sparks.some(d => d.status === "published")) return;
   if (!sparkMomentBag.length) {
-    sparkMomentBag = sparks.map((_, i) => i);
+    sparkMomentBag = sparks.flatMap((d, i) => d.status === "published" ? [i] : []);
     for (let i = sparkMomentBag.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [sparkMomentBag[i], sparkMomentBag[j]] = [sparkMomentBag[j], sparkMomentBag[i]];
@@ -177,7 +179,7 @@ function nextSparkMoment() {
   }
   const i = sparkMomentBag.pop();
   const d = sparks[i];
-  $("spark-moment-no").textContent = "#" + d.id.slice(6);
+  $("spark-moment-no").textContent = "#" + d.id.slice(6) + (d.review === "candidate" ? " / 编辑候选" : "");
   $("spark-moment-title").textContent = d.title;
   $("spark-moment-body").textContent = d.body;
   // pick a different entry motion each time
@@ -195,7 +197,7 @@ function nextSparkMoment() {
 function scheduleSparkMoment() {
   clearTimeout(sparkMomentTimer);
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  sparkMomentTimer = setTimeout(nextSparkMoment, 8000);
+  // Reading remains stable until the reader requests another fragment.
 }
 
 // ---- Reader ----
@@ -407,6 +409,10 @@ function showPreface() {
 
 // ---- View switching ----
 function showPanel(view) {
+  $("play-panel").hidden = view !== "play";
+  $("note-panel").hidden = view !== "note";
+  if (view === "play") $("play-dock").append($("machine"));
+  else if (view === "home") $("machine-dock").append($("machine"));
   $("home").hidden = view !== "home";
   $("issues").hidden = view !== "issues";
   $("sparks").hidden = view !== "sparks";
@@ -415,6 +421,8 @@ function showPanel(view) {
   readingOpen = false;
 }
 function showReadingView() {
+  $("play-panel").hidden = true;
+  $("note-panel").hidden = true;
   $("home").hidden = true;
   $("issues").hidden = true;
   $("sparks").hidden = true;
@@ -426,6 +434,8 @@ function captureReturn() {
   returnScroll = window.scrollY;
   if (!$("issues").hidden) returnView = "issues";
   else if (!$("sparks").hidden) returnView = "sparks";
+  else if (!$("play-panel").hidden) returnView = "play";
+  else if (!$("note-panel").hidden) returnView = "note";
   else returnView = "home";
 }
 
@@ -447,7 +457,7 @@ function back() {
   if (returnView === "sparks") closeSpark();
   showPanel(returnView);
   const hash =
-    returnView === "issues" ? "#contents" : returnView === "sparks" ? "#sparks" : "#home";
+    returnView === "issues" ? "#contents" : returnView === "sparks" ? "#sparks" : returnView === "play" ? "#play" : returnView === "note" ? "#note-completeness" : "#home";
   history.replaceState(null, "", hash);
   requestAnimationFrame(() => window.scrollTo(0, returnScroll));
 }
@@ -488,13 +498,17 @@ function route() {
   let view;
   if (["#home", ""].includes(h)) view = "home";
   else if (["#contents", "#issue"].includes(h)) view = "issues";
-  else if (["#sparks", "#spark-machine"].includes(h)) view = "sparks";
-  else if (["#featured", "#artifact", "#archive", "#colophon", "#method"].includes(h)) {
+  else if (["#sparks", "#archive"].includes(h)) view = "sparks";
+  else if (["#play", "#spark-machine", "#featured"].includes(h)) view = "play";
+  else if (h === "#note-completeness") view = "note";
+  else if (["#artifact", "#colophon", "#method"].includes(h)) {
     history.replaceState(null, "", "#home");
     view = "home";
   } else view = "home";
   document.title = "Spark — Notes, essays & other accidents";
   showPanel(view);
+  if (view === "note") document.title = "关于方案的完成度 — Spark";
+  if (view === "play") document.title = "素材关联 — Spark";
   if (view === "sparks") closeSpark();
   if (view !== "sparks") window.scrollTo(0, 0);
 }
@@ -575,9 +589,7 @@ $("spark-random").onclick = () => {
   if (pool.length) openSpark(pool[Math.floor(Math.random() * pool.length)].i);
 };
 $("sparks-back").onclick = () => {
-  closeSpark();
-  history.replaceState(null, "", "#sparks");
-  $("spark-list").scrollIntoView({ block: "start" });
+  location.hash = "sparks";
 };
 $("spark-detail-read").onclick = () => {
   const d = sparks[sparkOpen];
@@ -655,7 +667,7 @@ async function init() {
       const sdata = await sr.json();
       if (sdata.schema !== "spark-fragments-v1" || !Array.isArray(sdata.items))
         throw new Error("Invalid Spark fragments");
-      sparks = sdata.items.filter((d) => d.status === "published");
+      sparks = sdata.items.filter((d) => ["published", "archived"].includes(d.status));
     } catch (e) {
       sparks = [];
       console.warn("Fragments unavailable:", e);
@@ -675,4 +687,31 @@ async function init() {
       "。请在仓库根目录启动静态 HTTP 服务，再打开 editorial-preview/。";
   }
 }
+
+const pairs = [
+  {a:"每个变体最多调整三小时。",aLink:"#chapter-06",b:"AI 应该降低开始制作的困难。",bLink:"#spark-001",title:"怎样才算公平地比较方案？",body:"同样的制作时间不一定让不同想法得到同样充分的表达。有些问题用一张图就够了，有些必须做出可操作的模型。可以试着先确定要回答的问题，再决定制作时间。",follow:"#note-completeness"},
+  {a:"缩放时，事物的重要程度也在变。",aLink:"#spark-013",b:"一张以个人为原点的事件坐标图。",bLink:"#chapter-04",title:"如果距离不再只是地理距离？",body:"同一组事件可以按空间、时间或个人重要程度重新排列。值得尝试用原始事件材料制作一个能切换距离定义的图。这个实验尚未完成。",follow:"#chapter-04"},
+  {a:"一些缺点可能是作品的特点。",aLink:"#spark-012",b:"保存废案时，也留下它可能成功的理由。",bLink:"#spark-017",title:"修改之前，应该保存什么？",body:"如果每轮修改只记录解决了哪些问题，就很难判断失去了什么。可以在两个版本之间比较哪些特征被有意保留，哪些只是随着修复一起消失。",follow:"#spark-012"}
+];
+let pairIndex=0, pairOpen=false;
+function paintPair() {
+  const p=pairs[pairIndex];
+  $("pair-number").textContent=pad(pairIndex+1)+" / "+pad(pairs.length);
+  $("pair-a").textContent=p.a; $("pair-b").textContent=p.b;
+  $("pair-a-link").href=p.aLink; $("pair-b-link").href=p.bLink;
+  $("pair-title").textContent=p.title; $("pair-body").textContent=p.body; $("pair-follow").href=p.follow;
+  $("pair-result").hidden=!pairOpen;
+  $("pair-connect").setAttribute("aria-expanded",String(pairOpen));
+  $("pair-reveal").textContent=pairOpen?"收起关联 ↑":"让它们相遇 ↗";
+  $("collision-stage").classList.toggle("joined",pairOpen);
+}
+function togglePair(){pairOpen=!pairOpen;paintPair()}
+$("pair-next").onclick=()=>{pairIndex=(pairIndex+1)%pairs.length;pairOpen=false;paintPair()};
+$("pair-connect").onclick=togglePair;
+$("pair-reveal").onclick=togglePair;
+$("note-back").onclick=e=>{e.preventDefault();if(noteReturn==="play")location.hash="play";else if(noteReturn==="sparks")location.hash="sparks";else location.hash="home"};
+let noteReturn="home";
+document.addEventListener("click", e=>{const a=e.target.closest("a[href='#note-completeness']");if(a)noteReturn=!$("play-panel").hidden?"play":!$("sparks").hidden?"sparks":"home"});
+paintPair();
+
 init();
