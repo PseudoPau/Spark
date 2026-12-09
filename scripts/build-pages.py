@@ -56,9 +56,13 @@ def build(output):
         if not isinstance(key, str) or not key.startswith("spark-") or key in seen:
             raise ValueError("Invalid or duplicate fragment ID")
         seen.add(key)
-        if item.get("status") != "published":
+        if item.get("status") not in ("published", "archived"):
             raise ValueError("Unpublished fragment in public source")
-        if item.get("origin") not in ("editorial", "proposal", "quote") or item.get("chapter") not in expected:
+        if item["status"] == "archived" and not item.get("archiveReason"):
+            raise ValueError("Archived fragment requires a reason")
+        if item.get("origin") not in ("editorial", "proposal", "quote"):
+            raise ValueError("Unknown fragment origin")
+        if item.get("chapter") not in expected and not (item.get("origin") == "proposal" and item.get("chapter") is None and item.get("review") == "candidate"):
             raise ValueError("Untraceable fragment")
         if any(not isinstance(item.get(k), str) or not item[k].strip() for k in ("type", "title", "body", "source", "question")):
             raise ValueError("Incomplete fragment")
