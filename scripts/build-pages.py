@@ -10,7 +10,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPORT = ROOT / "exports" / "graybox"
-PUBLICATION = ("index.html", "reader.html", "edition-next.json", "sparks.json", "publication.css", "publication.js", "reading-diagrams.js", "eveneedle-preview.png")
+PUBLICATION = ("optical-edition.css", "optical-edition.js", "optical-content.js", "index.html", "reader.html", "edition-next.json", "sparks.json", "publication.css", "publication.js", "reading-diagrams.js", "eveneedle-preview.png")
 PUBLIC = ("content.json", "writings/00-preface.md", "assets/event-coordinate-map.png")
 
 class VisibleText(HTMLParser):
