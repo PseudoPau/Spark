@@ -1,6 +1,16 @@
 # Spark / Design notes
 
-## Current edition — Editorial 13 / Clear blocks, one destination / 2026-12-09
+## Current edition — Editorial 14 / Read and discover / 2026-12-09
+
+Source: the author asks whether the page is too long and monotonous, what Spark should foreground, which functions it has and how readers enter them; explicitly requires removal of the entire “来源与制作” module. This supersedes Editorial 13’s consolidated source/process visitor block.
+
+Keep the author-selected first-prototype huge wordmark, full-width text lens, asymmetric article directory and current manuscripts. Treat writing as the publication’s main content, with short Sparks, editorial connections and actual works as alternate ways into and beyond the writing. Replace the linear accumulation of every module with one content area: Articles / Sparks / Connections / Work. Default to the original asymmetric contents; named top navigation and persistent local selectors reach every view. Each view retains its existing content and real interactions. Deep links, keyboard navigation, history and reading return retain their roles and state.
+
+Remove the source/process module and its method disclosure entirely, along with their obsolete styles. Remove the separate oversized quotation interlude; the current verbatim passage remains Spark 010. Keep precise article/figure citations and all repository archives. Retired process hashes return home. No new imagery, effects, dependencies or external-repository changes are introduced.
+
+[Current hierarchy and entry map](docs/OPTICAL-ARCHITECTURE.md) and [actual evidence](docs/evidence/editorial-14/README.md) record the implementation and its limits. This is a UI delivery, not a claim of author aesthetic acceptance.
+
+## Editorial 13 / Clear blocks, one destination / 2026-12-09 (previous edition)
 
 Source: the author supplies `https://pseudopau.github.io/Eveneedle/` for the work shown beside the original coordinate figure, and asks to strengthen visuals, clarify blocks and reduce repetition within the existing UI hierarchy. Preserve the selected first-prototype wordmark, full-width lens, asymmetric contents and current text.
 

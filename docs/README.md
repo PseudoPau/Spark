@@ -3,6 +3,7 @@
 - [当前设计与历史依据](../DESIGN-NOTES.md)
 - [图像、交互图和来源清单](FIGURE-SOURCES.md)
 - [交互框架与资产盘点](OPTICAL-ARCHITECTURE.md)
+- [Editorial 14 页面收敛与内容入口](evidence/editorial-14/README.md)
 - [Editorial 13 分块、入口与重复清理](evidence/editorial-13/README.md)
 - [Editorial 12 新版文本核对](evidence/editorial-12/README.md)
 - [Editorial 11 实际验证与录屏](evidence/editorial-11/README.md)

@@ -336,35 +336,85 @@ function route() {
   }
   home();
   const h = location.hash;
-  if (h === "#colophon") $("archive").scrollIntoView({ block: "start" });
-  if (h === "#method") document.querySelector(".method-disclosure").open = true;
-  if (h === "#making") $("explore").scrollIntoView({ block: "start" });
-  if ((h === "#home" || !h) && !restoreHomePosition) window.scrollTo(0, 0);
+  if (["#archive", "#colophon", "#method"].includes(h)) {
+    // Retired process routes return home; no hidden source/process module survives.
+    history.replaceState(null, "", "#home");
+    showPanel("issue", false);
+    window.scrollTo(0, 0);
+    return;
+  }
+  if ((h === "#home" || !h) && !restoreHomePosition) {
+    showPanel("issue", false);
+    window.scrollTo(0, 0);
+  }
   restoreHomePosition = false;
-  if (h === "#sparks") {
-    openArchive(true);
-    $("spark-archive").scrollIntoView({ block: "start" });
-  } else if (h === "#contents") {
-    $("contents").scrollIntoView({ block: "start" });
-  } else if (
-    [
-      "#explore",
-      "#artifact",
-      "#issue",
-      "#archive",
-      "#featured",
-      "#spark-machine",
-      "#method",
-    ].includes(h)
-  ) {
-    $(h.slice(1)).scrollIntoView({ block: "start" });
+  const destinations = {
+    "#contents": "issue",
+    "#issue": "issue",
+    "#spark-machine": "spark-machine",
+    "#sparks": "spark-machine",
+    "#featured": "featured",
+    "#artifact": "artifact",
+  };
+  if (destinations[h]) {
+    showPanel(destinations[h]);
+    if (h === "#sparks") {
+      openArchive(true);
+      $("spark-archive").scrollIntoView({ block: "start" });
+    }
+  } else if (["#explore", "#making"].includes(h)) {
+    $("explore").scrollIntoView({ block: "start" });
   } else if (h.startsWith("#spark-")) {
     const j = sparks.findIndex((d) => "#" + d.id === h);
     if (j >= 0) {
+      showPanel("spark-machine");
       showSpark(j, true);
-      $("spark-zone").scrollIntoView({ block: "start" });
     }
   }
+}
+const panelIds = ["issue", "spark-machine", "featured", "artifact"];
+function showPanel(id, scroll = true) {
+  for (const panelId of panelIds) {
+    const active = panelId === id;
+    $(panelId).hidden = !active;
+    const tab = $("tab-" + panelId);
+    tab.setAttribute("aria-selected", String(active));
+    tab.tabIndex = active ? 0 : -1;
+  }
+  $("browse").dataset.panel = id;
+  if (scroll) $("browse").scrollIntoView({ block: "start" });
+}
+for (const tab of document.querySelectorAll(".browse-tabs [role=tab]")) {
+  tab.addEventListener("click", (e) => {
+    // Same-hash activation still selects and scrolls the panel.
+    if (location.hash === tab.hash) {
+      e.preventDefault();
+      showPanel(tab.getAttribute("aria-controls"));
+    }
+  });
+  tab.addEventListener("keydown", (e) => {
+    if (e.key === " ") {
+      e.preventDefault();
+      tab.click();
+      return;
+    }
+    const tabs = [...document.querySelectorAll(".browse-tabs [role=tab]")];
+    const current = tabs.indexOf(tab);
+    const next =
+      e.key === "Home"
+        ? 0
+        : e.key === "End"
+          ? tabs.length - 1
+          : e.key === "ArrowRight"
+            ? (current + 1) % tabs.length
+            : e.key === "ArrowLeft"
+              ? (current - 1 + tabs.length) % tabs.length
+              : null;
+    if (next === null) return;
+    e.preventDefault();
+    tabs[next].focus();
+    tabs[next].click();
+  });
 }
 function setMode(v) {
   mode = v;
@@ -389,8 +439,8 @@ $("read-next").onclick = () =>
 $("compose").onclick = () => setMode(mode === "spread" ? "index" : "spread");
 function showIndex(e) {
   if (e) e.preventDefault();
-  setMode("index");
-  location.hash = "contents";
+  if (location.hash === "#contents") showPanel("issue");
+  else location.hash = "contents";
 }
 $("index").onclick = showIndex;
 $("reading-index").onclick = showIndex;
@@ -611,12 +661,6 @@ async function initSparks() {
       throw Error("Invalid Spark fragments");
     sparks = data.items.filter((d) => d.status === "published");
     if (!sparks.length) throw Error("No published fragments");
-    const quote = sparks.find(
-      (item) => item.id === "spark-010" && item.origin === "quote",
-    );
-    if (!quote) throw Error("Missing current publication quote");
-    $("publication-quote").textContent = quote.body;
-
     for (const type of [...new Set(sparks.map((d) => d.type))].sort()) {
       const o = document.createElement("option");
       o.value = type;
@@ -694,7 +738,6 @@ async function init() {
     });
     $("status").hidden = true;
     $("home").hidden = false;
-    $("index").disabled = false;
     select(0);
     setMode("spread");
     await loadPreface();
