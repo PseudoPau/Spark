@@ -564,7 +564,7 @@ function renderTeasers() {
     title.textContent = chapters[index].title;
     const question = document.createElement("p");
     question.textContent = chapters[index].question;
-    el.append(small);
+    el.append(small, title, question);
     if (index === 3) {
       const link = document.createElement("a");
       link.className = "project-preview";
@@ -584,7 +584,6 @@ function renderTeasers() {
       link.append(img, caption);
       el.append(link);
     }
-    el.append(title, question);
     const open = document.createElement("button");
     open.textContent = "读这篇 ↗";
     open.onclick = () => openChapter(index);
