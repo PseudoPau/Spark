@@ -157,7 +157,11 @@ try {
   await page
     .locator(".interlude")
     .screenshot({ path: path.join(evidence, "current-quote.png") });
-  await page.locator("#artifact").scrollIntoViewIfNeeded();
+  await page.goto(base + "#artifact");
+  await page.waitForFunction(() => {
+    const top = document.getElementById("artifact").getBoundingClientRect().top;
+    return top >= 0 && top < 80;
+  });
   await page.waitForFunction(
     () =>
       document.querySelector("#artifact img").complete &&

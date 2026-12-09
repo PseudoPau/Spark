@@ -349,6 +349,7 @@ function route() {
   } else if (
     [
       "#explore",
+      "#artifact",
       "#issue",
       "#archive",
       "#featured",
