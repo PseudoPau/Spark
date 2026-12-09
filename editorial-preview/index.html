@@ -63,12 +63,44 @@
           </section>
           <section id="explore" class="explore" aria-labelledby="explore-title">
             <div class="section-head">
-              <span id="explore-title">01 / EXPLORE · 透过材料看想法</span
-              ><span>DRAG · TURN · RECOMPOSE</span>
+              <span id="explore-title">01 / 探索 · 从一个想法开始</span
+              ><span>选择 Spark → 观察材料 → 阅读文章</span>
             </div>
             <div class="optical-desk">
               <div class="desk-surface">
-                <div class="stage" id="stage" aria-label="透镜与可重组素材">
+                <div class="desk-heading">
+                  <span class="eyebrow">观察 / 此条 Spark 的关联文章</span>
+                  <h2 id="headline"></h2>
+                  <p
+                    id="question-line"
+                    class="question-line"
+                    aria-live="polite"
+                  ></p>
+                </div>
+                <div
+                  class="material-tabs"
+                  role="group"
+                  aria-label="选择观察材料"
+                >
+                  <span>材料库</span>
+                  <button data-pick="map" aria-pressed="false">
+                    01 坐标原图
+                  </button>
+                  <button data-pick="chair" aria-pressed="false">
+                    02 椅子示意
+                  </button>
+                  <button data-pick="frame" aria-pressed="false">
+                    03 空间线稿
+                  </button>
+                  <button data-pick="quote" aria-pressed="false">
+                    04 作者摘录
+                  </button>
+                </div>
+                <div
+                  class="stage"
+                  id="stage"
+                  aria-label="材料观察台：拖动透镜看原色，拖动材料调整位置"
+                >
                   <div class="desk-grid" aria-hidden="true"></div>
                   <svg
                     class="desk-relations"
@@ -81,9 +113,6 @@
                   </svg>
                   <div class="desk-world" id="desk-world">
                     <div class="number" id="fig"></div>
-                    <div class="headline" aria-hidden="true">
-                      <span id="headline"></span>
-                    </div>
                     <button
                       class="desk-object object-map"
                       data-material="map"
@@ -148,19 +177,18 @@
                   </div>
                   <div class="under" aria-hidden="true">
                     <div class="lens-world" id="lens-world"></div>
-                    <div class="alt" id="alt"></div>
                   </div>
                   <button
                     class="lens"
                     id="lens"
-                    aria-label="拖动透镜揭示文章问题；方向键移动，回车复位"
+                    aria-label="拖动透镜查看同位置材料的原色；方向键移动，回车复位"
                   >
-                    <span class="lens-label">换个角度 ↗</span
+                    <span class="lens-label">拖动透镜</span
                     ><i aria-hidden="true"></i>
                   </button>
                   <div class="stage-foot">
                     <span id="lens-position">X 72 / Y 45</span
-                    ><span id="desk-state">拖动圆镜，也可以挪动图像。</span>
+                    ><span id="desk-state">透镜内显示原色；材料可拖动。</span>
                   </div>
                 </div>
                 <div class="desk-tools">
@@ -169,18 +197,27 @@
                     ><span id="count"></span
                     ><button id="next" aria-label="下一篇">→</button>
                   </div>
-                  <button id="desk-recompose">重组 ↻</button
-                  ><button id="desk-rotate">转一转 ↗</button
+                  <button id="desk-recompose" aria-pressed="false">
+                    并置四份材料</button
+                  ><button id="desk-rotate">旋转材料 15°</button
                   ><button id="reset">复位</button
                   ><button id="read" class="primary">进入这篇文章 ↗</button>
+                </div>
+                <div class="desk-inspector">
+                  <span class="eyebrow">手边的材料</span>
+                  <h3 id="desk-focus-name">事件坐标原作</h3>
+                  <p id="desk-focus-copy">
+                    个人经历与公共历史，在同一组坐标里相遇。
+                  </p>
+                  <a id="desk-focus-source" href="#chapter-04">出处与原稿 ↗</a>
                 </div>
               </div>
               <aside class="desk-rail">
                 <div class="rail-kicker">
-                  <span>SPARK SELECTOR</span
+                  <span>选择 / SPARK</span
                   ><span id="draw-count">DRAW / 00</span>
                 </div>
-                <h2>让下一次相遇<br />发生。</h2>
+                <h2>拨动，遇见一个想法。</h2>
                 <button
                   id="spin-wheel"
                   class="spin-wheel"
@@ -235,38 +272,33 @@
                   ><span>SPIN / 转动</span>
                 </button>
                 <p class="dial-instruction">
-                  点击或拨动转盘。<br />指针停在哪里，就遇见哪一份材料。
+                  点击随机选取，或拖动圆盘。<br />10 个刻度，对应 10 条 Spark。
                 </p>
-                <div class="desk-inspector">
-                  <span class="eyebrow">手边的材料</span>
-                  <h3 id="desk-focus-name">事件坐标原作</h3>
-                  <p id="desk-focus-copy">
-                    个人经历与公共历史，在同一组坐标里相遇。
-                  </p>
-                  <a id="desk-focus-source" href="#chapter-04">出处与原稿 ↗</a>
+                <div class="selected-spark" id="spark-zone">
+                  <div class="spark-card" id="spark-card" aria-live="polite">
+                    <div class="spark-meta" id="spark-meta">LOADING / 001</div>
+                    <h2 id="spark-section-title">A new spark.</h2>
+                    <p id="spark-body">正在读取第一批灵感。</p>
+                    <div class="spark-source" id="spark-source"></div>
+                    <a id="spark-direct" href="#sparks">查看这条 Spark ↗</a>
+                  </div>
+                  <div class="spark-actions">
+                    <button id="spark-previous" disabled>← 上一条</button
+                    ><button
+                      id="spark-recompose"
+                      disabled
+                      aria-expanded="false"
+                    >
+                      提出关联问题</button
+                    ><button id="spark-next" disabled>再选一条 →</button>
+                  </div>
+                  <section id="connection" class="connection" hidden>
+                    <small>RECOMPOSE / AI 编辑提出的关联问题</small>
+                    <h3 id="connection-question"></h3>
+                    <a id="connection-link">阅读相关原稿 ↗</a>
+                  </section>
                 </div>
               </aside>
-            </div>
-            <p id="question-line" class="question-line" aria-live="polite"></p>
-            <div class="selected-spark" id="spark-zone">
-              <div class="spark-card" id="spark-card" aria-live="polite">
-                <div class="spark-meta" id="spark-meta">LOADING / 001</div>
-                <h2 id="spark-section-title">A new spark.</h2>
-                <p id="spark-body">正在读取第一批灵感。</p>
-                <div class="spark-source" id="spark-source"></div>
-                <a id="spark-direct" href="#sparks">查看这条 Spark ↗</a>
-              </div>
-              <div class="spark-actions">
-                <button id="spark-previous" disabled>← PREVIOUS</button
-                ><button id="spark-recompose" disabled aria-expanded="false">
-                  ↻ MAKE A CONNECTION</button
-                ><button id="spark-next" disabled>ANOTHER SPARK →</button>
-              </div>
-              <section id="connection" class="connection" hidden>
-                <small>RECOMPOSE / AI 编辑提出的关联问题</small>
-                <h3 id="connection-question"></h3>
-                <a id="connection-link">阅读相关原稿 ↗</a>
-              </section>
             </div>
             <p id="spark-error" role="status" hidden></p>
             <div class="explore-route">
@@ -280,7 +312,7 @@
               aria-labelledby="featured-question"
             >
               <div class="section-head">
-                <span>FOLLOW A CONNECTION / 关联台</span
+                <span>关联 / 两份材料，一个新问题</span
                 ><span id="feature-number">EDITORIAL PROPOSAL / 001</span>
               </div>
               <div class="feature-layout">

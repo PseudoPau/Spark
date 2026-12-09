@@ -6,9 +6,9 @@
 
 [阅读 Spark](https://pseudopau.github.io/Spark/editorial-preview/) · [Graybox 文集](https://pseudopau.github.io/Spark/editorial-preview/#contents) · [短内容档案](https://pseudopau.github.io/Spark/editorial-preview/#sparks) · [图像与来源](docs/FIGURE-SOURCES.md)
 
-当前版本 **Editorial 09 — Optical playground**：**探索 / 阅读 / 来源**。首页让透镜、转盘、原作图、文字与示意共享一张可重组的桌面；十个转盘扇区对应十条已发表 Sparks，选中材料后联动文章与构图。可以拖动、旋转、重组，或直接进入安静的八篇正文。引用与编辑示意仍明确区分。
+当前版本 **Editorial 10 — Clear observation**：**探索 / 阅读 / 来源**。左侧观察材料，右侧转盘及选中的 Spark；标题和问题固定在画布外。默认单件观察，四个具名按钮切换素材，明确选择并置、旋转或复位。透镜显露同位置原色；选择、操作与阅读各有固定位置。去除默认叠压、斜卡和大色块，保留内容相关交互与统一正文。
 
-[交互框架与素材盘点](docs/OPTICAL-ARCHITECTURE.md) · [实际检查与交互录屏](docs/evidence/editorial-09/README.md)
+[交互框架与素材来源](docs/OPTICAL-ARCHITECTURE.md) · [实际检查与交互录屏](docs/evidence/editorial-10/README.md)
 
 ## 阅读与编辑
 
@@ -57,7 +57,7 @@ PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs \
 CHROME_PATH=/absolute/path/to/chrome node tests/publication-browser.mjs
 ```
 
-浏览器检查覆盖真实拨盘、素材拖动/旋转、共享透镜位置、重组、触控模拟、正常运动的提交时机及录屏；继续检查八篇正文、原作图注、序言、段落直达、键盘/历史/返回、320/390/768px 与 reduced motion。[本次检查记录](docs/evidence/editorial-09/README.md) 区分技术验证与作者审美判断。
+浏览器检查覆盖真实拨盘、素材拖动/旋转、共享透镜位置、重组、触控模拟、正常运动的提交时机及录屏；继续检查八篇正文、原作图注、序言、段落直达、键盘/历史/返回、320/390/768px 与 reduced motion。[本次检查记录](docs/evidence/editorial-10/README.md) 区分技术验证与作者审美判断。
 
 ## 发布与关联档案
 
