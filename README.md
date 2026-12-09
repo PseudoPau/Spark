@@ -6,9 +6,9 @@
 
 [阅读 Spark](https://pseudopau.github.io/Spark/editorial-preview/) · [Graybox 文集](https://pseudopau.github.io/Spark/editorial-preview/#contents) · [短内容档案](https://pseudopau.github.io/Spark/editorial-preview/#sparks) · [图像与来源](docs/FIGURE-SOURCES.md)
 
-当前版本 **Editorial 11 — Return to the first layout**：按作者明确选中的最早原型恢复**巨大字标、整幅文字透镜、不对称目录**。标题与问题重新通过圆镜发生关系；首版摘录、独立原作图与版面节奏回归。Sparks、关联与来源放在下方；统一正文、引用、三幅阅读 Diagram 与当前稿件继续使用。
+当前版本 **Editorial 12 — Current text, first layout**：保留作者选中的**巨大字标、整幅文字透镜、不对称目录**，文字统一使用 2026-12-07 修订稿。正文保持新版，透镜直接读取新版完整标题；首页与 Spark 010 共用新版第七篇摘录，原作图标题同步第四篇。构建时校验引语确实存在于当前原文。
 
-[首版依据与当前交互框架](docs/OPTICAL-ARCHITECTURE.md) · [实际截图、检查与交互录屏](docs/evidence/editorial-11/README.md)
+[版式与内容框架](docs/OPTICAL-ARCHITECTURE.md) · [新版文字核对与实际截图](docs/evidence/editorial-12/README.md)
 
 ## 阅读与编辑
 
@@ -57,7 +57,7 @@ PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs \
 CHROME_PATH=/absolute/path/to/chrome node tests/publication-browser.mjs
 ```
 
-浏览器检查覆盖巨大字标/整幅透镜的实际比例、不对称目录无空格、真实文字透镜拖动、拨盘、触控模拟、正常运动的提交时机及录屏；继续检查八篇正文、原作图注、序言、段落直达、键盘/历史/返回、320/390/768px 与 reduced motion。[本次检查记录](docs/evidence/editorial-11/README.md) 区分技术验证与作者审美判断。
+浏览器检查覆盖巨大字标/整幅透镜的实际比例、不对称目录无空格、真实文字透镜拖动、拨盘、触控模拟、正常运动的提交时机及录屏；继续检查八篇正文、原作图注、序言、段落直达、键盘/历史/返回、320/390/768px 与 reduced motion。[本次检查记录](docs/evidence/editorial-12/README.md) 区分技术验证与作者审美判断。
 
 ## 发布与关联档案
 

@@ -1,6 +1,14 @@
 # Spark / Design notes
 
-## Current edition — Editorial 11 / Return to the first layout / 2026-12-09
+## Current edition — Editorial 12 / Current text, first layout / 2026-12-09
+
+Source: after selecting the first-prototype layout, the author explicitly reminds that the text must be the new text. The manuscript baseline is the edited eight-essay set introduced by `8b3c088` on 2026-12-07; the article bodies were already current, but the restored home quote and abbreviated optical titles still carried older wording.
+
+Keep the Editorial 11 layout. The lens now renders every character from the current exported article title, with only line-break positions configured; questions and complete prose remain from that same export. Replace the old home/Spark 010 quote with a verbatim passage from the current seventh essay and link to that passage. The home quote reads the same public Spark record so the two cannot drift. The independent coordinate image keeps its original file, with a heading drawn from the current fourth essay. The package builder rejects a quotation absent from its current source chapter.
+
+No new manuscript is authored or rolled back. See [content alignment evidence](docs/evidence/editorial-12/README.md). The author-selected first-layout direction remains in force; the prior delivery and historical source records below are preserved.
+
+## Editorial 11 / Return to the first layout / 2026-12-09 (previous edition)
 
 Source: after rejecting the later layout, the author explicitly selected the reconstructed first prototype: “最早原型：巨大字标＋整幅透镜”. The demonstrated baseline is the repository’s first editorial page at `28c3780`. This supersedes Editorial 09/10’s desk layout and Editorial 10’s one-material observation UI as the current presentation direction.
 
