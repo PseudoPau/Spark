@@ -25,27 +25,21 @@
     />
     <link rel="stylesheet" href="../reader/typography.css" />
     <link rel="stylesheet" href="./publication.css" />
-    <link rel="stylesheet" href="./optical-desk.css" />
   </head>
   <body>
     <a class="skip" href="#main">跳到内容</a>
     <div class="shell">
       <header class="nav">
-        <a class="wordmark" href="#home" aria-label="Spark 首页">spark.</a
+        <a class="wordmark" href="#home" aria-label="Spark 首页"
+          >spark<span aria-hidden="true">.</span></a
         ><span class="tag">INDEPENDENT PUBLICATION</span>
-        <nav aria-label="主导航">
-          <a id="index" href="#contents">文章</a
-          ><a href="#spark-machine">短想法</a><a href="#featured">关联</a
-          ><a href="#artifact">作品</a>
-        </nav>
-        <button id="pause" aria-pressed="false" aria-label="暂停动态">
-          PAUSE
-        </button>
+        <nav aria-label="主导航"><a href="#contents">阅读</a></nav>
       </header>
       <main id="main">
         <p id="status" class="status" role="status">
           正在读取 Spark 的公开文集…
         </p>
+
         <div id="home" hidden>
           <section class="mast">
             <div class="sub">
@@ -58,15 +52,16 @@
               ><span>NOT QUITE FINISHED.</span>
             </div>
           </section>
+
           <section id="explore" class="explore" aria-labelledby="explore-title">
             <div class="intro">
-              <span>GRAYBOX / 8 ESSAYS</span
-              ><span id="explore-title">拖动透镜，发现文章里的问题</span>
+              <span>COVER STORY / 封面主文</span
+              ><span id="explore-title">拖动透镜，发现这篇文章的问题</span>
             </div>
             <div
               class="stage"
               id="stage"
-              aria-label="文字透镜：拖动圆镜，从文章标题中发现问题"
+              aria-label="文字透镜：拖动圆镜，从封面主文的标题中发现问题"
             >
               <div class="marks" aria-hidden="true"></div>
               <div class="number" id="fig"></div>
@@ -79,7 +74,7 @@
               <button
                 class="lens"
                 id="lens"
-                aria-label="拖动透镜查看文章问题；方向键移动，回车复位"
+                aria-label="拖动透镜查看封面主文的问题；方向键移动，回车复位"
               ></button>
               <div class="stage-foot">
                 <span id="lens-position">X 72 / Y 45</span
@@ -88,340 +83,103 @@
             </div>
             <p id="question-line" class="question-line" aria-live="polite"></p>
             <div class="tools">
-              <div>
-                <button id="prev" aria-label="上一篇">←</button>
-                <span id="count"></span>
-                <button id="next" aria-label="下一篇">→</button>
-              </div>
+              <span class="cover-label" id="cover-label">ESSAY 01 / 封面主文</span>
               <button id="reset">透镜复位</button
-              ><button class="primary" id="read">阅读这篇文章 ↗</button>
+              ><button class="primary" id="read">阅读封面主文 ↗</button>
             </div>
           </section>
-          <div id="browse" class="browse">
-            <nav
-              class="browse-tabs"
-              role="tablist"
-              aria-label="浏览 Spark 内容"
-            >
-              <a
-                id="tab-issue"
-                role="tab"
-                aria-selected="true"
-                aria-controls="issue"
-                href="#contents"
-                ><span>文章 <sup>08</sup></span
-                ><small>ESSAYS / 完整阅读</small></a
-              >
-              <a
-                id="tab-spark-machine"
-                role="tab"
-                aria-selected="false"
-                aria-controls="spark-machine"
-                tabindex="-1"
-                href="#spark-machine"
-                ><span>短想法 <sup>10</sup></span
-                ><small>SPARKS / 拨盘发现</small></a
-              >
-              <a
-                id="tab-featured"
-                role="tab"
-                aria-selected="false"
-                aria-controls="featured"
-                tabindex="-1"
-                href="#featured"
-                ><span>关联 <sup>03</sup></span
-                ><small>CONNECTIONS / 材料之间</small></a
-              >
-              <a
-                id="tab-artifact"
-                role="tab"
-                aria-selected="false"
-                aria-controls="artifact"
-                tabindex="-1"
-                href="#artifact"
-                ><span>作品 <sup>01</sup></span
-                ><small>WORK / 互动作品</small></a
-              >
-            </nav>
-            <section
-              id="issue"
-              class="publication"
-              role="tabpanel"
-              aria-labelledby="tab-issue"
-              tabindex="-1"
-            >
-              <div class="section-head" id="contents">
-                <h2 id="issue-title">
-                  GRAYBOX / <span id="pieces-total"></span> 篇文章
+
+          <section id="selected" class="selected" aria-labelledby="selected-title">
+            <div class="section-head">
+              <div>
+                <small>MORE FROM THIS ISSUE</small>
+                <h2 id="selected-title">本期选读</h2>
+              </div>
+              <a href="#contents">全部文章 ↗</a>
+            </div>
+            <div class="teasers" id="teasers"></div>
+          </section>
+
+          <section class="theme" id="theme-entry" aria-labelledby="theme-title">
+            <div class="theme-card">
+              <div>
+                <small class="kicker">GRAYBOX / 第一期 · 08 篇</small>
+                <h2 id="theme-title">
+                  关于观看、替身、<br />表征与造世界
                 </h2>
-                <button id="compose" aria-pressed="false">列表视图 ↗</button>
               </div>
-              <div id="collection" class="collection" data-view="spread"></div>
-              <p class="issue-links">
-                <a href="#preface" id="preface-link">序言与阅读索引 ↗</a
-                ><a id="preface-original" class="source-link">原始序言 ↗</a>
-              </p>
-            </section>
-            <section
-              class="artifact project-feature"
-              id="artifact"
-              role="tabpanel"
-              aria-labelledby="tab-artifact"
-              tabindex="-1"
-              hidden
-            >
-              <div class="section-head project-section-head">
-                <span>WORK / 01</span><span>从阅读，进入作品</span>
-              </div>
-              <a
-                id="project-preview"
-                class="project-preview"
-                href="https://pseudopau.github.io/Eveneedle/"
-                aria-label="打开 Eveneedle 暗场星图"
-              >
-                <img
-                  src="./eveneedle-preview.png"
-                  alt="Eveneedle 正式页面实拍：时间斜轴与按距离、方位展开的事件星场"
-                  width="1280"
-                  height="800"
-                  loading="lazy"
-                />
-                <span class="project-arrow" aria-hidden="true">↗</span>
-              </a>
-              <div class="project-copy">
-                <small>INTERACTIVE WORK / 暗场星图</small>
-                <h2 id="artifact-title">Eveneedle<span>.</span></h2>
-                <p class="project-deck">一根轴，一片星场。</p>
-                <p class="project-description">
-                  时间、距离与方位，从观察者的位置展开。
-                </p>
-                <div class="project-actions">
-                  <a
-                    id="project-open"
-                    class="project-primary"
-                    href="https://pseudopau.github.io/Eveneedle/"
-                    >进入作品 ↗</a
-                  ><a href="#chapter-04">读《投影与位置》 ↗</a>
-                </div>
-                <p class="project-caption">
-                  作品页面实拍 · 原坐标图保留于第四篇正文
-                </p>
-              </div>
-            </section>
-            <section
-              id="spark-machine"
-              class="spark-section"
-              role="tabpanel"
-              aria-labelledby="tab-spark-machine"
-              tabindex="-1"
-              hidden
-            >
-              <div class="section-head">
-                <h2 id="machine-title">SPARKS / 转动，遇见一个想法</h2>
-                <div class="machine-heading-tools">
-                  <span id="draw-count">DRAW / 00</span
-                  ><button
-                    id="all-sparks"
-                    aria-expanded="false"
-                    aria-controls="spark-archive"
-                    disabled
-                  >
-                    全部 10 条 ↗
-                  </button>
-                </div>
-              </div>
-              <div class="spark-machine">
-                <div class="machine-side">
-                  <button
-                    id="spin-wheel"
-                    class="spin-wheel"
-                    aria-label="随机抽取一条灵感"
-                    disabled
-                  >
-                    <svg viewBox="0 0 240 240" aria-hidden="true">
-                      <circle
-                        cx="120"
-                        cy="120"
-                        r="113"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1"
-                        stroke-dasharray="2 6"
-                      />
-                      <g id="wheel-rotor">
-                        <circle
-                          cx="120"
-                          cy="120"
-                          r="91"
-                          fill="#d7f746"
-                          stroke="#171717"
-                        />
-                        <g
-                          stroke="#171717"
-                          stroke-width="13"
-                          stroke-linecap="square"
-                        >
-                          <path
-                            d="M120 42V68M120 172V198M42 120H68M172 120H198M65 65L83 83M157 157L175 175M65 175L83 157M157 83L175 65"
-                          />
-                        </g>
-                        <circle
-                          cx="120"
-                          cy="120"
-                          r="38"
-                          fill="#eeede6"
-                          stroke="#171717"
-                        />
-                        <path
-                          d="M120 93V147M93 120H147M101 101L139 139M101 139L139 101"
-                          stroke="#ff4e27"
-                          stroke-width="6"
-                        />
-                      </g>
-                      <path
-                        d="M108 2H132L120 23Z"
-                        fill="#ff4e27"
-                        stroke="#171717"
-                      /></svg
-                    ><span>SPIN / 转动</span>
-                  </button>
-                  <p class="dial-instruction">
-                    点击随机选取，或拖动圆盘。<br />10 个刻度，对应 10 条
-                    Spark。
-                  </p>
-                </div>
-                <div class="selected-spark" id="spark-zone">
-                  <div class="spark-card" id="spark-card" aria-live="polite">
-                    <div class="spark-meta" id="spark-meta">LOADING / 001</div>
-                    <h2 id="spark-section-title">A new spark.</h2>
-                    <p id="spark-body">正在读取第一批灵感。</p>
-                    <div class="spark-source" id="spark-source"></div>
-                    <a id="spark-direct" href="#sparks">阅读相关原稿 ↗</a>
-                  </div>
-                  <div class="spark-actions">
-                    <button id="spark-previous" disabled>← 上一条</button
-                    ><button
-                      id="spark-recompose"
-                      disabled
-                      aria-expanded="false"
-                    >
-                      看这条的关联问题</button
-                    ><button id="spark-next" disabled>再选一条 →</button>
-                  </div>
-                  <section id="connection" class="connection" hidden>
-                    <small>RECOMPOSE / AI 编辑提出的关联问题</small>
-                    <h3 id="connection-question"></h3>
-                    <a id="connection-link">阅读相关原稿 ↗</a>
-                  </section>
-                </div>
-              </div>
-              <p id="spark-error" role="status" hidden></p>
-              <section id="spark-archive" hidden>
-                <div class="section-head">
-                  <span>ARCHIVE / ALL FRAGMENTS</span
-                  ><label
-                    >TYPE
-                    <select id="spark-filter">
-                      <option value="ALL">ALL</option>
-                    </select></label
-                  >
-                </div>
-                <div id="spark-list" class="spark-list"></div>
-              </section>
-            </section>
-            <section
-              class="featured"
-              id="featured"
-              role="tabpanel"
-              aria-labelledby="tab-featured"
-              tabindex="-1"
-              hidden
-            >
-              <div class="section-head">
-                <span>CONNECTIONS / 两份材料，一个新问题</span
-                ><span id="feature-number">EDITORIAL PROPOSAL / 001</span>
-              </div>
-              <div class="feature-layout">
-                <div class="feature-sources">
-                  <div class="material-pair">
-                    <a
-                      id="feature-a-link"
-                      class="material material-a"
-                      href="#spark-001"
-                      ><small id="feature-a-label"
-                        >MATERIAL A / CREATE JUNIOR</small
-                      >
-                      <div
-                        class="material-figure"
-                        id="feature-figure"
-                        aria-hidden="true"
-                      >
-                        <svg viewBox="0 0 300 150">
-                          <g
-                            stroke="currentColor"
-                            stroke-width="1.5"
-                            fill="none"
-                          >
-                            <path
-                              d="M88 14L201 32 197 82 84 61Z M84 61L60 132M197 82L219 143M84 61L197 82M111 18L108 67M169 27L166 76M60 132L219 143"
-                            />
-                            <ellipse cx="142" cy="72" rx="67" ry="18" />
-                            <path
-                              d="M36 111L249 39M30 108L40 114M245 35L253 43"
-                              stroke="#ff4e27"
-                            />
-                          </g>
-                        </svg>
-                      </div>
-                      <small class="figure-note"
-                        >SCHEMATIC / NOT A PROTOTYPE PHOTO</small
-                      ><strong id="feature-a-text">制作的门槛正在降低。</strong
-                      ><small>查看相关材料 ↗</small></a
-                    ><a
-                      id="feature-b-link"
-                      class="material material-b"
-                      href="#chapter-01"
-                      ><small id="feature-b-label">MATERIAL B / GRAYBOX</small
-                      ><strong id="feature-b-text">创作者也在被创造。</strong
-                      ><small id="feature-b-note"
-                        >ESSAY 01 / 阅读原稿 ↗</small
-                      ></a
-                    >
-                  </div>
-                  <p class="figure-caption">
-                    原创编辑示意 ·
-                    <a href="#chapter-01" id="feature-citation"
-                      >依据：Graybox 第一篇</a
-                    >
-                  </p>
-                </div>
-                <div class="feature-result" id="feature-result">
-                  <small>NEW QUESTION / AI-HUMAN EDITORIAL PROPOSAL</small>
-                  <h2 id="featured-question">当制作变得廉价，什么变得昂贵？</h2>
-                  <p id="feature-summary">
-                    或许真正昂贵的，正在从制作转向判断。
-                  </p>
-                  <button id="feature-follow" aria-expanded="false">
-                    展开假说与反例 ↗
-                  </button>
-                  <div id="feature-detail" class="feature-detail" hidden>
-                    <p id="feature-hypothesis"></p>
-                    <p id="feature-counter"></p>
-                    <small
-                      >开放问题 · AI 编辑提议，不代表作者已经形成结论。</small
-                    >
-                  </div>
-                </div>
-              </div>
-              <div class="feature-nav">
-                <button id="feature-prev" aria-label="上一个关联选题">←</button
-                ><span id="feature-count">01 / 03</span
-                ><button id="feature-next" aria-label="下一个关联选题">→</button
-                ><span class="feature-note">THINKING IN CONNECTIONS.</span>
-              </div>
-            </section>
-          </div>
+              <a class="theme-read" href="#contents">阅读本期全部文章 ↗</a>
+            </div>
+          </section>
         </div>
+
+        <div id="issues" class="publication" hidden>
+          <div class="section-head" id="contents">
+            <div>
+              <small class="kicker">GRAYBOX / ISSUE 001</small>
+              <h2 id="issue-title">关于观看、替身、<br />表征与造世界</h2>
+            </div>
+            <button id="compose" aria-pressed="false">列表视图 ↗</button>
+          </div>
+          <div id="collection" class="collection" data-view="spread"></div>
+          <p class="issue-links">
+            <a href="#preface" id="preface-link">序言与阅读索引 ↗</a
+            ><a id="preface-original" class="source-link">原始序言 ↗</a>
+          </p>
+        </div>
+
+        <div id="sparks" class="publication" hidden>
+          <div class="section-head sparks-head">
+            <div>
+              <small class="kicker">FRAGMENTS / 片段与摘录</small>
+              <h2>片段与摘录<span aria-hidden="true">.</span></h2>
+            </div>
+            <button id="sparks-back" hidden>← 返回列表</button>
+          </div>
+          <div id="sparks-browse">
+            <p class="sparks-intro">
+              问题、观察、摘录，以及尚未定论的想法。收录顺序稳定，可搜索标题、内容与来源。
+            </p>
+            <div class="spark-controls">
+              <label>搜索
+                <input
+                  id="spark-search"
+                  type="search"
+                  placeholder="标题 / 内容 / 来源"
+                  autocomplete="off"
+                />
+              </label>
+              <label>性质
+                <select id="spark-filter">
+                  <option value="all">全部</option>
+                  <option value="quote">原文摘录</option>
+                  <option value="editorial">编辑整理</option>
+                  <option value="proposal">开放提议</option>
+                </select>
+              </label>
+              <button id="spark-random">随便看看</button>
+            </div>
+            <div class="spark-result-meta">
+              <span id="spark-results" role="status"></span
+              ><button id="spark-clear" hidden>清除条件</button>
+            </div>
+            <div id="spark-list" class="spark-list"></div>
+            <p id="spark-empty" hidden>
+              没有匹配的短内容。可以调整关键词或清除筛选。
+            </p>
+            <button id="spark-more" class="spark-more">显示更多</button>
+          </div>
+          <article id="spark-detail" class="spark-detail" hidden>
+            <small id="spark-detail-meta" class="eyebrow"></small>
+            <h2 id="spark-detail-title"></h2>
+            <p id="spark-detail-body"></p>
+            <div class="spark-detail-source" id="spark-detail-source"></div>
+            <button id="spark-detail-read" class="source-link" hidden>
+              阅读摘录所在原文 ↗
+            </button>
+          </article>
+        </div>
+
         <div class="read-progress" id="progress" hidden></div>
         <article class="reading" id="reading" hidden>
           <div class="read-head">
