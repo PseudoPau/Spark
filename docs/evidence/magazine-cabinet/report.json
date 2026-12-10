@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-09",
+  "branch": "editorial/magazine-cabinet",
+  "checks": [
+    "home renders a material pair, the editorial note and the shelf",
+    "shuffle cycles all six pairs and returns to the first",
+    "reveal shows a relation and hides again",
+    "play view selects and handles an unpaired (A==B) choice",
+    "every edition item renders with a source",
+    "index search and type filter narrow the list",
+    "legacy hashes hand over to the preserved reader",
+    "mobile (390px) has no horizontal overflow",
+    "reduced motion stops the orbit animation",
+    "page logged no runtime errors",
+    "build.py --check and build-pages.py both pass",
+    "node --test content-admin/optical-model: 2 passed",
+    "python3 -m unittest: 7 passed"
+  ],
+  "errors": [],
+  "notes": [
+    "no WebM this round: ffmpeg unavailable, interaction recorded as an image sequence",
+    "two external URLs not opened live due to network; official domains, to be re-checked by author"
+  ]
+}

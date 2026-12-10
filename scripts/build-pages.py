@@ -10,7 +10,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPORT = ROOT / "exports" / "graybox"
-PUBLICATION = ("index.html", "sparks.json", "publication.css", "publication.js", "reading-diagrams.js", "eveneedle-preview.png")
+PUBLICATION = ("optical-edition.css", "optical-edition.js", "optical-content.js", "index.html", "reader.html", "edition-next.json", "sparks.json", "publication.css", "publication.js", "reading-diagrams.js", "eveneedle-preview.png")
 PUBLIC = ("content.json", "writings/00-preface.md", "assets/event-coordinate-map.png")
 
 class VisibleText(HTMLParser):
@@ -69,6 +69,20 @@ def build(output):
                 raise ValueError("Quotation is absent from current chapter: " + key)
     if not seen:
         raise ValueError("No published fragments")
+    edition = json.loads(checked_file(ROOT / "editorial-preview/edition-next.json", ROOT).read_text(encoding="utf-8"))
+    materials = edition.get("items", [])
+    pairs = edition.get("pairs", [])
+    material_ids = {item.get("id") for item in materials}
+    if not materials or not pairs or None in material_ids or len(material_ids) != len(materials):
+        raise ValueError("Invalid review edition material IDs")
+    for item in materials:
+        if any(not isinstance(item.get(k), str) or not item[k].strip() for k in ("id", "type", "title", "body", "source", "status")):
+            raise ValueError("Incomplete review edition material")
+        if item.get("image") and item["image"] not in ("./eveneedle-preview.png", "../exports/graybox/assets/event-coordinate-map.png"):
+            raise ValueError("Review edition image outside public allowlist")
+    for pair in pairs:
+        if pair.get("a") == pair.get("b") or any(pair.get(k) not in material_ids for k in ("a", "b", "next")):
+            raise ValueError("Invalid review edition connection")
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".spark-build-", dir=output.parent) as tmp:
         site = Path(tmp) / "site"

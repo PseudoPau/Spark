@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node server.mjs",
     "build": "python3 scripts/build.py",
-    "test": "node --test tests/content-admin.mjs"
+    "test": "node --test tests/content-admin.mjs",
+    "test:optical": "node --test tests/optical-browser.mjs"
   }
 }

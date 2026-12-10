@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-09",
+  "branch": "editorial/magazine-cabinet",
+  "head": "f885b65",
+  "checks": [
+    "lens: grab offset zero-drift (500,218 -> 560,268 on +60,+50 pointer)",
+    "lens: no inertia after release; no drag without button",
+    "lens: clamps to 24,24 at extremes; arrows +/-20; Enter resets",
+    "eight plates: distinct surface+under per essay, all revealable",
+    "home: 8 essay links + 6 study teasers, asymmetric 6+6/5+7/7+5 grid",
+    "six studies: source present, Mehretu 3 modes and Munari 3 pages redraw",
+    "article -> reader -> back returns to ?essay=N on the optical home",
+    "mobile 390 and 320: no horizontal overflow",
+    "build.py --check and build-pages.py pass",
+    "node --test content-admin/optical-model: 2 passed; python: 7 passed",
+    "tests/optical-browser.mjs: 9 passed",
+    "no runtime exceptions or console errors"
+  ],
+  "errors": [],
+  "notes": [
+    "no code changes to the shipped page this round",
+    "MoMA (x2) and Toledo (x1) source URLs return 403 to automated clients (Cloudflare)",
+    "no WebM (ffmpeg unavailable); interaction recorded as an image sequence"
+  ]
+}
