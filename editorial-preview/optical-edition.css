@@ -7,12 +7,12 @@
 
 
 /* A consistent editorial grammar; differences come from the works. */
-.study-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(18px,3vw,40px)}
+.study-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px clamp(16px,2.4vw,30px)}
 .study-grid>.study-teaser{grid-column:auto;display:flex;flex-direction:column;border-top:1px solid;padding-top:12px}
 .study-entry{display:block;min-width:0}
 .work-image{background:#dedcd4;display:grid;place-items:center;overflow:hidden;min-width:0}
 .work-image img{display:block;width:100%;height:100%;object-fit:contain}
-.study-grid .work-image{aspect-ratio:4/3;max-height:420px}
+.study-grid .work-image{aspect-ratio:auto;height:clamp(120px,14vw,180px)}
 .study-grid .work-image img{object-fit:contain}
 .image-fallback{font-size:13px;padding:24px;text-align:center;max-width:28em}
 .image-fallback a{display:block;text-decoration:underline;margin-top:8px}
@@ -41,6 +41,7 @@
 .rights-note{color:#555}
 .study-pagination{max-width:860px;margin:30px auto 0;border-top:1px solid;display:flex;justify-content:space-between;gap:20px;padding:20px 0;font-size:14px}
 .study-pagination a:last-child{text-align:right}
+@media(max-width:1000px){.study-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.study-grid .work-image{height:clamp(140px,20vw,220px)}}
 @media(max-width:540px){.study-grid{grid-template-columns:1fr;gap:30px}.study-grid .work-image{max-height:none}.study-header{margin-bottom:25px}.study-section{margin-bottom:32px}.study-section-head{padding:12px 0 16px}.study-section .study-copy{font-size:16px}.source .study-copy{font-size:13px}.study-title{font-size:38px}}
 
 /* Reading-led refinement: titles and a line of text, not competing cards. */
