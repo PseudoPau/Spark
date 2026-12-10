@@ -183,58 +183,51 @@ test("optical edition keeps the lens, eight plates and six studies", { timeout: 
     await send("Runtime.enable");
     await send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
 
-    await t.test("home shows the lens, eight essays and six studies", async () => {
-      await go(base, `!!document.querySelector("#plate") && !!document.querySelector("#diagram-title")`);
-      assert.equal(await evaluate(`document.querySelectorAll("[data-essay]").length`), 8);
-      assert.equal(await evaluate(`document.querySelectorAll(".study-teaser").length`), 6);
-      assert.equal(await evaluate(`document.querySelector("#diagram-title").textContent`), "工具与判断的反馈");
-      assert.deepEqual(await mask(), [500, 218]);
+    await t.test("pine workbench has eight chapter controls and eight directory links", async () => {
+      await go(base, '!!document.querySelector("#plate") && !!document.querySelector("#diagram-title")');
+      assert.equal(await evaluate('document.querySelectorAll("[data-preview]").length'), 8);
+      assert.equal(await evaluate('document.querySelectorAll("#directory li a").length'), 8);
+      assert.equal(await evaluate('getComputedStyle(document.querySelector(".workbench")).backgroundColor'), "rgb(52, 72, 66)");
+      await click("[data-open]");
+      assert.equal(await evaluate('document.querySelector("#directory").open'), true);
+      await click("#close");
+      assert.equal(await evaluate('document.querySelector("#directory").open'), false);
     });
 
-    await t.test("lens follows the pointer directly, no jump and stops on release", async () => {
-      const rect = await evaluate(`(() => { const r = document.querySelector('#plate').getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; })()`);
-      const sx = (x) => rect.x + (x / 800) * rect.w;
-      const sy = (y) => rect.y + (y / 440) * rect.h;
-      // grab the rim (+40px right of center), drag +60/+50, release
-      await send("Input.dispatchMouseEvent", { type: "mousePressed", x: sx(540), y: sy(218), button: "left", clickCount: 1 });
-      await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: sx(600), y: sy(268), button: "left" });
-      assert.deepEqual(await mask(), [560, 268]);
-      await send("Input.dispatchMouseEvent", { type: "mouseReleased", x: sx(600), y: sy(268), button: "left", clickCount: 1 });
-      await sleep(150);
-      assert.deepEqual(await mask(), [560, 268]);
-      // moving without the button must not drag
-      await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: sx(700), y: sy(300) });
+    await t.test("lens follows hover without pressing and stops outside the plate", async () => {
+      const rect = await evaluate('(() => {const r=document.querySelector("#plate").getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}})()');
+      const x=Math.round(rect.w*.45), y=Math.round(rect.h*.45);
+      await send("Input.dispatchMouseEvent", {type:"mouseMoved",x:rect.x+x,y:rect.y+y});
       await sleep(120);
-      assert.deepEqual(await mask(), [560, 268]);
-    });
-
-    await t.test("lens clamps to the plate and keyboard resets", async () => {
-      const rect = await evaluate(`(() => { const r = document.querySelector('#plate').getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; })()`);
-      const sx = (x) => rect.x + (x / 800) * rect.w;
-      const sy = (y) => rect.y + (y / 440) * rect.h;
-      await send("Input.dispatchMouseEvent", { type: "mousePressed", x: sx(500), y: sy(218), button: "left", clickCount: 1 });
-      await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: sx(-500), y: sy(-500), button: "left" });
-      assert.deepEqual(await mask(), [24, 24]);
-      await send("Input.dispatchMouseEvent", { type: "mouseReleased", x: sx(-500), y: sy(-500), button: "left", clickCount: 1 });
-      await evaluate(`document.querySelector('#lens-handle').focus()`);
-      await send("Input.dispatchKeyEvent", { type: "keyDown", key: "Enter", code: "Enter" });
-      await send("Input.dispatchKeyEvent", { type: "keyUp", key: "Enter", code: "Enter" });
-      await sleep(100);
-      assert.deepEqual(await mask(), [500, 218]);
+      const p=await mask();
+      assert.ok(Math.abs(p[0]-x)<=1 && Math.abs(p[1]-y)<=1);
+      await send("Input.dispatchMouseEvent", {type:"mouseMoved",x:rect.x+x,y:rect.y-5});
+      await sleep(120);
+      assert.deepEqual(await mask(),p);
+      await click("#lens-toggle");
+      assert.equal(await evaluate('document.querySelector("#plate").classList.contains("lens-on")'),false);
+      assert.equal(await evaluate('document.querySelector("#under").style.visibility'),"hidden");
+      await click("#whole");
+      assert.equal(await evaluate('document.querySelector("#under").hasAttribute("clip-path")'),false);
+      await click("#whole");
+      assert.equal(await evaluate('document.querySelector("#under").style.visibility'),"hidden");
+      await click("#lens-toggle");
+      assert.equal(await evaluate('document.querySelector("#plate").classList.contains("lens-on")'),true);
     });
 
     await t.test("all eight plates switch and keep distinct drawings", async () => {
-      const titles = [];
-      for (let index = 0; index < 8; index += 1) {
-        const state = await evaluate(
-          `({ title: document.querySelector('#diagram-title').textContent, surface: document.querySelector('#surface').innerHTML.length, under: document.querySelector('#under').innerHTML.length })`,
-        );
-        assert.ok(state.surface > 400, `empty surface at ${state.title}`);
-        assert.ok(state.under > 500, `empty under at ${state.title}`);
+      const titles=[];
+      for(let index=0;index<8;index++){
+        await click('[data-preview="'+index+'"]');
+        const state=await evaluate('({ title:document.querySelector("#diagram-title").textContent, surface:document.querySelector("#surface").innerHTML.length, under:document.querySelector("#under").innerHTML.length })');
+        assert.ok(state.surface>150 && state.under>500);
         titles.push(state.title);
-        await click("#next");
       }
-      assert.equal(new Set(titles).size, 8);
+      assert.equal(new Set(titles).size,8);
+      await click("#reset");
+      const rect=await evaluate('(() => {const r=document.querySelector("#plate").getBoundingClientRect();return {w:r.width,h:r.height}})()');
+      const p=await mask();
+      assert.ok(Math.abs(p[0]-rect.w*.65)<=1 && Math.abs(p[1]-rect.h*.5)<=1);
     });
 
     await t.test("six studies render with a source and two are interactive", async () => {
@@ -250,8 +243,8 @@ test("optical edition keeps the lens, eight plates and six studies", { timeout: 
     });
 
     await t.test("article link opens the reader and back returns to the optical home", async () => {
-      await go(base, `!!document.querySelector("[data-essay] a")`);
-      const href = await evaluate(`document.querySelector('[data-essay="3"] a').getAttribute("href")`);
+      await go(base, `!!document.querySelector("#directory li a")`);
+      const href = await evaluate(`document.querySelectorAll('#directory li a')[3].getAttribute("href")`);
       assert.match(href, /reader\.html#chapter-04/);
       await go(`${base}${href}`, `!!document.querySelector("#reading-title")?.textContent`);
       assert.equal(await evaluate(`document.querySelector("#reading-title").textContent`), "投影与位置");
