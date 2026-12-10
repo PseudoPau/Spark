@@ -199,8 +199,8 @@ export const workExamples={
     "date": "1967",
     "credit": "Bruno Munari；Rosemary Furtak Collection, Walker Art Center Library",
     "url": "https://www.walkerart.org/collections/artwork/libro-illeggibile-n-y-1/",
-    "image": "https://walker-col.imgix.net/wac_26576.tif?fit=fit&fm=jpg&h=1800&w=1800",
-    "secondImage": "https://walker-col.imgix.net/wac_26578.tif?fit=fit&fm=jpg&h=1800&w=1800",
+    "image": "https://imgix-proxy.walkerart.org/wac_26576.tif?fm=jpg&w=1800&h=1800&fit=fit",
+    "secondImage": "https://imgix-proxy.walkerart.org/wac_26578.tif?fm=jpg&w=1800&h=1800&fit=fit",
     "secondCaption": "同一件艺术家书籍的另一张馆藏照片。",
     "observation": "这本书由纸、平版印刷与线构成。孔洞、纸页的边缘和穿过纸页的线使前后页发生实际联系。阅读时，翻动一页就会改变能看见的形状与颜色；这些关系不需要依靠文字指令建立。",
     "citation": "Munari, Bruno. Libro Illeggibile N.Y. 1. 1967. Offset lithograph on paper, string. Rosemary Furtak Collection, Walker Art Center Library, LIB2000.252."
