@@ -1188,3 +1188,25 @@ input {
     scroll-behavior: auto !important;
   }
 }
+
+/* Optical edition continuity inside the reader. Editorial figures are distinct
+   from the original manuscript; typography remains the shared reading style. */
+.reading-layout{grid-template-columns:minmax(150px,190px) minmax(0,760px);gap:clamp(28px,5vw,76px);padding-top:38px}
+.read-body{max-width:760px}
+.essay-header h1{font-size:clamp(34px,4.5vw,64px);font-weight:750;line-height:1.15;letter-spacing:-.055em;margin:18px 0 24px}
+.essay-header .question{margin:20px 0 34px}
+.prose>.essay-visual{font-family:system-ui,"PingFang SC",sans-serif;font-size:15px;line-height:1.7;margin:clamp(30px,5vw,58px) 0;padding:clamp(12px,2.4vw,26px);background:#e6e4da;border:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
+.prose>.essay-visual h2{font-size:clamp(20px,3vw,30px);font-weight:750;line-height:1.2;margin:9px 0 14px}
+.prose>.essay-visual .diagram-canvas{background:#f5f3eb;border:1px solid #aaa99d}
+.prose>.essay-visual .diagram-caption{min-height:0;font-size:14px;line-height:1.7;margin:12px 0}
+.prose>.essay-visual .diagram-citation{font-size:11px;margin:14px 0 0;padding-top:10px}
+.prose>.essay-visual .diagram-controls{margin:12px 0}
+.prose>.essay-visual .diagram-controls button[aria-pressed="true"]{background:#d7f746;color:#20211e}
+.prose>.essay-visual[data-chapter="chapter-02"]{background:#d7f746}
+.prose>.essay-visual[data-chapter="chapter-06"]{background:#ffdfd4}
+.prose>.essay-visual[data-chapter="chapter-08"]{background:#282824;color:#eeede6;border-color:#282824}
+.prose>.essay-visual[data-chapter="chapter-08"] .diagram-controls button{color:#eeede6;border-color:#eeede6}
+.prose>.essay-visual[data-chapter="chapter-08"] .diagram-controls button[aria-pressed="true"]{color:#20211e}
+.prose>.essay-visual[data-chapter="chapter-08"] .diagram-citation{color:#c7c5ba;border-color:#777}
+.prose>.essay-visual[data-chapter="chapter-08"] .diagram-citation a{color:inherit}
+@media(max-width:700px){.reading-layout{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:20px}.essay-header h1{font-size:clamp(30px,8vw,43px)}.essay-header .question{margin-bottom:26px}.prose>.essay-visual{margin:30px 0;padding:12px}.prose>.essay-visual .diagram-controls button{padding:8px 10px}.prose>.essay-visual .diagram-caption{font-size:13px}}
