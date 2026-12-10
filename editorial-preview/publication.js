@@ -279,6 +279,9 @@ function renderRead(d = chapters[cur]) {
       }
     }
   }
+  // Preserve the editorial visual node across article switches; the original text remains unchanged.
+  const visualNode = $("essay-visual");
+  $("prose").after(visualNode);
   $("prose").replaceChildren(t.content);
   for (const figure of $("prose").querySelectorAll("figure")) {
     const next = figure.nextElementSibling;
@@ -313,6 +316,17 @@ function renderRead(d = chapters[cur]) {
   supplement.replaceChildren();
   supplement.hidden = true;
   renderDiagram(supplement, d.id, $("essay-source").href);
+  const anchors = ["工具与评价如何塑造判断","为镜头而建的空间","共同的记忆，不同的时间","表达是一种选择","绘图参与思考","中间态所保存的经验","陌生感如何改变观看","清晰不等于完整"];
+  if (!supplement.hidden) {
+    const section = [...$("prose").querySelectorAll("h2")].find(h => h.textContent.trim() === anchors[cur]);
+    if (section) {
+      let end = section;
+      while (end.nextElementSibling && !/^H[234]$/.test(end.nextElementSibling.tagName)) end = end.nextElementSibling;
+      end.after(supplement);
+    }
+    supplement.dataset.chapter = d.id;
+  }
+  $("reading").dataset.chapter = d.id;
   buildToc(d);
   const isPreface = d.id === "preface";
   $("read-prev").disabled = false;
@@ -336,7 +350,7 @@ function buildToc(d) {
   tocObserver?.disconnect();
   const nav = $("read-toc");
   nav.replaceChildren();
-  const headings = [...$("prose").querySelectorAll("h2,h3")];
+  const headings = [...$("prose").querySelectorAll("h2,h3")].filter(h => !h.closest("#essay-visual"));
   if (!$("essay-visual").hidden)
     headings.push($("essay-visual").querySelector("h2"));
   for (const [i, h] of headings.entries()) {
