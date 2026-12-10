@@ -112,6 +112,67 @@ const diagrams = {
       );
     },
   },
+
+  "chapter-02": {
+    title:"同一条走廊，两种观看",
+    section:"为镜头而建的空间",
+    modes:["镜头","身体"],
+    captions:["镜头沿中轴记录对称、纵深和终点。侧门仍然存在，却落在画面之外。","身体可以离开中轴，停在侧门前或者回头。同一空间并没有被改建，获得的信息却变了。"],
+    draw(mode){
+      return '<rect x="40" y="23" width="500" height="240" fill="#eeede6" stroke="'+ink+'"/><path d="M40 90H200V23M40 190H200V263M540 90H380V23M540 190H380V263" stroke="'+ink+'" stroke-width="3" fill="none"/>'+
+      (mode?'<path d="M290 245Q135 245 135 139T220 60" stroke="'+orange+'" stroke-width="5" fill="none"/><circle cx="135" cy="139" r="9" fill="'+acid+'" stroke="'+ink+'"/>'+text(55,127,"停留 / 侧门",13)+text(205,51,"转身",13):'<path d="M290 245L206 23H374Z" fill="'+acid+'" fill-opacity=".75" stroke="'+ink+'"/><path d="M290 245V23" stroke="'+orange+'" stroke-width="3" stroke-dasharray="5 4"/>'+text(306,164,"视锥",13)+text(55,127,"画面之外",13))+
+      text(252,282,"同一平面 / 示意",12);
+    }
+  },
+  "chapter-03": {
+    title:"哪一个时间属于我？",
+    section:"共同的记忆，不同的时间",
+    modes:["当时","现在"],
+    captions:["当作品集刚被发表，记录与作者此时的方向大致重合。","作者已经转向另一个方向，旧作品集依然可能引来原来的合作机会。这里不模拟真实个人数据。"],
+    draw(mode){
+      let v=text(24,36,"身体 / 持续变化",14)+line(65,85,525,85,ink)+text(24,173,"公开记录 / 独立留存",14)+line(65,220,525,220,ink);
+      const x=mode?470:135;
+      v+=line(135,85,135,220,orange,"5 5")+box(88,59,94,52,"发表",mode?"none":acid)+box(88,194,94,52,"旧作品集",acid);
+      if(mode)v+=box(423,59,94,52,"新方向",acid)+'<path d="M182 220H480V143" stroke="'+orange+'" stroke-width="2" fill="none"/>'+text(365,132,"旧记录仍影响现在",13);
+      else v+=text(210,141,"当时的表达与现在一致",13);
+      return v+'<path d="M'+x+' 21V265" stroke="'+ink+'" stroke-dasharray="3 5" opacity=".35"/>';
+    }
+  },
+  "chapter-06":{
+    title:"一件成品，有多少条没有走完的路？",
+    section:"中间态所保存的经验",
+    modes:["只看成品","恢复过程"],
+    captions:["只保留最终版本，能够看到选择的结果，不能看出为什么这么选。","恢复废案与中间态之后，可以追问不同分支的停止条件。图示为虚构版本树，不是实际项目记录。"],
+    draw(mode){
+      let v='<path d="M45 145H190L280 195H405L535 145" stroke="'+orange+'" stroke-width="4" fill="none"/>'+text(28,128,"起点",13)+text(482,130,"发表",13);
+      if(mode)v+='<g fill="none" stroke="'+ink+'" stroke-dasharray="5 4"><path d="M190 145L260 60H405M280 195L340 260H460M405 195L460 75H530"/></g>'+text(264,49,"结构未验证",13)+text(330,282,"成本超出预算",13)+text(431,64,"改变方向",13);
+      return v+[[45,145],[190,145],[280,195],[405,195],[535,145]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="6" fill="'+orange+'"/>').join("");
+    }
+  },
+  "chapter-07":{
+    title:"一座模型，两个预期",
+    section:"陌生感如何改变观看",
+    modes:["静止的模型","想象它发声"],
+    captions:["看到建筑模型，我们很容易开始判断形态、尺度和空间。","如果它突然播放生日歌，原本的观看预期就被打断。此处仅为无声示意；模型尚未制作，未收集观众反馈。"],
+    draw(mode){
+      let v='<g stroke="'+ink+'" stroke-width="1.8" fill="none"><path d="M85 195L280 122 480 195 285 270Z M85 195V208L285 283 480 208V195M285 270V283M170 165V65L280 20 390 65V164M170 65L280 110 390 65M280 110V235"/><circle cx="340" cy="146" r="14"/><circle cx="340" cy="146" r="7"/></g>';
+      if(mode)v+='<g fill="none" stroke="'+orange+'" stroke-width="3"><path d="M360 130Q388 146 360 162M370 118Q420 146 370 174M380 105Q450 146 380 187"/></g>'+text(430,95,"♫",35)+text(440,125,"生日歌",14);
+      return v+text(25,26,"概念模型 / 未制作",12);
+    }
+  },
+  "chapter-08":{
+    title:"清晰度和语境，是两回事",
+    section:"清晰不等于完整",
+    modes:["看见细节","看见边界"],
+    captions:["增加清晰度可以帮助辨认图像中的线条。图中几何形状只是示意，不是修复过的真实照片。","画外的人、快门之前的事情和当事人的理解不在原图之中。需要另外寻找证据，而不是继续放大同一张图。"],
+    draw(mode){
+      let v='<rect x="120" y="35" width="340" height="215" fill="#eeede6" stroke="'+ink+'" stroke-width="2"/><path d="M121 249L210 140 275 211 345 88 459 249Z" fill="none" stroke="'+ink+'" stroke-width="2"/><circle cx="390" cy="88" r="24" fill="none" stroke="'+ink+'"/>';
+      if(mode)v+='<g stroke="'+orange+'" stroke-dasharray="5 5" fill="none"><path d="M120 140H30M460 140H550M290 35V6M290 250V283"/></g>'+text(18,129,"画外",13)+text(490,129,"画外",13)+text(300,19,"此前",13)+text(300,278,"此后",13);
+      else{v+='<rect x="240" y="92" width="94" height="94" fill="none" stroke="'+orange+'" stroke-width="3"/>';for(let i=0;i<8;i++)v+=line(246+i*11,98,246+i*11,180,ink,"2 3");v+=text(222,78,"放大局部",13)}
+      return v;
+    }
+  },
+
 };
 
 export function renderDiagram(root, chapterId, sourceURL) {
