@@ -9,7 +9,7 @@ const studyById=new Map(studies.map(s=>[s.id,s]));
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 let chapters=[];
 function setTitle(s){document.title=s+" — Spark"}
-const hooks=["这些丰富的输入，往往最终指向同一种产物：建筑。","空间没有改变，观看所建立的关系却完全不同。","改变自己的判断，与改变外部世界对自己的认识，并不同步。","改变组织世界的方式，原本不可见的关系便可能显现。","一处难以处理的空间关系，可能比一段完整的论述更早暴露问题。","局部修改容易带来即时反馈。","突然响起的生日歌却将它带回日常生活。","看得更清楚，并不意味着理解得更完整。"];
+const hooks=["当产物先于问题被确定，研究便容易沦为对既定形式的论证。","在看到世界之前，观看的方式已经被安排。","改变自己的判断，与改变外部世界对自己的认识，并不同步。","每一张图都是对世界的一种有位置的认识。","一处难以处理的空间关系，可能比一段完整的论述更早暴露问题。","局部修改容易带来即时反馈。","模型原本暗示一种严肃的空间表达，突然响起的生日歌却将它带回日常生活。","看得更清楚，并不意味着理解得更完整。"];
 function essayIndex(preview=false){return '<ol class="essay-index" aria-label="八篇文章">'+chapters.map((c,i)=>'<li data-essay="'+i+'"><span class="k no">'+pad(i+1)+'</span><a href="'+article(c)+'"><span class="essay-name">'+E(c.title)+' ↗</span><span class="essay-hook">'+E(c.bodyHtml.includes(hooks[i])?hooks[i]:c.excerpt)+'</span></a>'+(preview?'<button type="button" data-preview="'+i+'" aria-label="用透镜浏览'+E(c.title)+'" aria-pressed="false">预览</button>':"")+'</li>').join("")+'</ol>'}
 function illustration(s,mode=0,cls="illustration"){return '<svg class="'+cls+'" viewBox="0 0 800 440" role="img" aria-label="'+E(s.title+'：本站原创方法示意，并非作品原图')+'">'+studyDrawing(s.id,mode)+'</svg>'}
 function externalImage(w,src,alt,loading="lazy",linkFallback=true){return '<div class="work-image"><img src="'+E(src)+'" alt="'+E(alt)+'" loading="'+loading+'" decoding="async" referrerpolicy="no-referrer"><span class="image-fallback" hidden>外部图像暂时无法加载。'+(linkFallback?'<a href="'+E(w.url)+'">查看原始作品记录 ↗</a>':'请通过下方作品记录查看。')+'</span></div>'}
